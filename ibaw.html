@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DU IBA BBA — Descriptive / Written Answer Booklet Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ================================================================
+   IBA WRITTEN BOOKLET STUDIO — ink-navy desk, DU maroon & amber
+   ================================================================ */
+:root{
+  --ink-950:#0b0e16; --ink-900:#10141f; --ink-800:#171c2b; --ink-700:#202739;
+  --line:#2c3450; --line-soft:#232a41;
+  --maroon:#7a1230; --crimson:#c01236; --crimson-hot:#e0234c;
+  --amber:#f2a516; --blue:#3d7bfd; --green:#2fbf71; --rose:#ff5d7e;
+  --txt:#eef1fa; --txt-dim:#a6aec7; --txt-faint:#6d7694;
+  --ui:'Sora',system-ui,'Segoe UI',Arial,sans-serif;
+  --hand:'Caveat','Segoe Script',cursive;
+  --paper-serif:Georgia,'Times New Roman',serif;
+  --paper-sans:Arial,Helvetica,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--ui);background:var(--ink-950);color:var(--txt);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+::selection{background:var(--crimson);color:#fff}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+/* custom scrollbars in palette */
+.workspace::-webkit-scrollbar,.prompt-scroll::-webkit-scrollbar,textarea::-webkit-scrollbar{width:11px;height:11px}
+.workspace::-webkit-scrollbar-track,.prompt-scroll::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track{background:var(--ink-900)}
+.workspace::-webkit-scrollbar-thumb,.prompt-scroll::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--maroon),var(--crimson));border:3px solid var(--ink-900);border-radius:8px}
+.workspace::-webkit-scrollbar-thumb:hover,.prompt-scroll::-webkit-scrollbar-thumb:hover,textarea::-webkit-scrollbar-thumb:hover{background:var(--crimson-hot)}
+.workspace,.prompt-scroll,textarea{scrollbar-width:thin;scrollbar-color:var(--crimson) var(--ink-900)}
+
+/* ================= CONTROL BAR (never prints) ================= */
+.controls{flex:none;z-index:40;background:linear-gradient(180deg,rgba(16,20,31,.98),rgba(11,14,22,.98));
+  border-bottom:1px solid var(--line);box-shadow:0 10px 34px rgba(0,0,0,.45)}
+.bar-main{display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:4px}
+.brand svg{flex:none}
+.brand-name{font-weight:800;font-size:14.5px;letter-spacing:.05em;white-space:nowrap}
+.brand-name em{font-style:normal;color:var(--amber)}
+.brand-sub{font-size:9.5px;color:var(--txt-dim);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.ctl-group{display:flex;flex-direction:column;gap:3px}
+.ctl-label{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--txt-faint)}
+.seg{display:flex;background:var(--ink-800);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:none;background:transparent;color:var(--txt-dim);font-size:11.5px;font-weight:700;
+  padding:7px 12px;border-radius:8px;transition:all .15s ease;white-space:nowrap;letter-spacing:.02em}
+.seg button:hover{color:var(--txt)}
+.seg button.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff;box-shadow:0 2px 10px rgba(192,18,54,.45)}
+.seg.seg-blue button.on{background:linear-gradient(120deg,#2b5cd9,var(--blue));box-shadow:0 2px 10px rgba(61,123,253,.4)}
+.bar-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+/* timer */
+.timer{display:flex;align-items:center;gap:9px;background:var(--ink-800);border:1px solid var(--line);border-radius:12px;padding:5px 10px 5px 6px}
+.timer svg{flex:none;transform:rotate(-90deg)}
+.timer .ring-bg{stroke:var(--ink-700)}
+.timer .ring-fg{stroke:var(--green);transition:stroke .3s ease,stroke-dashoffset .25s linear}
+.timer.warn .ring-fg{stroke:var(--amber)}
+.timer.danger .ring-fg{stroke:var(--crimson-hot)}
+.timer.danger{animation:pulse 1s ease infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px rgba(224,35,76,.25)}}
+.timer .t-val{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.04em;min-width:52px}
+.timer .t-cap{font-size:8.5px;color:var(--txt-faint);letter-spacing:.14em;text-transform:uppercase}
+.timer button{border:none;background:var(--ink-700);color:var(--txt);width:30px;height:30px;border-radius:9px;font-size:13px;transition:all .14s}
+.timer button:hover{background:var(--crimson)}
+.timer .t-start{background:linear-gradient(120deg,var(--maroon),var(--crimson))}
+
+/* switches */
+.switch{position:relative;width:38px;height:21px;flex:none;display:inline-block;vertical-align:middle}
+.switch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;z-index:2;margin:0}
+.switch .track{position:absolute;inset:0;border-radius:999px;background:var(--ink-700);border:1px solid var(--line);transition:all .2s}
+.switch .knob{position:absolute;top:3px;left:3px;width:15px;height:15px;border-radius:50%;background:#8b93b5;transition:all .22s cubic-bezier(.34,1.56,.64,1)}
+.switch input:checked ~ .track{background:linear-gradient(120deg,var(--maroon),var(--crimson));border-color:transparent;box-shadow:0 0 10px rgba(192,18,54,.5)}
+.switch input:checked ~ .knob{left:20px;background:#fff}
+.toggle-pill{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:600;color:var(--txt-dim);
+  background:var(--ink-800);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 8px;cursor:pointer;transition:border-color .15s}
+.toggle-pill:hover{border-color:#3a4470}
+.print-btn{display:flex;align-items:center;gap:8px;border:none;color:#fff;font-weight:800;font-size:13px;letter-spacing:.04em;
+  padding:11px 20px;border-radius:12px;background:linear-gradient(120deg,var(--crimson),var(--maroon) 75%);
+  box-shadow:0 4px 20px rgba(192,18,54,.5),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .15s,box-shadow .15s}
+.print-btn:hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(192,18,54,.65)}
+.print-btn:active{transform:scale(.97)}
+
+/* prompt editor row */
+.prompt-scroll{display:flex;gap:12px;padding:0 16px 12px;overflow-x:auto;align-items:stretch}
+.p-card{flex:1;min-width:270px;background:var(--ink-800);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s}
+.p-card:focus-within{border-color:var(--crimson);box-shadow:0 0 0 3px rgba(192,18,54,.18)}
+.p-card.hidden{display:none}
+.p-head{display:flex;align-items:center;gap:8px}
+.p-tag{font-size:10px;font-weight:800;letter-spacing:.1em;color:#fff;background:linear-gradient(120deg,var(--maroon),var(--crimson));padding:3px 8px;border-radius:6px;white-space:nowrap}
+.p-kind{font-size:10.5px;color:var(--txt-dim);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-words{margin-left:auto;font-size:10px;font-weight:700;color:var(--amber);white-space:nowrap;font-variant-numeric:tabular-nums}
+.p-words.ok{color:var(--green)}
+.p-card textarea{width:100%;resize:vertical;min-height:64px;max-height:180px;background:var(--ink-900);border:1px solid var(--line-soft);
+  color:var(--txt);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5}
+.p-card textarea:focus{outline:none;border-color:var(--crimson)}
+.p-foot{display:flex;gap:6px;align-items:center}
+.mini-btn{border:1px solid var(--line);background:var(--ink-700);color:var(--txt-dim);font-size:10.5px;font-weight:700;
+  padding:5px 9px;border-radius:7px;transition:all .14s;white-space:nowrap}
+.mini-btn:hover{border-color:var(--amber);color:var(--amber)}
+.mini-btn.hot{background:linear-gradient(120deg,var(--maroon),var(--crimson));border-color:transparent;color:#fff}
+.mini-btn.hot:hover{color:#fff;filter:brightness(1.12)}
+.p-hint{font-size:9.5px;color:var(--txt-faint);margin-left:auto;white-space:nowrap}
+.meta-card{flex:none;width:236px;background:var(--ink-800);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.meta-row{display:flex;gap:8px}
+.meta-field{flex:1;display:flex;flex-direction:column;gap:3px}
+.meta-field label{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-faint)}
+.meta-field input,.meta-field select{background:var(--ink-900);border:1px solid var(--line-soft);color:var(--txt);border-radius:7px;padding:6px 8px;font-size:12px;width:100%}
+.meta-field input[type=date]{color-scheme:dark}
+.meta-field input:focus,.meta-field select:focus{outline:none;border-color:var(--crimson)}
+.status-line{font-size:10.5px;line-height:1.5;color:var(--txt-dim);border-top:1px dashed var(--line-soft);padding-top:7px}
+.status-line b{color:var(--amber)}
+.status-line .warn{color:var(--amber);font-weight:700}
+.status-line .bad{color:var(--rose);font-weight:700}
+
+/* ================= WORKSPACE ================= */
+.workspace{flex:1;overflow:auto;position:relative;
+  background:
+    radial-gradient(1000px 620px at 88% -12%,rgba(122,18,48,.34),transparent 60%),
+    radial-gradient(820px 520px at -8% 112%,rgba(61,123,253,.15),transparent 60%),
+    radial-gradient(560px 380px at 55% 60%,rgba(242,165,22,.05),transparent 65%),
+    var(--ink-950)}
+.workspace::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:30px;
+  padding:32px 20px 120px;width:max-content;min-width:100%;margin:0 auto}
+#stage.boot .sheet{animation:sheetIn .55s cubic-bezier(.22,1,.36,1) both}
+#stage.boot .sheet:nth-child(2){animation-delay:.12s}
+@keyframes sheetIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+
+/* ================= THE A4 SHEET — ink-friendly B&W ================= */
+.sheet{
+  width:210mm;height:297mm;flex:none;background:#fff;color:#000;
+  padding:9mm 11mm 8mm;display:flex;flex-direction:column;overflow:hidden;position:relative;
+  font-family:var(--paper-sans);border-radius:2px;
+  box-shadow:0 14px 46px rgba(0,0,0,.6),0 3px 12px rgba(0,0,0,.45);
+}
+.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* header box */
+.hd-box{flex:none;border:.55mm solid #000;padding:2.6mm 3mm 2.4mm;text-align:center}
+.hd-inst{font-family:var(--paper-serif);font-weight:700;font-size:4.6mm;line-height:1.18;letter-spacing:.01em}
+.hd-exam{font-weight:700;font-size:3.15mm;letter-spacing:.14em;margin-top:1.4mm}
+.hd-meta{font-size:2.85mm;font-weight:700;letter-spacing:.06em;margin-top:1.1mm;border-top:.25mm solid #000;padding-top:1.3mm}
+
+/* metadata strip */
+.md-strip{flex:none;display:flex;gap:3.4mm;align-items:stretch;border:.4mm solid #000;border-top:none;padding:2.2mm 3mm}
+.md-cell{display:flex;flex-direction:column;gap:1.1mm;justify-content:flex-start}
+.md-cap{font-size:2.15mm;font-weight:700;letter-spacing:.16em}
+.roll-boxes{display:flex;gap:1.1mm}
+.roll-boxes i{width:7.4mm;height:8.6mm;border:.35mm solid #000;display:block;background:#fff}
+.set-box{width:8.6mm;height:8.6mm;border:.35mm solid #000;display:flex;align-items:center;justify-content:center;
+  font-size:4mm;font-weight:700;color:#555;background:#fff}
+.date-val{font-size:3.4mm;font-weight:700;border:.35mm solid #000;padding:1.6mm 2.4mm;height:8.6mm;display:flex;align-items:center;letter-spacing:.06em}
+.marks-box{margin-left:auto;border:.35mm solid #000;display:flex;align-items:stretch}
+.marks-box .m-cap{writing-mode:vertical-rl;transform:rotate(180deg);font-size:2mm;font-weight:700;letter-spacing:.14em;
+  border-left:.3mm solid #000;display:flex;align-items:center;justify-content:center;padding:0 .8mm;background:#f2f2f2}
+.mk{display:flex;flex-direction:column;justify-content:center;gap:1mm;padding:1.2mm 2.4mm;border-right:.3mm solid #000;font-size:2.6mm;font-weight:700}
+.mk:last-of-type{border-right:none}
+.mk .blank{display:inline-block;width:9mm;border-bottom:.3mm solid #000;height:3.4mm}
+.mk.total{background:#f2f2f2}
+/* warning */
+.warn-note{flex:none;border:.35mm solid #000;border-top:none;padding:1.7mm 3mm;font-size:2.7mm;font-weight:700;letter-spacing:.02em;text-align:center}
+
+/* question blocks */
+.qwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:3.4mm;padding-top:3.2mm}
+.qblock{flex:1;min-height:0;display:flex;flex-direction:column}
+.qhead{flex:none;display:flex;align-items:baseline;gap:3mm;margin-bottom:1.4mm}
+.qtitle{font-size:3.9mm;font-weight:800;letter-spacing:.02em}
+.qguide{margin-left:auto;font-size:2.35mm;color:#555;white-space:nowrap}
+.prompt{flex:none;font-size:3.05mm;line-height:1.48;margin-bottom:1.8mm;padding:1.6mm 2.2mm;border-left:.7mm solid #000;background:#f5f5f5;overflow:hidden}
+.answer-box{flex:1;min-height:0;border:.4mm solid #000;position:relative;overflow:hidden}
+.answer-box .margin-line{position:absolute;left:13mm;top:0;bottom:0;width:.25mm;background:#000;opacity:.5}
+.rule{height:8.5mm;border-bottom:.2mm solid #000;position:relative}
+.rule .lnum{position:absolute;left:-13mm;width:11mm;text-align:right;bottom:.7mm;font-size:2.1mm;color:#888;font-variant-numeric:tabular-nums}
+.rules{position:relative;margin-left:13mm}
+.rule .hw{position:absolute;left:2mm;right:2mm;bottom:.4mm;font-family:var(--hand);font-size:5.4mm;line-height:1;color:#9a9a9a;white-space:nowrap;overflow:hidden;pointer-events:none}
+
+/* page 2 header */
+.p2-head{flex:none;border:.45mm solid #000;padding:2mm 3mm;display:flex;align-items:center;gap:4mm}
+.p2-title{font-size:3.3mm;font-weight:800;letter-spacing:.08em}
+.p2-id{margin-left:auto;display:flex;align-items:center;gap:2.4mm}
+.p2-id .cap{font-size:2mm;font-weight:700;letter-spacing:.14em}
+.p2-id .mini{display:flex;gap:.8mm}
+.p2-id .mini i{width:5.4mm;height:6.6mm;border:.3mm solid #000;display:block}
+.p2-id .mini-set{width:6.6mm;height:6.6mm;border:.3mm solid #000;display:flex;align-items:center;justify-content:center;font-size:3mm;font-weight:700;color:#555}
+
+/* footer */
+.sheet-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:4mm;
+  border-top:.35mm solid #000;margin-top:2.4mm;padding-top:1.5mm;font-size:2.3mm;color:#333}
+.sheet-foot .pg{font-weight:800;letter-spacing:.12em;color:#000;white-space:nowrap}
+
+/* ================= ZOOM / TOASTS ================= */
+.zoombar{position:fixed;right:22px;bottom:20px;z-index:50;display:flex;align-items:center;gap:4px;
+  background:rgba(16,20,31,.94);border:1px solid var(--line);border-radius:999px;padding:5px;
+  box-shadow:0 10px 34px rgba(0,0,0,.55);backdrop-filter:blur(8px)}
+.zoombar button{border:none;background:transparent;color:var(--txt-dim);width:36px;height:36px;border-radius:999px;font-size:16px;font-weight:700;transition:all .14s}
+.zoombar button:hover{background:var(--ink-700);color:var(--txt)}
+.zoombar .fit{width:auto;padding:0 14px;font-size:11px;letter-spacing:.14em;font-weight:800}
+.zoombar .fit.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff}
+.zoombar .zval{font-size:11.5px;font-weight:700;color:var(--amber);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.print-hint{position:fixed;right:24px;bottom:72px;z-index:50;font-size:10.5px;color:var(--txt-faint)}
+.print-hint kbd{background:var(--ink-800);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:inherit;color:var(--txt-dim)}
+.toast-wrap{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;background:rgba(16,20,31,.97);border:1px solid var(--line);color:var(--txt);
+  font-size:12.5px;font-weight:600;padding:11px 18px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.6);
+  animation:toastIn .3s cubic-bezier(.22,1,.36,1) both;max-width:88vw}
+.toast.out{animation:toastOut .3s ease both}
+.toast .ic{width:8px;height:8px;border-radius:50%;flex:none}
+.toast.ok .ic{background:var(--green);box-shadow:0 0 10px var(--green)}
+.toast.info .ic{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.toast.warn .ic{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.toast.bad .ic{background:var(--rose);box-shadow:0 0 10px var(--rose)}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+@media (max-width:900px){
+  .brand-sub{display:none}
+  .bar-main{gap:10px;padding:10px 12px}
+  .prompt-scroll{padding:0 12px 10px}
+  .print-hint{display:none}
+  .print-btn span{display:none}
+  .print-btn{padding:11px 14px}
+}
+
+/* ================= PRINT — exact A4, zero overflow ================= */
+@page{size:A4;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;background:#fff;display:block}
+  .controls,.zoombar,.print-hint,.toast-wrap{display:none !important}
+  .workspace{overflow:visible;background:#fff;position:static}
+  .workspace::before{display:none}
+  #stage{zoom:1 !important;display:block;width:auto;min-width:0;padding:0;margin:0}
+  #stage.boot .sheet{animation:none}
+  .sheet{width:210mm;height:297mm;margin:0 !important;border-radius:0;box-shadow:none;background:#fff;
+    overflow:hidden;page-break-inside:avoid;break-inside:avoid}
+  .sheet + .sheet{page-break-before:always;break-before:page}
+  .rule .hw{display:none !important}
+  .prompt{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NON-PRINTABLE CONTROL BAR ================= -->
+<header class="controls" id="controls">
+  <div class="bar-main">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+        <rect x="1" y="1" width="28" height="28" rx="7" fill="#171c2b" stroke="#2c3450"/>
+        <path d="M7 10h16M7 15h16M7 20h10" stroke="#c01236" stroke-width="2" stroke-linecap="round"/>
+        <path d="M21 18l2.4 2.4L27 16" stroke="#f2a516" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">IBA <em>WRITTEN</em> STUDIO</div>
+        <div class="brand-sub">DU BBA · Part B Descriptive Booklet</div>
+      </div>
+    </div>
+
+    <div class="ctl-group">
+      <span class="ctl-label">Marks Format</span>
+      <div class="seg" id="segFormat">
+        <button data-val="2" class="on">15 + 15 Marks (2 Tasks · Standard)</button>
+        <button data-val="3">10 + 10 + 10 Marks (3 Tasks)</button>
+      </div>
+    </div>
+
+    <div class="ctl-group">
+      <span class="ctl-label">Sheet Layout</span>
+      <div class="seg seg-blue" id="segPages">
+        <button data-val="2" class="on">2 Pages (Front &amp; Back — Real IBA)</button>
+        <button data-val="1">1 Page Compact</button>
+      </div>
+    </div>
+
+    <div class="bar-right">
+      <div class="timer" id="timer">
+        <svg width="34" height="34" viewBox="0 0 34 34">
+          <circle class="ring-bg" cx="17" cy="17" r="14" fill="none" stroke-width="3.5"/>
+          <circle class="ring-fg" id="ringFg" cx="17" cy="17" r="14" fill="none" stroke-width="3.5"
+            stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="0"/>
+        </svg>
+        <div><div class="t-val" id="tVal">30:00</div><div class="t-cap">Part B timer</div></div>
+        <button class="t-start" id="tStart" aria-label="Start or pause timer">▶</button>
+        <button id="tReset" aria-label="Reset timer">↺</button>
+      </div>
+      <label class="toggle-pill"><span class="switch"><input type="checkbox" id="tPrompt" checked><span class="track"></span><span class="knob"></span></span>Print prompt text</label>
+      <label class="toggle-pill"><span class="switch"><input type="checkbox" id="tHand"><span class="track"></span><span class="knob"></span></span>Handwriting preview</label>
+      <button class="print-btn" id="printBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Print / Save PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="prompt-scroll">
+    <div class="p-card" id="card1">
+      <div class="p-head"><span class="p-tag" id="tag1">Q1 · 15 MARKS</span><span class="p-kind">Argumentative Essay</span><span class="p-words" id="w1">0 words</span></div>
+      <textarea id="p1" maxlength="900" rows="3" placeholder="Type or paste your Question 1 prompt here…"></textarea>
+      <div class="p-foot"><button class="mini-btn" data-seed="0">↺ Seed prompt</button><button class="mini-btn" data-clear="0">Clear</button><span class="p-hint">Target ≈ 160–180 words · 15 min</span></div>
+    </div>
+    <div class="p-card" id="card2">
+      <div class="p-head"><span class="p-tag" id="tag2">Q2 · 15 MARKS</span><span class="p-kind">Case / Problem-Solution</span><span class="p-words" id="w2">0 words</span></div>
+      <textarea id="p2" maxlength="900" rows="3" placeholder="Type or paste your Question 2 prompt here…"></textarea>
+      <div class="p-foot"><button class="mini-btn" data-seed="1">↺ Seed prompt</button><button class="mini-btn" data-clear="1">Clear</button><span class="p-hint">Target ≈ 160–180 words · 15 min</span></div>
+    </div>
+    <div class="p-card hidden" id="card3">
+      <div class="p-head"><span class="p-tag" id="tag3">Q3 · 10 MARKS</span><span class="p-kind">Summary / Précis</span><span class="p-words" id="w3">0 words</span></div>
+      <textarea id="p3" maxlength="900" rows="3" placeholder="Type or paste your Question 3 prompt here…"></textarea>
+      <div class="p-foot"><button class="mini-btn" data-seed="2">↺ Seed prompt</button><button class="mini-btn" data-clear="2">Clear</button><span class="p-hint">Target ≈ 90–110 words · 10 min</span></div>
+    </div>
+    <div class="meta-card">
+      <div class="meta-row">
+        <div class="meta-field"><label for="fDate">Exam Date</label><input type="date" id="fDate" value="2026-12-05"></div>
+        <div class="meta-field"><label for="fSet">Set Code</label>
+          <select id="fSet"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option></select>
+        </div>
+      </div>
+      <div class="meta-row">
+        <button class="mini-btn hot" id="loadSet" style="flex:1">⚡ Load 30-Min Practice Set</button>
+        <button class="mini-btn" id="clearAll">Clear all</button>
+      </div>
+      <div class="status-line" id="statusLine">—</div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= WORKSPACE ================= -->
+<main class="workspace" id="workspace">
+  <div id="stage" class="boot"></div>
+</main>
+
+<div class="print-hint"><kbd>Ctrl</kbd> + <kbd>P</kbd> · A4 · margins “None” · duplex flip on long edge</div>
+<div class="zoombar" aria-label="Zoom">
+  <button id="zOut" aria-label="Zoom out">−</button>
+  <span class="zval" id="zVal">100%</span>
+  <button id="zIn" aria-label="Zoom in">+</button>
+  <button class="fit on" id="zFit">FIT</button>
+</div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+/* ================================================================
+   STATE — reusable for any future exam prompts
+================================================================ */
+const PXMM = 96/25.4, SHEET_PX = 210*PXMM, LS='iba-written-studio-v1';
+const SEEDS = [
+  'Task 1 — Argumentative Essay (15 Marks | 15 Mins | ~160–180 words): "Artificial Intelligence is rapidly automating entry-level analytical and writing tasks. Does this shift threaten fresh university graduates in Bangladesh, or create better opportunities for them? Take a clear stand and support your argument with specific reasons."',
+  'Task 2 — Case / Problem-Solution (15 Marks | 15 Mins | ~160–180 words): "Despite rapid growth in digital payments and social media commerce, many small local businesses in Dhaka struggle to retain customers after a first purchase. Identify two primary causes of this issue and propose two practical, low-cost solutions."',
+  'Task 3 — Summary / Précis (10 Marks | 10 Mins | ~90–110 words): "Summarise the following in your own words: Remote work has opened global clients to Bangladeshi freelancers, yet unreliable power, slow refunds and weak client trust still limit repeat income. Platforms that verify skills and guarantee payments are growing fastest."'
+];
+const DEFAULTS = {format:2, pages:2, prompts:[...SEEDS], date:'2026-12-05', set:'', showPrompt:true, hand:false};
+let S = load(), curZoom=1, fitMode=true;
+function load(){ try{const r=localStorage.getItem(LS); if(!r) return structuredClone(DEFAULTS);
+  const p=JSON.parse(r); return {...structuredClone(DEFAULTS),...p,prompts:[...(p.prompts||SEEDS)]};}catch(e){return structuredClone(DEFAULTS);} }
+function save(){ try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){} }
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const marksPer=()=>S.format===3?10:15;
+const nQ=()=>S.format;
+const wordTarget=m=>m===15?'≈ 160–180 words · 15 min':'≈ 90–110 words · 10 min';
+function fmtDate(d){ if(!d) return '—'; const [y,m,dd]=d.split('-'); return `${dd}/${m}/${y}`; }
+function mmH(el){ return el.getBoundingClientRect().height/(curZoom||1)/PXMM; }
+
+/* handwriting sample lines (screen-only layout test) */
+const HW=[
+  'Artificial intelligence is reshaping the entry-level job market faster than',
+  'most graduates expect. In my view, this shift creates more opportunity',
+  'than threat for students who adapt early. First, automation removes',
+  'repetitive tasks, not judgement — analysts who can question a model\u2019s',
+  'output become more valuable, not less. Second, Bangladesh\u2019s freelancing',
+  'sector already shows that global demand rewards skill, not geography.',
+  'However, the transition is uneven: graduates from weak programmes',
+  'face real displacement unless universities redesign assessment toward',
+  'critical reasoning. Therefore, the honest answer is conditional — AI',
+  'threatens unprepared graduates and rewards prepared ones. The policy',
+  'priority is clear: teach verification, argument and data literacy from',
+  'the first semester, and treat AI tools as instruments, not substitutes.',
+  'A graduate who can frame a problem will always outrank a tool that',
+  'can only answer one. The opportunity is real, but it must be earned.'
+];
+
+/* ================================================================
+   SHEET BUILDERS
+================================================================ */
+function headerBox(){
+  return `<div class="hd-box">
+    <div class="hd-inst">INSTITUTE OF BUSINESS ADMINISTRATION (IBA), UNIVERSITY OF DHAKA</div>
+    <div class="hd-exam">BBA ADMISSION TEST</div>
+    <div class="hd-meta">PART B: DESCRIPTIVE WRITING&nbsp;&nbsp;|&nbsp;&nbsp;TIME: 30 MINUTES&nbsp;&nbsp;|&nbsp;&nbsp;FULL MARKS: 30</div>
+  </div>`;
+}
+function metaStrip(){
+  const m=marksPer(), qs=Array.from({length:nQ()},(_,i)=>`<div class="mk">Q${i+1}: <span><span class="blank"></span> /${m}</span></div>`).join('');
+  return `<div class="md-strip">
+    <div class="md-cell"><span class="md-cap">ROLL NUMBER (7 DIGITS)</span><span class="roll-boxes">${'<i></i>'.repeat(7)}</span></div>
+    <div class="md-cell"><span class="md-cap">SET (A/B/C/D)</span><span class="set-box">${esc(S.set)}</span></div>
+    <div class="md-cell"><span class="md-cap">DATE</span><span class="date-val">${fmtDate(S.date)}</span></div>
+    <div class="marks-box">${qs}<div class="mk total">Total: <span><span class="blank"></span> /30</span></div><span class="m-cap">EXAMINER ONLY</span></div>
+  </div>`;
+}
+function warnNote(){ return `<div class="warn-note">Write strictly within the designated lined space below. No extra sheets will be provided.</div>`; }
+function qBlock(i){
+  const m=marksPer(), txt=S.prompts[i]||'';
+  const showP=S.showPrompt && txt.trim();
+  return `<div class="qblock" data-q="${i}">
+    <div class="qhead"><span class="qtitle">Question ${i+1} (${m} Marks)</span><span class="qguide" data-guide>${wordTarget(m)}</span></div>
+    ${showP?`<div class="prompt">${esc(txt)}</div>`:''}
+    <div class="answer-box"><span class="margin-line"></span><div class="rules" data-rules></div></div>
+  </div>`;
+}
+function foot(page,total,side){
+  return `<footer class="sheet-foot"><span>Part B · Descriptive Writing — answer within the ruled space only · No extra sheets</span><span class="pg">PAGE ${page} OF ${total}${side?' · '+side:''}</span></footer>`;
+}
+function buildPage1(){
+  const s=document.createElement('section'); s.className='sheet'; s.id='pg1';
+  const compact=S.pages===1;
+  const qs=compact?Array.from({length:nQ()},(_,i)=>i):[0];
+  s.innerHTML=`${headerBox()}${metaStrip()}${warnNote()}
+    <div class="qwrap">${qs.map(qBlock).join('')}</div>
+    ${foot(1,compact?1:2,compact?'COMPACT':'FRONT')}`;
+  return s;
+}
+function buildPage2(){
+  const s=document.createElement('section'); s.className='sheet'; s.id='pg2';
+  const qs=S.format===3?[1,2]:[1];
+  s.innerHTML=`<div class="p2-head">
+      <span class="p2-title">PART B: DESCRIPTIVE WRITING (CONTINUED — PAGE 2 OF 2)</span>
+      <span class="p2-id"><span class="cap">ROLL</span><span class="mini">${'<i></i>'.repeat(7)}</span><span class="cap">SET</span><span class="mini-set">${esc(S.set)}</span></span>
+    </div>
+    <div class="qwrap">${qs.map(qBlock).join('')}</div>
+    ${foot(2,2,'BACK')}`;
+  return s;
+}
+
+/* ================================================================
+   LINE FILL — fixed 18/22 standard, even splits elsewhere, zero overflow
+================================================================ */
+function fillSheet(sheet, targets){
+  const report=[];
+  sheet.querySelectorAll('.qblock').forEach(block=>{
+    const qi=+block.dataset.q;
+    const rules=block.querySelector('[data-rules]');
+    const box=block.querySelector('.answer-box');
+    const cap=Math.max(0,Math.floor(mmH(box)/8.5));
+    let want=targets[qi];
+    let count=Math.min(want,cap);
+    const reduced=count<want;
+    let html='';
+    for(let i=1;i<=count;i++){
+      const hw=S.hand?`<span class="hw">${esc(HW[(i-1+qi*3)%HW.length])}</span>`:'';
+      const num=i%5===0?`<span class="lnum">${i}</span>`:'';
+      html+=`<div class="rule">${num}${hw}</div>`;
+    }
+    rules.innerHTML=html;
+    const guide=block.querySelector('[data-guide]');
+    guide.textContent=`${count} lines · ${wordTarget(marksPer())}`;
+    report.push({qi,count,want,cap,reduced});
+    // prompt overflow guard
+    const pr=block.querySelector('.prompt');
+    if(pr && mmH(pr)+8 > mmH(box)+mmH(pr)) block.dataset.tight='1';
+  });
+  return report;
+}
+function computeTargets(){
+  // standard 2-page / 2-task: exactly 18 front, 22 back (IBA fixed space)
+  if(S.pages===2 && S.format===2) return {0:18,1:22};
+  // measured even splits handled after DOM build (needs capacities)
+  return null;
+}
+
+/* ================================================================
+   MASTER RENDER
+================================================================ */
+const stage=$('stage'), workspace=$('workspace');
+let lastReport=[];
+function render(){
+  stage.innerHTML='';
+  const p1=buildPage1(); stage.append(p1);
+  let p2=null;
+  if(S.pages===2){ p2=buildPage2(); stage.append(p2); }
+
+  const fixed=computeTargets();
+  let targets;
+  if(fixed){ targets=fixed; }
+  else{
+    // even split: measure every block's capacity, equalise across shared pages
+    const caps={};
+    [p1,p2].filter(Boolean).forEach(sh=>sh.querySelectorAll('.qblock').forEach(b=>{
+      caps[+b.dataset.q]=Math.max(0,Math.floor(mmH(b.querySelector('.answer-box'))/8.5));
+    }));
+    targets={};
+    if(S.pages===2 && S.format===3){
+      // Q1 keeps the standard front-side space; Q2 & Q3 share the back evenly
+      targets[0]=Math.min(18,caps[0]);
+      const even=Math.min(caps[1],caps[2]);
+      targets[1]=even; targets[2]=even;
+    }else{
+      const even=Math.min(...Object.values(caps));
+      Object.keys(caps).forEach(k=>targets[k]=even);
+    }
+  }
+  lastReport=[...fillSheet(p1,targets),...(p2?fillSheet(p2,targets):[])];
+  updateStatus(); syncUI(); save();
+}
+function updateStatus(){
+  const parts=lastReport.map(r=>`Q${r.qi+1} <b>${r.count}</b>`).join(' · ');
+  const total=lastReport.reduce((a,r)=>a+r.count,0);
+  const reduced=lastReport.filter(r=>r.reduced);
+  let html=`${S.pages===2?'Front + Back duplex':'Single-page compact'} · ${parts} lines · <b>${total}</b> total @ 8.5 mm`;
+  if(reduced.length) html+=`<br><span class="warn">⚠ Auto-fit: ${reduced.map(r=>`Q${r.qi+1} ${r.count}/${r.want}`).join(', ')} — prompt too long, shorten text for full lines.</span>`;
+  if(lastReport.some(r=>r.count===0)) html+=`<br><span class="bad">✖ A question has no ruled space left — shorten its prompt.</span>`;
+  $('statusLine').innerHTML=html;
+}
+
+/* ================================================================
+   UI SYNC & EVENTS
+================================================================ */
+function syncUI(){
+  document.querySelectorAll('#segFormat button').forEach(b=>b.classList.toggle('on',+b.dataset.val===S.format));
+  document.querySelectorAll('#segPages button').forEach(b=>b.classList.toggle('on',+b.dataset.val===S.pages));
+  $('tPrompt').checked=S.showPrompt; $('tHand').checked=S.hand;
+  $('fDate').value=S.date; $('fSet').value=S.set;
+  for(let i=0;i<3;i++){
+    const ta=$('p'+(i+1)); if(ta.value!==S.prompts[i]) ta.value=S.prompts[i];
+    const wc=(S.prompts[i].trim().match(/\S+/g)||[]).length;
+    const w=$('w'+(i+1)); w.textContent=wc+' words';
+    const target=S.format===3?[90,110]:[160,180];
+    w.classList.toggle('ok',wc>=target[0]&&wc<=target[1]+40);
+    $('tag'+(i+1)).textContent=`Q${i+1} · ${marksPer()} MARKS`;
+  }
+  $('card3').classList.toggle('hidden',S.format!==3);
+  document.querySelectorAll('.p-hint').forEach((h,i)=>h.textContent=`Target ${wordTarget(marksPer())}`);
+}
+let deb;
+function queueRender(){ clearTimeout(deb); deb=setTimeout(render,120); }
+
+$('segFormat').addEventListener('click',e=>{const b=e.target.closest('button[data-val]');if(!b)return;
+  S.format=+b.dataset.val; render();
+  toast(S.format===3?'3-task format — 10 + 10 + 10, back side split evenly':'Standard format — 15 + 15, 18 front / 22 back lines','info');});
+$('segPages').addEventListener('click',e=>{const b=e.target.closest('button[data-val]');if(!b)return;
+  S.pages=+b.dataset.val; render();
+  toast(S.pages===2?'Real IBA layout — print duplex, flip on long edge':'Compact single-page drill layout','info');});
+for(let i=0;i<3;i++){
+  $('p'+(i+1)).addEventListener('input',e=>{S.prompts[i]=e.target.value;queueRender();
+    const wc=(e.target.value.trim().match(/\S+/g)||[]).length; $('w'+(i+1)).textContent=wc+' words';});
+}
+document.querySelectorAll('[data-seed]').forEach(b=>b.onclick=()=>{S.prompts[+b.dataset.seed]=SEEDS[+b.dataset.seed];render();toast('Practice prompt restored','ok');});
+document.querySelectorAll('[data-clear]').forEach(b=>b.onclick=()=>{S.prompts[+b.dataset.clear]='';render();});
+$('clearAll').onclick=()=>{S.prompts=['','',''];render();toast('Prompts cleared — ready for your next exam','warn');};
+$('loadSet').onclick=()=>{S.prompts=[...SEEDS];S.format=2;S.pages=2;S.date='2026-12-05';render();toast('30-minute practice set loaded — start the timer and write!','ok');};
+$('fDate').addEventListener('change',()=>{S.date=$('fDate').value;render();});
+$('fSet').addEventListener('change',()=>{S.set=$('fSet').value;render();});
+$('tPrompt').addEventListener('change',()=>{S.showPrompt=$('tPrompt').checked;render();});
+$('tHand').addEventListener('change',()=>{S.hand=$('tHand').checked;render();
+  toast(S.hand?'Handwriting preview on — screen only, never prints':'Handwriting preview off','info');});
+$('printBtn').onclick=()=>{toast('Print dialog: A4 · margins None · duplex flip on long edge','info');setTimeout(()=>window.print(),120);};
+
+/* ================================================================
+   30-MINUTE TIMER
+================================================================ */
+const TOTAL=1800, CIRC=87.96;
+let remain=TOTAL, running=false, endAt=0, tick=null;
+function paintTimer(){
+  const m=Math.floor(remain/60), s=remain%60;
+  $('tVal').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  $('ringFg').style.strokeDashoffset=(CIRC*(1-remain/TOTAL)).toFixed(2);
+  const t=$('timer');
+  t.classList.toggle('warn',remain<=300&&remain>60);
+  t.classList.toggle('danger',remain<=60);
+  $('tStart').textContent=running?'❚❚':'▶';
+}
+function startTick(){
+  clearInterval(tick);
+  tick=setInterval(()=>{
+    remain=Math.max(0,Math.round((endAt-Date.now())/1000));
+    paintTimer();
+    if(remain===0){running=false;clearInterval(tick);paintTimer();
+      toast('Time\u2019s up — pens down. Check your word counts.','bad');}
+    else if(remain===300) toast('5 minutes left — finish your conclusion.','warn');
+  },250);
+}
+$('tStart').onclick=()=>{
+  if(running){running=false;clearInterval(tick);remain=Math.max(0,Math.round((endAt-Date.now())/1000));}
+  else{ if(remain===0) remain=TOTAL; endAt=Date.now()+remain*1000; running=true; startTick(); }
+  paintTimer();
+};
+$('tReset').onclick=()=>{running=false;clearInterval(tick);remain=TOTAL;paintTimer();toast('Timer reset to 30:00','info');};
+paintTimer();
+
+/* ================================================================
+   ZOOM / TOASTS / BOOT
+================================================================ */
+function setZoom(z){curZoom=clamp(z,.25,2);stage.style.zoom=curZoom;
+  $('zVal').textContent=Math.round(curZoom*100)+'%';$('zFit').classList.toggle('on',fitMode);}
+function fitZoom(){return clamp((workspace.clientWidth-52)/SHEET_PX,.25,1.5);}
+$('zIn').onclick=()=>{fitMode=false;setZoom(curZoom+.1);};
+$('zOut').onclick=()=>{fitMode=false;setZoom(curZoom-.1);};
+$('zFit').onclick=()=>{fitMode=true;setZoom(fitZoom());};
+window.addEventListener('resize',()=>{if(fitMode)setZoom(fitZoom());});
+window.addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||''))return;
+  if(e.key==='+'||e.key==='='){fitMode=false;setZoom(curZoom+.1);}
+  else if(e.key==='-'){fitMode=false;setZoom(curZoom-.1);}
+  else if(e.key==='0'){fitMode=true;setZoom(fitZoom());}
+});
+function toast(msg,tone='ok'){
+  const t=document.createElement('div');t.className='toast '+tone;
+  t.innerHTML=`<span class="ic"></span><span>${esc(msg)}</span>`;
+  $('toasts').append(t);
+  setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),320);},2800);
+}
+setZoom(fitZoom());
+render();
+setTimeout(()=>stage.classList.remove('boot'),900);
+</script>
+</body>
+</html>

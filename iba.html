@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DU IBA BBA Full Exam Booklet & OMR Studio — OMR Press</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   OMR PRESS · DU IBA BBA STUDIO — ink & maroon exam-room palette
+   ============================================================ */
+:root{
+  --ink-950:#0b0e1a; --ink-900:#10142a; --ink-800:#161c36; --ink-700:#1f2747;
+  --line:#2b3357; --line-soft:#232b4d;
+  --maroon:#8f1d3f; --crimson:#c4122f; --crimson-hot:#e62544;
+  --amber:#f5a524; --blue:#3e7bfa; --green:#3ecf8e; --rose:#ff5d7e;
+  --paper:#f6f1e6; --paper-dim:#e9e2d2;
+  --txt:#eef0fa; --txt-dim:#a9b1cc; --txt-faint:#6f7899;
+  --ui-font:'Space Grotesk',system-ui,Segoe UI,Arial,sans-serif;
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --topbar-h:58px; --side-w:344px;
+  --rad:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ui-font); background:var(--ink-950); color:var(--txt);
+  min-height:100vh; overflow:hidden;
+}
+::selection{background:var(--crimson);color:#fff}
+button{font-family:inherit;cursor:pointer}
+input,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:6px}
+
+/* ---------- custom scrollbars, in-palette ---------- */
+.sidebar::-webkit-scrollbar,.workspace::-webkit-scrollbar{width:11px}
+.sidebar::-webkit-scrollbar-track,.workspace::-webkit-scrollbar-track{background:var(--ink-900)}
+.sidebar::-webkit-scrollbar-thumb,.workspace::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--maroon),var(--crimson));
+  border:3px solid var(--ink-900);border-radius:8px}
+.sidebar::-webkit-scrollbar-thumb:hover,.workspace::-webkit-scrollbar-thumb:hover{background:var(--crimson-hot)}
+.sidebar,.workspace{scrollbar-width:thin;scrollbar-color:var(--crimson) var(--ink-900)}
+
+/* ============================ TOP BAR ============================ */
+.topbar{
+  position:fixed;inset:0 0 auto 0;height:var(--topbar-h);z-index:60;
+  display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:linear-gradient(90deg,rgba(16,20,42,.96),rgba(22,28,54,.96));
+  border-bottom:1px solid var(--line);backdrop-filter:blur(10px);
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:none}
+.brand-name{font-weight:700;font-size:15px;letter-spacing:.06em;white-space:nowrap}
+.brand-name em{font-style:normal;color:var(--amber)}
+.brand-sub{font-size:10px;color:var(--txt-dim);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.menu-btn{display:none;background:var(--ink-700);border:1px solid var(--line);color:var(--txt);
+  width:38px;height:38px;border-radius:10px;font-size:17px;line-height:1}
+.page-chips{display:flex;gap:6px;margin-left:8px}
+.page-chip{
+  background:transparent;border:1px solid var(--line);color:var(--txt-dim);
+  font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:7px 12px;border-radius:999px;
+  transition:all .18s ease;white-space:nowrap;
+}
+.page-chip:hover{border-color:var(--crimson);color:var(--txt)}
+.page-chip.active{background:linear-gradient(120deg,var(--maroon),var(--crimson));border-color:transparent;color:#fff;
+  box-shadow:0 2px 14px rgba(196,18,47,.45)}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.mode-seg{display:flex;background:var(--ink-900);border:1px solid var(--line);border-radius:999px;padding:3px}
+.mode-seg button{
+  border:none;background:transparent;color:var(--txt-dim);font-size:12px;font-weight:700;
+  letter-spacing:.05em;padding:6px 14px;border-radius:999px;transition:all .18s ease;display:flex;align-items:center;gap:6px}
+.mode-seg button .dot{width:9px;height:9px;border-radius:50%;background:var(--crimson);box-shadow:0 0 8px rgba(196,18,47,.8)}
+.mode-seg button[data-val="bw"] .dot{background:#cfd4e6;box-shadow:none}
+.mode-seg button.on{background:var(--ink-700);color:var(--txt)}
+.mode-seg button.on[data-val="red"]{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff}
+.print-btn{
+  display:flex;align-items:center;gap:8px;border:none;color:#fff;font-weight:700;font-size:13px;
+  letter-spacing:.05em;padding:10px 18px;border-radius:11px;
+  background:linear-gradient(120deg,var(--crimson),var(--maroon) 70%);
+  box-shadow:0 4px 18px rgba(196,18,47,.45),inset 0 1px 0 rgba(255,255,255,.22);
+  transition:transform .15s ease,box-shadow .15s ease;
+}
+.print-btn:hover{transform:translateY(-1px);box-shadow:0 7px 24px rgba(196,18,47,.6)}
+.print-btn:active{transform:translateY(0) scale(.97)}
+
+/* ============================ SIDEBAR ============================ */
+.sidebar{
+  position:fixed;top:var(--topbar-h);left:0;bottom:0;width:var(--side-w);z-index:55;
+  background:linear-gradient(180deg,var(--ink-900),var(--ink-950) 60%);
+  border-right:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;
+  padding:18px 18px 26px;transition:transform .28s cubic-bezier(.4,0,.2,1);
+}
+.side-sec{margin-bottom:22px}
+.side-head{display:flex;align-items:center;gap:9px;margin-bottom:12px}
+.side-num{
+  width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;
+  font-size:11px;font-weight:700;color:#fff;
+  background:linear-gradient(135deg,var(--maroon),var(--crimson));box-shadow:0 2px 8px rgba(196,18,47,.4)}
+.side-title{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--txt-dim)}
+.side-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+
+/* preset card */
+.preset-card{
+  position:relative;border-radius:var(--rad);padding:16px;margin-bottom:24px;overflow:hidden;
+  background:linear-gradient(135deg,#2a0f1e 0%,var(--maroon) 55%,var(--crimson) 110%);
+  border:1px solid rgba(255,120,140,.35);
+  box-shadow:0 8px 28px rgba(143,29,63,.4),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.preset-card::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;
+  background:radial-gradient(circle,rgba(245,165,36,.4),transparent 70%);pointer-events:none}
+.preset-kicker{font-size:10px;font-weight:700;letter-spacing:.22em;color:#ffd9a1;text-transform:uppercase;margin-bottom:5px}
+.preset-name{font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.15;color:#fff;margin-bottom:9px}
+.preset-meta{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px}
+.preset-meta span{font-size:10px;font-weight:600;padding:3px 8px;border-radius:999px;
+  background:rgba(0,0,0,.28);color:#ffe6c4;border:1px solid rgba(255,255,255,.16)}
+.preset-btn{
+  width:100%;border:none;border-radius:10px;padding:11px;font-size:13px;font-weight:700;letter-spacing:.06em;
+  color:var(--maroon);background:linear-gradient(120deg,#ffe9c9,var(--amber));
+  box-shadow:0 4px 16px rgba(245,165,36,.4);transition:transform .15s ease,box-shadow .15s ease;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.preset-btn:hover{transform:translateY(-1px);box-shadow:0 7px 22px rgba(245,165,36,.55)}
+.preset-btn:active{transform:scale(.97)}
+
+/* fields */
+.field{margin-bottom:11px}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--txt-dim);letter-spacing:.06em;margin-bottom:5px}
+.field input[type=text],.field input[type=date],.field select{
+  width:100%;background:var(--ink-800);border:1px solid var(--line);color:var(--txt);
+  border-radius:9px;padding:9px 11px;font-size:13px;transition:border-color .15s ease,box-shadow .15s ease}
+.field input:hover,.field select:hover{border-color:#3a4470}
+.field input:focus,.field select:focus{outline:none;border-color:var(--crimson);box-shadow:0 0 0 3px rgba(196,18,47,.22)}
+.field input[type=date]{color-scheme:dark}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--txt-dim) 50%),linear-gradient(135deg,var(--txt-dim) 50%,transparent 50%);
+  background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.field select:disabled{opacity:.4;cursor:not-allowed}
+
+/* number + slider */
+.q-row{display:flex;gap:10px;align-items:center;margin-bottom:9px}
+.q-num{width:74px;flex:none;background:var(--ink-800);border:1px solid var(--line);color:var(--amber);
+  font-weight:700;font-size:16px;text-align:center;border-radius:9px;padding:8px 4px}
+.q-num:focus{outline:none;border-color:var(--crimson);box-shadow:0 0 0 3px rgba(196,18,47,.22)}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;
+  background:linear-gradient(90deg,var(--crimson) var(--fill,50%),var(--ink-700) var(--fill,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#ff8296,var(--crimson));border:2px solid #fff;
+  box-shadow:0 2px 10px rgba(196,18,47,.6);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--crimson);border:2px solid #fff;cursor:grab}
+.chips-label{font-size:10px;color:var(--txt-faint);letter-spacing:.12em;text-transform:uppercase;margin:8px 0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{
+  background:var(--ink-800);border:1px solid var(--line);color:var(--txt-dim);
+  font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:8px;min-width:34px;
+  transition:all .14s ease}
+.chip:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-1px)}
+.chip.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));border-color:transparent;color:#fff;
+  box-shadow:0 2px 10px rgba(196,18,47,.45)}
+
+/* segmented */
+.seg{display:flex;background:var(--ink-800);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:none;background:transparent;color:var(--txt-dim);font-size:12px;font-weight:700;
+  padding:7px 4px;border-radius:8px;transition:all .15s ease;letter-spacing:.03em}
+.seg button:hover{color:var(--txt)}
+.seg button.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff;box-shadow:0 2px 8px rgba(196,18,47,.4)}
+.seg.seg-blue button.on{background:linear-gradient(120deg,#2b5cd9,var(--blue));box-shadow:0 2px 8px rgba(62,123,250,.4)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* stepper */
+.stepper{display:flex;align-items:center;background:var(--ink-800);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stepper button{width:36px;height:36px;border:none;background:var(--ink-700);color:var(--txt);font-size:17px;font-weight:700;transition:background .14s}
+.stepper button:hover{background:var(--crimson)}
+.stepper button:disabled{opacity:.35;cursor:not-allowed;background:var(--ink-700)}
+.stepper .step-val{flex:1;text-align:center;font-weight:700;font-size:15px;color:var(--amber)}
+
+/* switches */
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;
+  border-radius:10px;border:1px solid transparent;transition:all .15s ease;margin-bottom:4px}
+.switch-row:hover{background:var(--ink-800);border-color:var(--line-soft)}
+.switch-txt{min-width:0}
+.switch-txt b{display:block;font-size:12.5px;font-weight:600;color:var(--txt)}
+.switch-txt small{display:block;font-size:10.5px;color:var(--txt-faint);margin-top:1px}
+.switch{position:relative;width:40px;height:22px;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;z-index:2;margin:0}
+.switch .track{position:absolute;inset:0;border-radius:999px;background:var(--ink-700);border:1px solid var(--line);transition:all .2s ease}
+.switch .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#8b93b5;transition:all .22s cubic-bezier(.34,1.56,.64,1)}
+.switch input:checked ~ .track{background:linear-gradient(120deg,var(--maroon),var(--crimson));border-color:transparent;box-shadow:0 0 12px rgba(196,18,47,.5)}
+.switch input:checked ~ .knob{left:21px;background:#fff}
+.switch input:disabled ~ .track{opacity:.35}
+.switch input:disabled{cursor:not-allowed}
+.switch-row.dim{opacity:.45;pointer-events:none}
+
+/* check line */
+.check-line{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:10px;cursor:pointer;
+  border:1px dashed var(--line);transition:all .15s ease;margin-top:8px}
+.check-line:hover{border-color:var(--amber)}
+.check-line input{accent-color:var(--crimson);width:15px;height:15px;margin-top:1px;cursor:pointer}
+.check-line span{font-size:12px;color:var(--txt-dim);line-height:1.4}
+.check-line b{color:var(--txt)}
+.check-line.dim{opacity:.45;pointer-events:none}
+.info-note{font-size:10.5px;color:var(--txt-faint);line-height:1.5;padding:8px 10px;border-left:2px solid var(--blue);
+  background:rgba(62,123,250,.08);border-radius:0 8px 8px 0;margin-top:8px}
+.info-note b{color:#9db9ff}
+.split-note{font-size:10.5px;color:#ffd9a1;line-height:1.55;padding:8px 10px;border-left:2px solid var(--amber);
+  background:rgba(245,165,36,.08);border-radius:0 8px 8px 0;margin-top:8px}
+
+.side-foot{display:flex;gap:10px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line-soft)}
+.reset-btn{flex:1;background:var(--ink-800);border:1px solid var(--line);color:var(--txt-dim);font-weight:600;font-size:12.5px;
+  padding:11px;border-radius:10px;transition:all .15s ease;display:flex;align-items:center;justify-content:center;gap:7px}
+.reset-btn:hover{border-color:var(--rose);color:var(--rose)}
+.done-btn{display:none;flex:1;background:linear-gradient(120deg,var(--maroon),var(--crimson));border:none;color:#fff;
+  font-weight:700;font-size:12.5px;padding:11px;border-radius:10px}
+
+.scrim{display:none;position:fixed;inset:0;z-index:54;background:rgba(5,7,15,.66);backdrop-filter:blur(3px)}
+
+/* ============================ WORKSPACE ============================ */
+.workspace{
+  position:fixed;top:var(--topbar-h);left:var(--side-w);right:0;bottom:0;overflow:auto;
+  background:
+    radial-gradient(1000px 600px at 85% -10%,rgba(143,29,63,.32),transparent 60%),
+    radial-gradient(800px 500px at -10% 110%,rgba(62,123,250,.16),transparent 60%),
+    radial-gradient(600px 400px at 60% 55%,rgba(245,165,36,.06),transparent 65%),
+    var(--ink-950);
+}
+.workspace::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E")}
+.workspace::after{content:"";position:fixed;left:var(--side-w);right:0;top:var(--topbar-h);height:200px;pointer-events:none;z-index:0;
+  background:linear-gradient(180deg,rgba(11,14,26,.7),transparent)}
+#stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:30px;
+  padding:34px 20px 130px;width:max-content;min-width:100%;margin:0 auto}
+.stage.boot .sheet{animation:sheetIn .6s cubic-bezier(.22,1,.36,1) both}
+.stage.boot .sheet:nth-child(2){animation-delay:.12s}
+.stage.boot .sheet:nth-child(3){animation-delay:.22s}
+@keyframes sheetIn{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
+
+.page-tag{align-self:center;font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--txt-faint);display:flex;align-items:center;gap:10px;margin-bottom:-18px}
+.page-tag::before,.page-tag::after{content:"";width:44px;height:1px;background:var(--line)}
+.page-tag b{color:var(--amber)}
+
+/* ============================ THE A4 SHEET ============================ */
+.sheet{
+  width:210mm;height:297mm;flex:none;background:#fffdf7;color:#1a1a1a;
+  padding:9mm 10mm 8mm;position:relative;display:flex;flex-direction:column;overflow:hidden;
+  font-family:var(--ui-font);border-radius:3px;
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 12px 44px rgba(0,0,0,.55),0 3px 12px rgba(0,0,0,.4);
+  --ink:#c4122f; --ink-soft:rgba(196,18,47,.12); --d:3.4mm;
+}
+#stage[data-mode="bw"] .sheet{--ink:#161616;--ink-soft:rgba(20,20,20,.1)}
+.sheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* --- OMR header --- */
+.omr-head{text-align:center;padding-bottom:2.4mm;border-bottom:.5mm solid var(--ink);margin-bottom:2.6mm}
+.omr-inst{font-family:var(--serif);font-weight:900;font-size:5mm;line-height:1.12;color:var(--ink);letter-spacing:.01em}
+.omr-exam{font-size:3.1mm;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-top:1.2mm;color:#222}
+.omr-meta{display:flex;justify-content:space-between;align-items:center;gap:4mm;margin-top:2mm;
+  border-top:.22mm solid var(--ink);padding-top:1.6mm;font-size:2.6mm;color:#333}
+.omr-meta .omr-tag{font-weight:700;letter-spacing:.14em;color:var(--ink);white-space:nowrap;font-size:2.4mm}
+.omr-meta span:first-child{font-weight:600}
+
+/* --- band: roll grid + right column --- */
+.omr-band{display:flex;gap:5mm;margin-bottom:2.8mm;align-items:stretch}
+.omr-band[hidden]{display:none}
+.roll-block{flex:none;border:.35mm solid var(--ink);border-radius:1.4mm;padding:1.8mm 2.2mm;background:var(--ink-soft)}
+.roll-title{font-size:2.5mm;font-weight:700;letter-spacing:.2em;color:var(--ink);margin-bottom:1.4mm;text-align:center}
+.roll-grid{display:grid;row-gap:.75mm;column-gap:1.1mm;justify-items:center;align-items:center}
+.roll-grid .rl{font-size:2.3mm;font-weight:700;color:#333;justify-self:end;padding-right:.6mm}
+.roll-box{width:100%;height:5.4mm;border:.3mm solid var(--ink);border-radius:.7mm;background:#fff}
+.bub{
+  width:var(--d);height:var(--d);border:.32mm solid var(--ink);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  font-size:calc(var(--d)*.52);font-weight:600;color:var(--ink);line-height:1;background:#fff;
+  transition:background .1s ease,color .1s ease;
+}
+.roll-grid .bub{--d:3.05mm}
+.omr-band-right{flex:1;display:flex;flex-direction:column;gap:2.2mm;min-width:0}
+.set-row{display:flex;align-items:center;gap:2.4mm;border:.35mm solid var(--ink);border-radius:1.4mm;padding:1.6mm 2.4mm}
+.set-row .lbl{font-size:2.5mm;font-weight:700;letter-spacing:.18em;color:var(--ink)}
+.set-row .bub{--d:3.9mm}
+.set-row .set-box{width:7mm;height:5.6mm;border:.3mm solid var(--ink);border-radius:.7mm;margin-left:auto;background:#fff}
+.set-row .hint{font-size:2.15mm;color:#555}
+.instr{border:.35mm solid var(--ink);border-radius:1.4mm;padding:1.8mm 2.4mm;flex:1}
+.instr h4{font-size:2.5mm;font-weight:700;letter-spacing:.2em;color:var(--ink);margin-bottom:1.1mm}
+.instr ul{list-style:none;font-size:2.42mm;line-height:1.42;color:#222}
+.instr li{padding-left:2.6mm;position:relative;margin-bottom:.5mm}
+.instr li::before{content:"▪";position:absolute;left:0;color:var(--ink);font-size:2mm;top:.3mm}
+.mark-ex{display:flex;align-items:center;gap:3.4mm;margin-top:1.4mm;padding-top:1.2mm;border-top:.2mm dashed var(--ink)}
+.mark-ex .ex{display:flex;align-items:center;gap:1.1mm;font-size:2.15mm;color:#333}
+.mark-ex .bub{--d:3.4mm;position:relative}
+.mark-ex .bub.fill{background:var(--ink);color:#fff}
+.mark-ex .bub.wrong{color:var(--ink)}
+.mark-ex .bub.half{background:linear-gradient(90deg,var(--ink) 50%,#fff 50%)}
+.mark-ex .bub.dot::after{content:"";width:1.1mm;height:1.1mm;border-radius:50%;background:var(--ink)}
+.ex-ok{color:#0a7d43;font-weight:700}.ex-no{color:#b3122e;font-weight:700}
+.sig-row{display:flex;gap:6mm;padding-top:1mm}
+.sig-cell{flex:1;border-top:.3mm solid #333;padding-top:1mm;font-size:2.3mm;color:#333;text-align:center;letter-spacing:.06em}
+
+/* --- question grid --- */
+.omr-grid{flex:1;min-height:0;display:flex;gap:0}
+.omr-col{flex:1;display:flex;flex-direction:column;min-width:0;padding:0 2.4mm}
+.omr-col + .omr-col{border-left:.22mm dashed #b9b2a2}
+.sec-head{
+  background:var(--ink);color:#fff;font-weight:700;letter-spacing:.08em;
+  display:flex;align-items:center;justify-content:space-between;gap:2mm;
+  padding:0 1.6mm;border-radius:.8mm;margin:.6mm 0;flex:none;overflow:hidden;white-space:nowrap;
+}
+.sec-head .sec-range{font-weight:600;opacity:.92}
+.qrow{display:flex;align-items:center;flex:none}
+.qrow .qn{text-align:right;font-weight:700;color:#222;flex:none;padding-right:1.6mm;font-variant-numeric:tabular-nums}
+.qrow .bubs{display:flex;align-items:center}
+.qrow .bub:hover{background:var(--ink);color:#fff}
+
+/* --- scanner marks --- */
+.timing{position:absolute;left:2.6mm;top:26mm;bottom:26mm;width:2.4mm;display:flex;flex-direction:column;justify-content:space-between}
+.timing i{display:block;height:5.5mm;background:#111;border-radius:.3mm}
+.sync{position:absolute;left:12mm;right:12mm;bottom:3.2mm;height:1.9mm;
+  background:repeating-linear-gradient(90deg,#111 0 3mm,transparent 3mm 6.2mm)}
+
+/* --- sheet footer --- */
+.sheet-foot{flex:none;display:flex;justify-content:space-between;align-items:center;gap:4mm;
+  border-top:.3mm solid var(--ink);margin-top:2.2mm;padding-top:1.5mm;font-size:2.35mm;color:#444}
+.sheet-foot .pg{font-weight:700;color:var(--ink);letter-spacing:.1em;white-space:nowrap}
+
+/* ============================ WRITTEN PAGES ============================ */
+.wp-inst-line{font-family:var(--serif);font-weight:700;font-size:3.4mm;color:var(--ink);text-align:center;margin-bottom:2.4mm}
+.wp-head{border:.5mm solid var(--ink);border-radius:1.6mm;overflow:hidden;margin-bottom:2.6mm;flex:none}
+.wp-titlebar{background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:4mm;
+  padding:2mm 3mm;font-size:3mm;font-weight:700;letter-spacing:.1em}
+.wp-titlebar .mt{white-space:nowrap;font-size:2.7mm;background:rgba(255,255,255,.16);padding:.8mm 2.2mm;border-radius:1mm}
+.wp-idrow{display:flex;gap:4mm;padding:2.6mm 3mm;align-items:stretch}
+.wp-roll .cap,.wp-set .cap{font-size:2.2mm;font-weight:700;letter-spacing:.18em;color:var(--ink);margin-bottom:1.2mm}
+.wp-roll .boxes{display:flex;gap:1.2mm}
+.wp-roll .boxes i{width:7.6mm;height:9mm;border:.35mm solid var(--ink);border-radius:.8mm;background:#fff;display:block}
+.wp-set .setbox{width:9mm;height:9mm;border:.35mm solid var(--ink);border-radius:.8mm;background:#fff}
+.score{flex:1;border-collapse:collapse;align-self:center}
+.score th,.score td{border:.3mm solid var(--ink);text-align:center;padding:1mm 2mm}
+.score th{font-size:2.3mm;font-weight:700;letter-spacing:.08em;color:var(--ink);background:var(--ink-soft)}
+.score th em{font-style:normal;font-weight:600;color:#555;font-size:2.1mm}
+.score td{height:8.6mm;background:#fff}
+.score .tot{background:var(--ink-soft)}
+.score th.tot{color:var(--ink)}
+.wp-rules{font-size:2.35mm;color:#444;padding:0 3mm 2.2mm;line-height:1.4}
+.wp-rules b{color:var(--ink)}
+.wp-tasks{flex:1;min-height:0;display:flex;flex-direction:column;gap:3.6mm}
+.task{flex:1;display:flex;flex-direction:column;min-height:0}
+.task-head{flex:none;display:flex;align-items:baseline;gap:2.6mm;border-bottom:.4mm solid var(--ink);padding-bottom:1.2mm;margin-bottom:1mm}
+.task-head .t-name{font-family:var(--serif);font-weight:700;font-size:3.5mm;color:#1a1a1a}
+.task-head .t-name b{color:var(--ink)}
+.task-head .t-marks{font-size:2.4mm;font-weight:700;color:#fff;background:var(--ink);padding:.6mm 2mm;border-radius:.9mm;white-space:nowrap}
+.task-head .t-guide{margin-left:auto;font-size:2.2mm;color:#777;white-space:nowrap}
+.lines{flex:1;min-height:0;position:relative;overflow:hidden}
+.lines .margin-line{position:absolute;left:12mm;top:0;bottom:0;width:.35mm;background:var(--ink);opacity:.75}
+.lines .rule{height:8mm;border-bottom:.24mm solid #c6c0b1}
+.lines .lnum{position:absolute;left:7mm;font-size:2.1mm;color:#a09a8b;transform:translateY(-100%);font-variant-numeric:tabular-nums}
+.wp3-head{flex:none;display:flex;justify-content:space-between;align-items:center;gap:4mm;
+  border:.45mm solid var(--ink);border-radius:1.4mm;padding:2.2mm 3mm;margin-bottom:3mm}
+.wp3-head .t{font-family:var(--serif);font-weight:900;font-size:3.8mm;color:var(--ink);line-height:1.15}
+.wp3-head .t small{display:block;font-family:var(--ui-font);font-weight:600;font-size:2.3mm;color:#555;letter-spacing:.06em;margin-top:.6mm}
+.wp3-id{display:flex;align-items:center;gap:2.6mm}
+.wp3-id .mini{display:flex;gap:.9mm}
+.wp3-id .mini i{width:5.6mm;height:7mm;border:.3mm solid var(--ink);border-radius:.6mm;display:block;background:#fff}
+.wp3-id .cap{font-size:2mm;font-weight:700;letter-spacing:.14em;color:var(--ink)}
+.wp3-id .taskbox{width:7mm;height:7mm;border:.3mm solid var(--ink);border-radius:.6mm;background:#fff}
+.wp3-id .grp{display:flex;flex-direction:column;gap:.8mm}
+
+/* ============================ ZOOM BAR / TOASTS ============================ */
+.zoombar{
+  position:fixed;right:22px;bottom:20px;z-index:58;display:flex;align-items:center;gap:4px;
+  background:rgba(16,20,42,.92);border:1px solid var(--line);border-radius:999px;padding:5px;
+  box-shadow:0 10px 34px rgba(0,0,0,.5);backdrop-filter:blur(8px)}
+.zoombar button{border:none;background:transparent;color:var(--txt-dim);width:36px;height:36px;border-radius:999px;
+  font-size:16px;font-weight:700;transition:all .14s ease}
+.zoombar button:hover{background:var(--ink-700);color:var(--txt)}
+.zoombar .fit{width:auto;padding:0 14px;font-size:11px;letter-spacing:.14em;font-weight:700}
+.zoombar .fit.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff}
+.zoombar .zval{font-size:11.5px;font-weight:700;color:var(--amber);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.print-hint{position:fixed;right:24px;bottom:72px;z-index:58;font-size:10.5px;color:var(--txt-faint);letter-spacing:.04em}
+.print-hint kbd{background:var(--ink-800);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font-family:inherit;color:var(--txt-dim)}
+.toast-wrap{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{
+  display:flex;align-items:center;gap:9px;background:rgba(16,20,42,.96);border:1px solid var(--line);
+  color:var(--txt);font-size:12.5px;font-weight:600;padding:11px 18px;border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,.55);animation:toastIn .3s cubic-bezier(.22,1,.36,1) both;max-width:88vw}
+.toast.out{animation:toastOut .3s ease both}
+.toast .ic{width:8px;height:8px;border-radius:50%;flex:none}
+.toast.ok .ic{background:var(--green);box-shadow:0 0 10px var(--green)}
+.toast.info .ic{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.toast.warn .ic{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(10px) scale(.96)}}
+
+/* ============================ RESPONSIVE ============================ */
+@media (max-width:1180px){.page-chips{display:none}}
+@media (max-width:1023px){
+  .menu-btn{display:block}
+  .sidebar{transform:translateX(-102%);box-shadow:20px 0 60px rgba(0,0,0,.5);width:min(344px,88vw)}
+  .sidebar.open{transform:none}
+  .scrim.show{display:block}
+  .workspace{left:0}
+  .workspace::after{left:0}
+  .done-btn{display:block}
+  .brand-sub{display:none}
+  .print-hint{display:none}
+}
+@media (max-width:560px){
+  .brand-name{font-size:13px}
+  .print-btn span{display:none}
+  .print-btn{padding:10px 13px}
+  .mode-seg button{padding:6px 9px;font-size:11px}
+  .topbar{gap:8px;padding:0 10px}
+}
+
+/* ============================ PRINT — A4 PERFECTION ============================ */
+@page{size:A4;margin:0}
+@media print{
+  html,body{overflow:visible;background:#fff;height:auto}
+  .topbar,.sidebar,.scrim,.zoombar,.print-hint,.toast-wrap,.page-tag{display:none !important}
+  .workspace{position:static;overflow:visible;background:#fff;height:auto}
+  .workspace::before,.workspace::after{display:none}
+  #stage{zoom:1 !important;display:block;width:auto;min-width:0;padding:0;margin:0}
+  .stage.boot .sheet{animation:none}
+  .sheet{
+    width:210mm;height:297mm;margin:0 !important;border-radius:0;box-shadow:none;background:#fff;
+    page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid;overflow:hidden;
+  }
+  .sheet:last-child{page-break-after:auto;break-after:auto}
+  .qrow .bub:hover{background:#fff;color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <button class="menu-btn" id="menuBtn" aria-label="Open controls">☰</button>
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+      <rect x="1" y="1" width="28" height="28" rx="7" fill="#161c36" stroke="#2b3357"/>
+      <circle cx="10" cy="10" r="3.1" fill="none" stroke="#c4122f" stroke-width="1.6"/>
+      <circle cx="20" cy="10" r="3.1" fill="#c4122f"/>
+      <circle cx="10" cy="20" r="3.1" fill="#f5a524"/>
+      <circle cx="20" cy="20" r="3.1" fill="none" stroke="#a9b1cc" stroke-width="1.6"/>
+    </svg>
+    <div>
+      <div class="brand-name">OMR <em>PRESS</em></div>
+      <div class="brand-sub">DU IBA BBA · Booklet &amp; OMR Studio</div>
+    </div>
+  </div>
+  <nav class="page-chips" id="pageChips" aria-label="Pages"></nav>
+  <div class="topbar-right">
+    <div class="mode-seg" id="modeSeg" role="group" aria-label="Print colour">
+      <button data-val="red" class="on"><span class="dot"></span>Red</button>
+      <button data-val="bw"><span class="dot"></span>B&amp;W</button>
+    </div>
+    <button class="print-btn" id="printBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      <span>Print Booklet</span>
+    </button>
+  </div>
+</header>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar" id="sidebar" aria-label="Sheet controls">
+
+  <div class="preset-card">
+    <div class="preset-kicker">One-click setup</div>
+    <div class="preset-name">DU IBA BBA<br>Full Mock Preset</div>
+    <div class="preset-meta">
+      <span>70 MCQ</span><span>A–E bubbles</span><span>7-digit roll</span><span>Set A–D</span><span>+ Written Part B</span>
+    </div>
+    <button class="preset-btn" id="presetBtn">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+      Apply DU IBA BBA Preset
+    </button>
+  </div>
+
+  <section class="side-sec">
+    <div class="side-head"><span class="side-num">1</span><span class="side-title">Identity</span><span class="side-rule"></span></div>
+    <div class="field"><label for="fInst">Institution Name</label><input type="text" id="fInst" autocomplete="off"></div>
+    <div class="field"><label for="fExam">Exam Name</label><input type="text" id="fExam" autocomplete="off"></div>
+    <div class="field"><label for="fSubj">Subject</label><input type="text" id="fSubj" autocomplete="off"></div>
+    <div class="field"><label for="fDate">Exam Date</label><input type="date" id="fDate"></div>
+  </section>
+
+  <section class="side-sec">
+    <div class="side-head"><span class="side-num">2</span><span class="side-title">Questions</span><span class="side-rule"></span></div>
+    <div class="q-row">
+      <input type="number" class="q-num" id="fN" min="1" max="100" aria-label="Number of questions">
+      <input type="range" id="fNRange" min="1" max="100" aria-label="Question count slider">
+    </div>
+    <div class="chips-label">Presets · multiples of 5</div>
+    <div class="chips" id="chips5"></div>
+    <div class="chips-label">Presets · multiples of 10</div>
+    <div class="chips" id="chips10"></div>
+  </section>
+
+  <section class="side-sec">
+    <div class="side-head"><span class="side-num">3</span><span class="side-title">Layout</span><span class="side-rule"></span></div>
+    <div class="two-col">
+      <div class="field"><label>Options / Question</label>
+        <div class="seg" id="segOpts"><button data-val="4">4 · A–D</button><button data-val="5">5 · A–E</button></div>
+      </div>
+      <div class="field"><label>Roll Number Digits</label>
+        <div class="stepper"><button id="rollMinus" aria-label="Fewer digits">−</button><span class="step-val" id="rollVal">6</span><button id="rollPlus" aria-label="More digits">+</button></div>
+      </div>
+    </div>
+    <div class="field"><label>Answer Columns</label>
+      <div class="seg seg-blue" id="segCols">
+        <button data-val="auto">Auto</button><button data-val="1">1</button><button data-val="2">2</button><button data-val="3">3</button><button data-val="4">4</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="side-sec">
+    <div class="side-head"><span class="side-num">4</span><span class="side-title">Sheet Elements</span><span class="side-rule"></span></div>
+    <div id="elToggles"></div>
+  </section>
+
+  <section class="side-sec">
+    <div class="side-head"><span class="side-num">5</span><span class="side-title">IBA Sections</span><span class="side-rule"></span></div>
+    <div class="switch-row">
+      <div class="switch-txt"><b>Sectional Headers</b><small>Group bubbles into labelled IBA sections</small></div>
+      <label class="switch"><input type="checkbox" id="tSectional"><span class="track"></span><span class="knob"></span></label>
+    </div>
+    <div class="split-note" id="splitNote"></div>
+  </section>
+
+  <section class="side-sec">
+    <div class="side-head"><span class="side-num">6</span><span class="side-title">Written Booklet</span><span class="side-rule"></span></div>
+    <div class="switch-row">
+      <div class="switch-txt"><b>Include Written Booklet</b><small>Page 2 · Part B descriptive test · 30 marks / 30 min</small></div>
+      <label class="switch"><input type="checkbox" id="tWritten"><span class="track"></span><span class="knob"></span></label>
+    </div>
+    <div id="writtenCtrls">
+      <div class="field" style="margin-top:10px"><label>Writing Prompts</label>
+        <div class="seg" id="segPrompts"><button data-val="2">2 Tasks · 15+15</button><button data-val="3">3 Tasks · 10×3</button></div>
+      </div>
+      <div class="field"><label for="fT1">Task 1 Prompt</label><select id="fT1"></select></div>
+      <div class="field"><label for="fT2">Task 2 Prompt</label><select id="fT2"></select></div>
+      <div class="field" id="t3Field"><label for="fT3">Task 3 Prompt</label><select id="fT3"></select></div>
+      <label class="check-line" id="extraLine">
+        <input type="checkbox" id="tExtra">
+        <span><b>Add Extra Ruled Continuation Page (Page 3)</b><br>Full-page 8&nbsp;mm ruled sheet for longer essays.</span>
+      </label>
+      <div class="info-note"><b>Real IBA space limits:</b> 8&nbsp;mm ruled lines, red margin rule, line numbers every 5th line and a live word-count guide per task.</div>
+    </div>
+  </section>
+
+  <div class="side-foot">
+    <button class="reset-btn" id="resetBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      Reset to Defaults
+    </button>
+    <button class="done-btn" id="doneBtn">Done</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- ================= WORKSPACE ================= -->
+<main class="workspace" id="workspace">
+  <div id="stage" class="stage boot" data-mode="red"></div>
+</main>
+
+<div class="print-hint"><kbd>Ctrl</kbd> + <kbd>P</kbd> to print · save as PDF from the dialog</div>
+<div class="zoombar" aria-label="Zoom">
+  <button id="zOut" aria-label="Zoom out">−</button>
+  <span class="zval" id="zVal">100%</span>
+  <button id="zIn" aria-label="Zoom in">+</button>
+  <button class="fit on" id="zFit">FIT</button>
+</div>
+<div class="toast-wrap" id="toasts"></div>
+
+<script>
+/* ================================================================
+   STATE
+================================================================ */
+const PXMM = 96/25.4, SHEET_PX = 210*PXMM;
+const LS_KEY = 'omrpress-du-iba-v2';
+const DEFAULTS = {
+  inst:'Sunrise Academic Care', exam:'Admission Model Test · Session 2026–27',
+  subj:'General Ability (Verbal · Quant · Logic)', date:'2026-12-05',
+  n:50, opts:4, cols:'auto', roll:6,
+  el:{roll:true, instr:true, set:true, sig:true, timing:true},
+  sectional:false, written:false, prompts:3, t1:'essay', t2:'case', t3:'data',
+  extra:false, mode:'red'
+};
+let S = load();
+let curZoom = 1, fitMode = true;
+
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(!raw) return structuredClone(DEFAULTS);
+    const p = JSON.parse(raw);
+    return {...structuredClone(DEFAULTS), ...p, el:{...DEFAULTS.el, ...(p.el||{})}};
+  }catch(e){ return structuredClone(DEFAULTS); }
+}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const TASK_TYPES = {
+  essay:  {label:'Essay / Argumentative Writing', words:'150–180'},
+  case:   {label:'Case / Problem-Solution',       words:'120–150'},
+  summary:{label:'Summary / Précis',              words:'80–100'},
+  data:   {label:'Data Interpretation / Report',  words:'100–130'},
+  letter: {label:'Formal Letter / Email',         words:'100–120'}
+};
+const ELEMENTS = [
+  ['roll','Roll number grid','Write-in boxes + 0–9 bubbles'],
+  ['instr','Instructions panel','Pen rules & marking examples'],
+  ['set','Set code bubbles','Booklet series A–D'],
+  ['sig','Signature block','Candidate & invigilator'],
+  ['timing','Timing marks','Scanner sync strip']
+];
+
+/* ================================================================
+   SECTION LOGIC — IBA split, flexible counts
+================================================================ */
+function getSections(n, sectional){
+  if(!sectional) return [{title:null, start:1, end:n}];
+  if(n<=30) return [{title:'SECTION I · PRACTICE DRILL', start:1, end:n}];
+  if(n<=55){
+    const e=Math.round(n*0.55);
+    return [{title:'SECTION I · ENGLISH',start:1,end:e},
+            {title:'SECTION II · MATHEMATICS',start:e+1,end:n}];
+  }
+  const e=Math.round(n*30/70), m=Math.round(n*25/70);
+  return [{title:'SECTION I · ENGLISH',start:1,end:e},
+          {title:'SECTION II · MATHEMATICS',start:e+1,end:e+m},
+          {title:'SECTION III · ANALYTICAL ABILITY',start:e+m+1,end:n}];
+}
+function totalPages(){ return 1 + (S.written?1:0) + (S.written&&S.extra?1:0); }
+function fmtDate(d){
+  if(!d) return '—';
+  const dt=new Date(d+'T00:00:00');
+  if(isNaN(dt)) return d;
+  return dt.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+/* ================================================================
+   RENDER — PAGE 1 : OMR
+================================================================ */
+function rollGridHTML(d){
+  let cells = `<i></i>` + Array.from({length:d},()=>`<span class="roll-box"></span>`).join('');
+  for(let r=0;r<10;r++){
+    cells += `<span class="rl">${r}</span>` + Array.from({length:d},()=>`<span class="bub"></span>`).join('');
+  }
+  return `<div class="roll-block">
+    <div class="roll-title">ROLL NUMBER</div>
+    <div class="roll-grid" style="grid-template-columns:4.2mm repeat(${d},4.8mm)">${cells}</div>
+  </div>`;
+}
+function setHTML(){
+  return `<div class="set-row"><span class="lbl">SET CODE</span>
+    ${['A','B','C','D'].map(l=>`<span class="bub">${l}</span>`).join('')}
+    <span class="hint">Fill the bubble matching your booklet series</span><span class="set-box"></span></div>`;
+}
+function instrHTML(){
+  return `<div class="instr"><h4>INSTRUCTIONS</h4><ul>
+    <li>Use a <b>black / blue ballpoint pen</b>. Darken <b>one</b> bubble completely for each question.</li>
+    <li>Do not fold, staple or crumple this sheet. Keep timing marks clean.</li>
+    <li>To cancel, erase fully or cross out the whole bubble and fill the correct one darkly.</li>
+  </ul>
+  <div class="mark-ex">
+    <span class="ex"><span class="bub fill">A</span><span class="ex-ok">✓ CORRECT</span></span>
+    <span class="ex"><span class="bub wrong">✗</span><span class="bub wrong">✓</span><span class="bub half"></span><span class="bub dot"></span><span class="ex-no">✗ WRONG</span></span>
+  </div></div>`;
+}
+function sigHTML(){
+  return `<div class="sig-row"><div class="sig-cell">Candidate's Signature</div><div class="sig-cell">Invigilator's Signature</div></div>`;
+}
+function buildOMR(total){
+  const s=document.createElement('section'); s.className='sheet'; s.id='p1';
+  const e=S.el, bandEmpty=!e.roll&&!e.instr&&!e.set&&!e.sig;
+  s.innerHTML=`
+    ${e.timing?`<div class="timing">${'<i></i>'.repeat(8)}</div>`:''}
+    <header class="omr-head">
+      <div class="omr-inst">${esc(S.inst)}</div>
+      <div class="omr-exam">${esc(S.exam)}</div>
+      <div class="omr-meta"><span>${esc(S.subj)}</span><span class="omr-tag">PART A · OMR ANSWER SHEET (MCQ)</span><span>Date: ${fmtDate(S.date)}</span></div>
+    </header>
+    <div class="omr-band" ${bandEmpty?'hidden':''}>
+      ${e.roll?rollGridHTML(S.roll):''}
+      ${(e.instr||e.set||e.sig)?`<div class="omr-band-right">${e.set?setHTML():''}${e.instr?instrHTML():''}${e.sig?sigHTML():''}</div>`:''}
+    </div>
+    <div class="omr-grid" id="omrGrid"></div>
+    <footer class="sheet-foot"><span>Machine-readable sheet · Do not write outside the marked areas</span><span class="pg">PAGE 1 / ${total}</span></footer>
+    ${e.timing?`<div class="sync"></div>`:''}`;
+  return s;
+}
+function mmH(el){ return el.getBoundingClientRect().height/(curZoom||1)/PXMM; }
+
+function fillOMR(sheet){
+  const grid=sheet.querySelector('#omrGrid');
+  const n=S.n, secs=getSections(n,S.sectional);
+  const c = S.cols==='auto' ? clamp(Math.ceil(n/26),1,4) : +S.cols;
+  const avail = Math.max(20, mmH(grid)-1.5);
+  const HU=1.8; // section-header height in row units
+
+  // pack sections into c columns; grow capacity until everything fits
+  function pack(cap){
+    const cols=[[]], used=[0]; let ci=0;
+    const nextCol=()=>{ ci++; if(ci>=c) return false; cols.push([]); used.push(0); return true; };
+    for(const sec of secs){
+      if(sec.title){
+        if(used[ci]>0 && used[ci]+HU+1>cap){ if(!nextCol()) return null; }
+        cols[ci].push({t:'h',sec,cont:false}); used[ci]+=HU;
+      }
+      for(let q=sec.start;q<=sec.end;q++){
+        if(used[ci]+1>cap){
+          if(!nextCol()) return null;
+          if(sec.title){
+            cols[ci].push({t:'h',sec,cont:true}); used[ci]+=HU;
+            if(used[ci]+1>cap){ if(!nextCol()) return null; cols[ci].push({t:'h',sec,cont:true}); used[ci]+=HU; }
+          }
+        }
+        cols[ci].push({t:'q',q}); used[ci]+=1;
+      }
+    }
+    return {cols, maxUsed:Math.max(...used)};
+  }
+  let cap=Math.ceil((n + secs.filter(x=>x.title).length*HU + (c-1)*HU)/c), packed=null;
+  for(let i=0;i<220 && !packed;i++){ packed=pack(cap); if(!packed) cap++; }
+  if(!packed) packed={cols:[secs.flatMap(sec=>[{t:'q',q:sec.start}])],maxUsed:1};
+
+  const rowH=clamp(avail/cap, 1.5, 5.4);
+  const d=Math.min(3.7, rowH*0.72);
+  const numW=Math.max(4.6, rowH*1.35), numF=clamp(rowH*0.46,1.5,2.6);
+  const secF=clamp(rowH*0.42,1.7,2.75), gap=Math.min(1.3,rowH*0.24);
+  const letters='ABCDE'.slice(0,S.opts).split('');
+
+  grid.innerHTML = packed.cols.map(col=>`<div class="omr-col">${col.map(it=>{
+    if(it.t==='h'){
+      return `<div class="sec-head" style="height:${(rowH*HU).toFixed(2)}mm;font-size:${secF.toFixed(2)}mm">
+        <span>${it.sec.title}${it.cont?' (CONT.)':''}</span><span class="sec-range">Q${it.sec.start}–Q${it.sec.end}</span></div>`;
+    }
+    return `<div class="qrow" style="height:${rowH.toFixed(2)}mm">
+      <span class="qn" style="width:${numW.toFixed(2)}mm;font-size:${numF.toFixed(2)}mm">${it.q}.</span>
+      <span class="bubs" style="gap:${gap.toFixed(2)}mm">${letters.map(l=>`<span class="bub" style="--d:${d.toFixed(2)}mm">${l}</span>`).join('')}</span></div>`;
+  }).join('')}</div>`).join('');
+}
+
+/* ================================================================
+   RENDER — PAGE 2 & 3 : WRITTEN BOOKLET
+================================================================ */
+function taskMarks(){ return S.prompts===3?[10,10,10]:[15,15]; }
+function buildWritten(total){
+  const s=document.createElement('section'); s.className='sheet'; s.id='p2';
+  const marks=taskMarks(), k=S.prompts;
+  const keys=['t1','t2','t3'].slice(0,k);
+  s.innerHTML=`
+    <div class="wp-inst-line">${esc(S.inst)}</div>
+    <div class="wp-head">
+      <div class="wp-titlebar"><span>PART B: DESCRIPTIVE / WRITTEN TEST</span><span class="mt">30 MARKS&nbsp;&nbsp;|&nbsp;&nbsp;TIME: 30 MINUTES</span></div>
+      <div class="wp-idrow">
+        <div class="wp-roll"><div class="cap">ROLL NUMBER</div><div class="boxes">${'<i></i>'.repeat(S.roll)}</div></div>
+        <div class="wp-set"><div class="cap">SET</div><div class="setbox"></div></div>
+        <table class="score"><tr>
+          ${marks.map((m,i)=>`<th>TASK ${i+1}<br><em>/ ${m}</em></th>`).join('')}
+          <th class="tot">TOTAL<br><em>/ 30</em></th></tr><tr>
+          ${marks.map(()=>`<td></td>`).join('')}<td class="tot"></td></tr></table>
+      </div>
+      <div class="wp-rules"><b>Examiner scoring grid above — do not write in it.</b> Write within the ruled lines using a black/blue pen. ${esc(S.exam)} · ${fmtDate(S.date)}. Rough work in the left margin will not be marked.</div>
+    </div>
+    <div class="wp-tasks">
+      ${keys.map((key,i)=>{
+        const t=TASK_TYPES[S[key]]||TASK_TYPES.essay;
+        return `<div class="task">
+          <div class="task-head">
+            <span class="t-name"><b>TASK ${i+1}</b> · ${esc(t.label)}</span>
+            <span class="t-marks">${marks[i]} MARKS</span>
+            <span class="t-guide" data-guide>Suggested ≈ ${t.words} words</span>
+          </div>
+          <div class="lines" data-lines></div>
+        </div>`;
+      }).join('')}
+    </div>
+    <footer class="sheet-foot"><span>Part B · Descriptive answer booklet · Write legibly within the ruled space</span><span class="pg">PAGE 2 / ${total}</span></footer>`;
+  return s;
+}
+function buildContinuation(total){
+  const s=document.createElement('section'); s.className='sheet'; s.id='p3';
+  s.innerHTML=`
+    <div class="wp3-head">
+      <div class="t">PART B · CONTINUATION SHEET<small>${esc(S.inst)} — ${esc(S.exam)}</small></div>
+      <div class="wp3-id">
+        <div class="grp"><span class="cap">ROLL</span><span class="mini">${'<i></i>'.repeat(S.roll)}</span></div>
+        <div class="grp"><span class="cap">SET</span><span class="taskbox"></span></div>
+        <div class="grp"><span class="cap">TASK No.</span><span class="taskbox"></span></div>
+      </div>
+    </div>
+    <div class="lines" data-lines style="flex:1"></div>
+    <footer class="sheet-foot"><span>Continuation of a numbered task · Attach behind Page 2 · 8 mm ruled</span><span class="pg">PAGE 3 / ${total}</span></footer>`;
+  return s;
+}
+function fillLines(sheet){
+  sheet.querySelectorAll('[data-lines]').forEach(area=>{
+    const count=Math.max(1, Math.floor(mmH(area)/8));
+    let html=`<span class="margin-line"></span>`;
+    for(let i=1;i<=count;i++){
+      html+=`<div class="rule"></div>`;
+      if(i%5===0) html+=`<span class="lnum" style="top:${(i*8-0.8).toFixed(1)}mm">${i}</span>`;
+    }
+    area.innerHTML=html;
+    const guide=area.closest('.task')?.querySelector('[data-guide]');
+    if(guide){
+      const key=['t1','t2','t3'][[...sheet.querySelectorAll('.task')].indexOf(area.closest('.task'))];
+      const t=TASK_TYPES[S[key]]||TASK_TYPES.essay;
+      guide.textContent=`${count} lines · ≈ ${count*8}–${count*10} words (suggested ${t.words})`;
+    }
+  });
+}
+
+/* ================================================================
+   MASTER RENDER
+================================================================ */
+const stage=$('stage'), workspace=$('workspace');
+function render(){
+  stage.dataset.mode=S.mode;
+  const total=totalPages();
+  stage.innerHTML='';
+  const s1=buildOMR(total); stage.append(s1); fillOMR(s1);
+  if(S.written){
+    const s2=buildWritten(total); stage.append(s2); fillLines(s2);
+    if(S.extra){ const s3=buildContinuation(total); stage.append(s3); fillLines(s3); }
+  }
+  document.title=`${S.exam||'Exam'} — OMR Press`;
+  renderChips(); syncUI(); save();
+}
+function renderChips(){
+  const labels=[['p1','Page 1 · OMR']];
+  if(S.written) labels.push(['p2','Page 2 · Written']);
+  if(S.written&&S.extra) labels.push(['p3','Page 3 · Continuation']);
+  $('pageChips').innerHTML=labels.map(([id,l],i)=>`<button class="page-chip${i===0?' active':''}" data-target="${id}">${l}</button>`).join('');
+}
+$('pageChips').addEventListener('click',e=>{
+  const b=e.target.closest('[data-target]'); if(!b) return;
+  const el=$(b.dataset.target); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+});
+workspace.addEventListener('scroll',()=>{
+  const sheets=[...stage.querySelectorAll('.sheet')]; if(!sheets.length) return;
+  const mid=workspace.scrollTop+workspace.clientHeight*0.35;
+  let active=sheets[0].id;
+  for(const sh of sheets){ if(sh.offsetTop*(curZoom||1)<=mid) active=sh.id; }
+  document.querySelectorAll('.page-chip').forEach(c=>c.classList.toggle('active',c.dataset.target===active));
+},{passive:true});
+
+/* ================================================================
+   ZOOM
+================================================================ */
+function setZoom(z){
+  curZoom=clamp(z,0.25,2); stage.style.zoom=curZoom;
+  $('zVal').textContent=Math.round(curZoom*100)+'%';
+  $('zFit').classList.toggle('on',fitMode);
+}
+function fitZoom(){ return clamp((workspace.clientWidth-52)/SHEET_PX,0.25,1.5); }
+$('zIn').onclick=()=>{fitMode=false;setZoom(curZoom+0.1);};
+$('zOut').onclick=()=>{fitMode=false;setZoom(curZoom-0.1);};
+$('zFit').onclick=()=>{fitMode=true;setZoom(fitZoom());toast('Fit to width','info');};
+window.addEventListener('resize',()=>{ if(fitMode) setZoom(fitZoom()); });
+window.addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')) return;
+  if(e.key==='+'||e.key==='='){fitMode=false;setZoom(curZoom+0.1);}
+  else if(e.key==='-'){fitMode=false;setZoom(curZoom-0.1);}
+  else if(e.key==='0'){fitMode=true;setZoom(fitZoom());}
+});
+
+/* ================================================================
+   SIDEBAR UI — build & bind
+================================================================ */
+// element toggles
+$('elToggles').innerHTML=ELEMENTS.map(([k,t,d])=>`
+  <div class="switch-row"><div class="switch-txt"><b>${t}</b><small>${d}</small></div>
+  <label class="switch"><input type="checkbox" data-el="${k}"><span class="track"></span><span class="knob"></span></label></div>`).join('');
+$('elToggles').addEventListener('change',e=>{
+  const k=e.target.dataset.el; if(!k) return;
+  S.el[k]=e.target.checked; render();
+});
+// question chips
+$('chips5').innerHTML=[5,15,25,35,45,55,65,75,85,95].map(v=>`<button class="chip" data-n="${v}">${v}</button>`).join('');
+$('chips10').innerHTML=[10,20,30,40,50,60,70,80,90,100].map(v=>`<button class="chip" data-n="${v}">${v}</button>`).join('');
+document.querySelectorAll('.chip[data-n]').forEach(ch=>ch.onclick=()=>{S.n=+ch.dataset.n;render();});
+// task selects
+for(const id of ['fT1','fT2','fT3']){
+  $(id).innerHTML=Object.entries(TASK_TYPES).map(([k,t])=>`<option value="${k}">${t.label}</option>`).join('');
+  $(id).onchange=()=>{S[id.slice(1).toLowerCase()]=$(id).value;render();};
+}
+// generic segmented binder
+function bindSeg(id,apply){
+  $(id).addEventListener('click',e=>{
+    const b=e.target.closest('button[data-val]'); if(!b) return;
+    apply(b.dataset.val); render();
+  });
+}
+bindSeg('segOpts',v=>S.opts=+v);
+bindSeg('segCols',v=>S.cols=v==='auto'?'auto':+v);
+bindSeg('segPrompts',v=>S.prompts=+v);
+$('modeSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-val]'); if(!b) return;
+  S.mode=b.dataset.val; render();
+  toast(S.mode==='red'?'Red ink sheet — classic DU admission style':'Black & white sheet — toner-friendly','info');
+});
+// identity fields (debounced)
+let deb;
+[['fInst','inst'],['fExam','exam'],['fSubj','subj'],['fDate','date']].forEach(([id,key])=>{
+  $(id).addEventListener('input',()=>{clearTimeout(deb);deb=setTimeout(()=>{S[key]=$(id).value;render();},160);});
+});
+// question count
+$('fN').addEventListener('input',()=>{const v=parseInt($('fN').value,10);if(!isNaN(v)){S.n=clamp(v,1,100);render();}});
+$('fN').addEventListener('blur',()=>{$('fN').value=S.n;});
+$('fNRange').addEventListener('input',()=>{S.n=+$('fNRange').value;render();});
+// roll stepper
+$('rollMinus').onclick=()=>{S.roll=clamp(S.roll-1,4,10);render();};
+$('rollPlus').onclick=()=>{S.roll=clamp(S.roll+1,4,10);render();};
+// toggles
+$('tSectional').onchange=()=>{S.sectional=$('tSectional').checked;render();};
+$('tWritten').onchange=()=>{S.written=$('tWritten').checked;render();
+  toast(S.written?'Written booklet added — Page 2'+(S.extra?' & Page 3':''):'Written booklet removed','ok');};
+$('tExtra').onchange=()=>{S.extra=$('tExtra').checked;render();};
+
+/* sync all controls from state */
+function syncUI(){
+  $('fInst').value=S.inst; $('fExam').value=S.exam; $('fSubj').value=S.subj; $('fDate').value=S.date;
+  $('fN').value=S.n; $('fNRange').value=S.n; $('fNRange').style.setProperty('--fill',((S.n-1)/99*100)+'%');
+  document.querySelectorAll('.chip[data-n]').forEach(c=>c.classList.toggle('on',+c.dataset.n===S.n));
+  document.querySelectorAll('#segOpts button').forEach(b=>b.classList.toggle('on',+b.dataset.val===S.opts));
+  document.querySelectorAll('#segCols button').forEach(b=>b.classList.toggle('on',b.dataset.val===String(S.cols)));
+  document.querySelectorAll('#segPrompts button').forEach(b=>b.classList.toggle('on',+b.dataset.val===S.prompts));
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.val===S.mode));
+  $('rollVal').textContent=S.roll;
+  $('rollMinus').disabled=S.roll<=4; $('rollPlus').disabled=S.roll>=10;
+  document.querySelectorAll('[data-el]').forEach(t=>t.checked=S.el[t.dataset.el]);
+  $('tSectional').checked=S.sectional; $('tWritten').checked=S.written; $('tExtra').checked=S.extra;
+  $('fT1').value=S.t1; $('fT2').value=S.t2; $('fT3').value=S.t3;
+  // written controls enable/disable
+  const w=S.written;
+  $('writtenCtrls').style.opacity=w?1:.45;
+  $('writtenCtrls').style.pointerEvents=w?'auto':'none';
+  $('fT3').disabled=S.prompts<3; $('t3Field').style.opacity=S.prompts<3?.45:1;
+  // sectional split note
+  const secs=getSections(S.n,S.sectional);
+  $('splitNote').innerHTML = S.sectional
+    ? '<b>Live split:</b> '+secs.map(x=>`${x.title.replace('SECTION ','§').split('·')[1]?.trim()||'Drill'} <b>Q${x.start}–${x.end}</b>`).join(' · ')
+    : (S.n===70 ? 'Enable for the real IBA split: <b>English Q1–30 · Mathematics Q31–55 · Analytical Q56–70</b>.'
+                : 'Flat 1–'+S.n+' list. Enable to auto-group into IBA-style sections at any question count.');
+}
+
+/* ================================================================
+   PRESET / RESET / PRINT / DRAWER / TOASTS
+================================================================ */
+$('presetBtn').onclick=()=>{
+  Object.assign(S,{
+    inst:'Institute of Business Administration (IBA), University of Dhaka',
+    exam:'BBA Admission Test (Mock / Practice)',
+    subj:'English, Mathematics & Analytical Ability',
+    date:'2026-12-05', n:70, opts:5, roll:7, cols:'auto',
+    el:{roll:true,instr:true,set:true,sig:true,timing:true},
+    sectional:true, written:true, prompts:3, t1:'essay', t2:'case', t3:'data'
+  });
+  render(); fitMode=true; setZoom(fitZoom());
+  toast('DU IBA BBA preset applied — 70 MCQ · A–E · 7-digit roll · Part B booklet','ok');
+  closeDrawer();
+};
+$('resetBtn').onclick=()=>{
+  S=structuredClone(DEFAULTS);
+  try{localStorage.removeItem(LS_KEY);}catch(e){}
+  render(); fitMode=true; setZoom(fitZoom());
+  toast('Reset to studio defaults','warn');
+};
+$('printBtn').onclick=()=>{ toast('Opening print dialog — choose A4, margins “None”','info'); setTimeout(()=>window.print(),120); };
+
+const sidebar=$('sidebar'), scrim=$('scrim');
+function closeDrawer(){ sidebar.classList.remove('open'); scrim.classList.remove('show'); }
+$('menuBtn').onclick=()=>{ sidebar.classList.add('open'); scrim.classList.add('show'); };
+scrim.onclick=closeDrawer; $('doneBtn').onclick=closeDrawer;
+
+function toast(msg,tone='ok'){
+  const t=document.createElement('div'); t.className='toast '+tone;
+  t.innerHTML=`<span class="ic"></span><span>${esc(msg)}</span>`;
+  $('toasts').append(t);
+  setTimeout(()=>{t.classList.add('out'); setTimeout(()=>t.remove(),320);},2600);
+}
+
+/* ================================================================
+   BOOT
+================================================================ */
+setZoom(fitZoom());
+render();
+setTimeout(()=>stage.classList.remove('boot'),900);
+</script>
+</body>
+</html>
