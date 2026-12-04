@@ -1,0 +1,1748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DU IBA BBA 70-Mark Full Mock Exam Simulator &amp; Printable Booklet</title>
+<style>
+/* ============================================================================
+   DU IBA BBA MOCK STUDIO — offline, zero dependencies
+   Palette: DU maroon/crimson · ink navy · warm exam paper · amber · teal · blue
+   ========================================================================== */
+:root{
+  --ink:#141824; --ink-2:#1d2333; --ink-3:#28304a; --ink-line:#333c5c;
+  --maroon:#7c1d3f; --crimson:#b3123c; --crimson-hot:#d81b48;
+  --amber:#c8871a; --amber-lt:#f0b429;
+  --teal:#12795a; --teal-lt:#1aa179;
+  --blue:#1f5fc4; --blue-lt:#3b82f6;
+  --danger:#c02626; --rose:#e0446b;
+  --paper:#fbf7ef; --paper-2:#fffdf8; --paper-3:#f4eee2; --paper-line:#e2d9c6;
+  --slate:#5c6478; --slate-2:#8b8574;
+  --txt:#1b1f2a; --txt-2:#4a5163; --txt-3:#7b8296;
+  --on-ink:#f2f0ea; --on-ink-2:#b9bccb; --on-ink-3:#7e849c;
+  --serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua','Times New Roman',Georgia,serif;
+  --sans:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  --mono:'Cascadia Mono',Consolas,'SF Mono',Menlo,monospace;
+  --top:60px; --r:12px;
+  --sh-1:0 1px 2px rgba(20,24,36,.06),0 3px 10px rgba(20,24,36,.06);
+  --sh-2:0 8px 30px rgba(20,24,36,.13),0 2px 8px rgba(20,24,36,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--paper);color:var(--txt);overflow:hidden;font-size:15px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:2.5px solid var(--amber-lt);outline-offset:2px;border-radius:6px}
+::selection{background:var(--crimson);color:#fff}
+[hidden]{display:none !important}
+
+/* ---- scrollbars drawn in the palette ---- */
+.scroll::-webkit-scrollbar,.drawer-body::-webkit-scrollbar,textarea::-webkit-scrollbar,.desk::-webkit-scrollbar,.plist::-webkit-scrollbar{width:12px;height:12px}
+.scroll::-webkit-scrollbar-track,.drawer-body::-webkit-scrollbar-track,textarea::-webkit-scrollbar-track,.plist::-webkit-scrollbar-track{background:var(--paper-3)}
+.desk::-webkit-scrollbar-track{background:#12151f}
+.scroll::-webkit-scrollbar-thumb,.drawer-body::-webkit-scrollbar-thumb,textarea::-webkit-scrollbar-thumb,.plist::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--maroon),var(--crimson));border:3px solid var(--paper-3);border-radius:9px}
+.desk::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--maroon),var(--crimson));border:3px solid #12151f;border-radius:9px}
+.scroll::-webkit-scrollbar-thumb:hover,.drawer-body::-webkit-scrollbar-thumb:hover,.desk::-webkit-scrollbar-thumb:hover,.plist::-webkit-scrollbar-thumb:hover{background:var(--crimson-hot)}
+.scroll,.drawer-body,textarea,.desk,.plist{scrollbar-width:thin;scrollbar-color:var(--crimson) var(--paper-3)}
+.desk{scrollbar-color:var(--crimson) #12151f}
+
+/* ============================ TOP BAR ============================ */
+.topbar{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:70;display:flex;align-items:center;gap:14px;
+  padding:0 16px;background:linear-gradient(100deg,#141824 0%,#1d2333 45%,#2a1a2b 100%);
+  border-bottom:2px solid var(--crimson);box-shadow:0 4px 22px rgba(20,24,36,.28)}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.brand-t{line-height:1.15}
+.brand-t b{display:block;color:var(--on-ink);font-size:14px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.brand-t span{display:block;color:var(--amber-lt);font-size:9.5px;letter-spacing:.19em;text-transform:uppercase;font-weight:600}
+.modeseg{display:flex;background:rgba(0,0,0,.3);border:1px solid var(--ink-line);border-radius:10px;padding:3px;gap:3px;flex:none}
+.modeseg button{color:var(--on-ink-2);font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:8px;transition:.16s;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.modeseg button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.modeseg button.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff;box-shadow:0 2px 12px rgba(179,18,60,.5)}
+.timerwrap{display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.28);border:1px solid var(--ink-line);border-radius:11px;padding:5px 10px 5px 6px;flex:none}
+.timerwrap svg{transform:rotate(-90deg);flex:none}
+.tr-bg{stroke:rgba(255,255,255,.14)}
+.tr-fg{stroke:var(--teal-lt);transition:stroke .3s,stroke-dashoffset .3s linear}
+.timerwrap.warn .tr-fg{stroke:var(--amber-lt)}
+.timerwrap.crit .tr-fg{stroke:var(--crimson-hot)}
+.timerwrap.crit{animation:tpulse 1.1s ease-in-out infinite}
+@keyframes tpulse{50%{box-shadow:0 0 0 4px rgba(216,27,72,.22)}}
+.t-time{font-family:var(--mono);font-size:18px;font-weight:700;color:#fff;letter-spacing:.02em;font-variant-numeric:tabular-nums;line-height:1}
+.t-lab{font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--on-ink-3);margin-top:2px}
+.t-btn{width:28px;height:28px;border-radius:8px;background:rgba(255,255,255,.09);color:var(--on-ink);font-size:12px;transition:.15s;display:grid;place-items:center}
+.t-btn:hover{background:var(--crimson);color:#fff}
+.topactions{margin-left:auto;display:flex;align-items:center;gap:9px}
+.tb{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:600;
+  background:rgba(255,255,255,.08);border:1px solid var(--ink-line);color:var(--on-ink);transition:.16s;white-space:nowrap}
+.tb:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.tb.primary{background:linear-gradient(120deg,var(--crimson),var(--maroon));border-color:transparent;color:#fff;box-shadow:0 3px 16px rgba(179,18,60,.45)}
+.tb.primary:hover{box-shadow:0 6px 22px rgba(179,18,60,.6)}
+.tb.gold{background:linear-gradient(120deg,var(--amber),#a86d12);border-color:transparent;color:#fff}
+.tb:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* ============================ VIEWS ============================ */
+.view{position:fixed;top:var(--top);left:0;right:0;bottom:0;overflow:auto}
+#cbtView{background:
+  radial-gradient(900px 480px at 100% 0,rgba(179,18,60,.055),transparent 62%),
+  radial-gradient(760px 420px at 0 100%,rgba(31,95,196,.05),transparent 60%),
+  var(--paper)}
+.cbtwrap{max-width:1420px;margin:0 auto;padding:20px 22px 90px;display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:20px;align-items:start}
+.maincol{min-width:0}
+
+/* exam strip */
+.examstrip{background:linear-gradient(115deg,var(--paper-2),var(--paper-3));border:1px solid var(--paper-line);
+  border-left:4px solid var(--crimson);border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh-1);margin-bottom:14px}
+.es-top{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.es-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.2;letter-spacing:.01em}
+.es-sub{font-size:12px;color:var(--txt-2);margin-top:3px}
+.es-chips{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto}
+.chip{font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--paper-line);background:#fff;color:var(--txt-2);white-space:nowrap}
+.chip.m{border-color:#e7c3ce;background:#fdf1f4;color:var(--maroon)}
+.chip.g{border-color:#bfe3d3;background:#eefaf4;color:var(--teal)}
+.chip.b{border-color:#c6d9f7;background:#eff5fe;color:var(--blue)}
+.chip.a{border-color:#f0dcae;background:#fdf7e8;color:var(--amber)}
+.es-prog{margin-top:12px;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;border-radius:99px;background:var(--paper-3);overflow:hidden;border:1px solid var(--paper-line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--maroon),var(--crimson),var(--amber));transition:width .45s cubic-bezier(.22,1,.36,1)}
+.es-prog span{font-size:11.5px;font-weight:700;color:var(--txt-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* section tabs */
+.sectabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.sectab{text-align:left;background:var(--paper-2);border:1px solid var(--paper-line);border-radius:var(--r);padding:11px 13px;transition:.18s;position:relative;overflow:hidden}
+.sectab:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.sectab::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,var(--crimson));opacity:.55}
+.sectab.on{background:#fff;border-color:var(--sc);box-shadow:0 0 0 2px color-mix(in srgb,var(--sc) 22%,transparent),var(--sh-2)}
+.sectab.on::after{opacity:1}
+.st-k{font-size:9.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--sc)}
+.st-n{font-family:var(--serif);font-size:16px;font-weight:700;margin:2px 0 4px}
+.st-m{font-size:11px;color:var(--txt-2);display:flex;gap:8px;flex-wrap:wrap}
+.st-m b{color:var(--txt)}
+.st-bar{height:5px;border-radius:99px;background:var(--paper-3);margin-top:8px;overflow:hidden}
+.st-bar i{display:block;height:100%;background:var(--sc);transition:width .4s}
+
+/* question card */
+.qcard{background:var(--paper-2);border:1px solid var(--paper-line);border-radius:14px;box-shadow:var(--sh-2);overflow:hidden}
+.qhead{display:flex;align-items:center;gap:12px;padding:13px 20px;background:linear-gradient(100deg,#fff,var(--paper-3));border-bottom:1px solid var(--paper-line);flex-wrap:wrap}
+.qnum{font-family:var(--serif);font-size:19px;font-weight:700}
+.qnum small{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--txt-3);margin-left:5px}
+.qhead .sp{margin-left:auto;display:flex;gap:8px;align-items:center}
+.flagbtn{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:7px 12px;border-radius:9px;border:1px solid var(--paper-line);background:#fff;color:var(--txt-2);transition:.16s}
+.flagbtn:hover{border-color:var(--amber);color:var(--amber)}
+.flagbtn.on{background:linear-gradient(120deg,var(--amber),#a86d12);border-color:transparent;color:#fff;box-shadow:0 2px 10px rgba(200,135,26,.4)}
+.qbody{padding:18px 22px 22px}
+.dirbox{border:1px solid #dfd3bd;background:linear-gradient(100deg,#fdf9f0,#f7f1e2);border-radius:11px;margin-bottom:16px;overflow:hidden}
+.dirbox summary{cursor:pointer;padding:10px 14px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--maroon);list-style:none;display:flex;align-items:center;gap:8px}
+.dirbox summary::-webkit-details-marker{display:none}
+.dirbox summary::before{content:"▸";transition:transform .2s;font-size:11px}
+.dirbox[open] summary::before{transform:rotate(90deg)}
+.dirbox .din{padding:0 15px 13px;font-size:14.5px;line-height:1.62;color:var(--txt-2)}
+.dirbox .din p{margin-bottom:8px}
+.passage{font-family:var(--serif);font-size:16px;line-height:1.72;color:var(--txt);background:#fff;border:1px solid var(--paper-line);border-left:3px solid var(--blue);border-radius:8px;padding:12px 15px;margin-top:9px}
+.passage p+p{margin-top:9px}
+.rules{list-style:none;margin:8px 0 0;display:grid;gap:6px}
+.rules li{position:relative;padding-left:20px;font-size:14.5px;line-height:1.55}
+.rules li::before{content:"◆";position:absolute;left:2px;top:1px;color:var(--crimson);font-size:9px}
+.stem{font-family:var(--serif);font-size:var(--qsize,17px);line-height:1.72;letter-spacing:.005em;margin-bottom:16px}
+.stem p+p{margin-top:9px}
+.stem u{text-decoration-color:var(--crimson);text-underline-offset:3px;text-decoration-thickness:1.5px}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:13px;padding:12px 15px;border:1.5px solid var(--paper-line);border-radius:11px;background:#fff;
+  text-align:left;transition:.15s;width:100%;font-family:var(--serif);font-size:var(--qsize,17px);line-height:1.55}
+.opt:hover{border-color:var(--crimson);background:#fffafb;transform:translateX(2px)}
+.bubble{flex:none;width:29px;height:29px;border-radius:50%;border:2px solid var(--slate);display:grid;place-items:center;
+  font-family:var(--sans);font-size:13px;font-weight:800;color:var(--slate);transition:.15s;background:#fff}
+.opt.sel{border-color:var(--crimson);background:linear-gradient(100deg,#fdf2f5,#fff);box-shadow:0 0 0 3px rgba(179,18,60,.1)}
+.opt.sel .bubble{background:radial-gradient(circle at 34% 30%,var(--crimson-hot),var(--maroon));border-color:var(--maroon);color:#fff}
+.opt.right{border-color:var(--teal);background:#f0faf5}
+.opt.right .bubble{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.wrong{border-color:var(--danger);background:#fdf2f2}
+.opt.wrong .bubble{background:var(--danger);border-color:var(--danger);color:#fff}
+.opt .mark{margin-left:auto;font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.08em;white-space:nowrap;padding-top:6px}
+.opt.right .mark{color:var(--teal)}
+.opt.wrong .mark{color:var(--danger)}
+.explain{margin-top:14px;border:1px solid #c6d9f7;background:linear-gradient(100deg,#f2f7fe,#fff);border-left:3px solid var(--blue);
+  border-radius:10px;padding:12px 15px;font-size:14.5px;line-height:1.65;color:var(--txt-2)}
+.explain b{color:var(--blue);display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}
+.qfoot{display:flex;align-items:center;gap:10px;padding:13px 20px;border-top:1px solid var(--paper-line);background:var(--paper-3);flex-wrap:wrap}
+.btn{display:flex;align-items:center;gap:7px;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;transition:.16s;border:1px solid var(--paper-line);background:#fff;color:var(--txt-2)}
+.btn:hover{border-color:var(--slate);transform:translateY(-1px);box-shadow:var(--sh-1)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.dark{background:linear-gradient(120deg,var(--ink-2),var(--ink));border-color:transparent;color:#fff}
+.btn.dark:hover{box-shadow:0 6px 18px rgba(20,24,36,.3)}
+.btn.red{background:linear-gradient(120deg,var(--crimson),var(--maroon));border-color:transparent;color:#fff;box-shadow:0 3px 14px rgba(179,18,60,.35)}
+.btn.gold{background:linear-gradient(120deg,var(--amber),#9c6710);border-color:transparent;color:#fff}
+.btn.teal{background:linear-gradient(120deg,var(--teal-lt),var(--teal));border-color:transparent;color:#fff}
+.btn.sm{padding:7px 11px;font-size:12px;border-radius:8px}
+.qfoot .grow{margin-left:auto;font-size:12px;color:var(--txt-3);font-weight:600}
+
+/* side column */
+.sidecol{display:grid;gap:14px;position:sticky;top:calc(var(--top) + 16px)}
+.card{background:var(--paper-2);border:1px solid var(--paper-line);border-radius:var(--r);box-shadow:var(--sh-1);overflow:hidden}
+.card-h{padding:11px 14px;border-bottom:1px solid var(--paper-line);background:linear-gradient(100deg,#fff,var(--paper-3));
+  font-size:10.5px;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:var(--maroon);display:flex;align-items:center;gap:8px}
+.card-h .n{margin-left:auto;font-size:11px;color:var(--txt-3);letter-spacing:.04em}
+.card-b{padding:13px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;margin-bottom:11px}
+.legend span{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;color:var(--txt-2)}
+.dot{width:11px;height:11px;border-radius:3px;border:1px solid rgba(0,0,0,.14)}
+.dot.ans{background:linear-gradient(135deg,var(--blue-lt),var(--blue))}
+.dot.un{background:#fff;border-color:var(--paper-line)}
+.dot.fl{background:linear-gradient(135deg,var(--amber-lt),var(--amber))}
+.dot.cu{background:#fff;border:2px solid var(--crimson)}
+.dot.ok{background:linear-gradient(135deg,var(--teal-lt),var(--teal))}
+.dot.no{background:linear-gradient(135deg,#e05a5a,var(--danger))}
+.pal-sec{font-size:9.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sc);margin:9px 0 6px;display:flex;gap:6px;align-items:center}
+.pal-sec::after{content:"";flex:1;height:1px;background:var(--paper-line)}
+.palette{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.pcell{aspect-ratio:1;border-radius:7px;border:1px solid var(--paper-line);background:#fff;font-size:11.5px;font-weight:700;color:var(--txt-2);
+  display:grid;place-items:center;transition:.13s;position:relative;font-variant-numeric:tabular-nums}
+.pcell:hover{transform:scale(1.13);z-index:2;box-shadow:var(--sh-2);border-color:var(--slate)}
+.pcell.ans{background:linear-gradient(135deg,var(--blue-lt),var(--blue));border-color:transparent;color:#fff}
+.pcell.fl{background:linear-gradient(135deg,var(--amber-lt),var(--amber));border-color:transparent;color:#fff}
+.pcell.fl.ans::after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px;border-radius:50%;background:#fff}
+.pcell.ok{background:linear-gradient(135deg,var(--teal-lt),var(--teal));border-color:transparent;color:#fff}
+.pcell.no{background:linear-gradient(135deg,#e05a5a,var(--danger));border-color:transparent;color:#fff}
+.pcell.cu{box-shadow:0 0 0 2.5px var(--crimson);transform:scale(1.06)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--paper-3);border:1px solid var(--paper-line);border-radius:9px;padding:8px 6px;text-align:center}
+.stat b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-3);font-weight:700}
+.stat.a b{color:var(--blue)}.stat.u b{color:var(--slate)}.stat.f b{color:var(--amber)}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--paper-line)}
+.setrow:last-child{border-bottom:none}
+.setrow .lb{font-size:12.5px;font-weight:600}
+.setrow .lb small{display:block;font-size:10.5px;color:var(--txt-3);font-weight:500;margin-top:1px}
+.sw{position:relative;width:40px;height:22px;flex:none}
+.sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.sw .tr{position:absolute;inset:0;border-radius:99px;background:#ded5c3;border:1px solid var(--paper-line);transition:.2s}
+.sw .kn{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.22s cubic-bezier(.34,1.56,.64,1)}
+.sw input:checked~.tr{background:linear-gradient(120deg,var(--maroon),var(--crimson));border-color:transparent}
+.sw input:checked~.kn{left:21px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:99px;background:var(--paper-3);border:1px solid var(--paper-line);width:112px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 34% 30%,var(--crimson-hot),var(--maroon));border:2px solid #fff;box-shadow:0 1px 5px rgba(179,18,60,.5);cursor:grab}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--crimson);border:2px solid #fff;cursor:grab}
+.keys{display:grid;gap:6px;font-size:11.5px;color:var(--txt-2)}
+.keys div{display:flex;justify-content:space-between;gap:10px}
+kbd{font-family:var(--mono);font-size:10.5px;background:var(--paper-3);border:1px solid var(--paper-line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--txt)}
+
+/* ============================ RESULTS ============================ */
+.verdict{border-radius:16px;padding:22px 24px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh-2);margin-bottom:16px}
+.verdict.pass{background:linear-gradient(120deg,#0d5c46,var(--teal) 55%,#1aa179)}
+.verdict.fail{background:linear-gradient(120deg,#5e1226,var(--maroon) 45%,var(--crimson))}
+.verdict::after{content:"";position:absolute;right:-60px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 70%)}
+.v-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:1}
+.v-badge{font-family:var(--serif);font-size:42px;font-weight:700;letter-spacing:.05em;line-height:1}
+.v-sub{font-size:13.5px;opacity:.94;line-height:1.55;max-width:520px;margin-top:6px}
+.v-score{margin-left:auto;text-align:right}
+.v-score b{font-size:46px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;font-family:var(--serif)}
+.v-score span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.v-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}
+.v-chip{background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 13px;font-size:11.5px;font-weight:700}
+.resgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
+.seccard{background:var(--paper-2);border:1px solid var(--paper-line);border-top:4px solid var(--sc);border-radius:var(--r);padding:15px 16px;box-shadow:var(--sh-1)}
+.sc-h{display:flex;align-items:center;gap:9px;margin-bottom:3px}
+.sc-h b{font-family:var(--serif);font-size:17px}
+.sc-badge{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.1em;padding:4px 9px;border-radius:999px}
+.sc-badge.ok{background:#e6f7ef;color:var(--teal);border:1px solid #bfe3d3}
+.sc-badge.no{background:#fdeef0;color:var(--crimson);border:1px solid #f0c9d3}
+.sc-score{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;font-family:var(--serif)}
+.sc-score small{font-size:13px;color:var(--txt-3);font-weight:600;font-family:var(--sans)}
+.sc-track{position:relative;height:11px;border-radius:99px;background:var(--paper-3);border:1px solid var(--paper-line);margin:10px 0 7px;overflow:visible}
+.sc-fill{height:100%;border-radius:99px;background:var(--sc);transition:width .8s cubic-bezier(.22,1,.36,1)}
+.sc-mark{position:absolute;top:-4px;bottom:-4px;width:2.5px;background:var(--ink);border-radius:2px}
+.sc-mark::after{content:attr(data-l);position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:8.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+.sc-nums{display:flex;gap:11px;font-size:11px;font-weight:700;color:var(--txt-2);flex-wrap:wrap}
+.sc-nums i{font-style:normal}
+.sc-nums .g{color:var(--teal)}.sc-nums .r{color:var(--danger)}.sc-nums .s{color:var(--slate)}
+.resactions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.donutcard{display:flex;align-items:center;gap:16px;background:var(--paper-2);border:1px solid var(--paper-line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh-1)}
+.dleg{display:grid;gap:6px;font-size:12px;font-weight:600}
+.dleg div{display:flex;align-items:center;gap:7px}
+.dleg b{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* review */
+.reviewbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--paper-2);border:1px solid var(--paper-line);border-radius:var(--r);padding:11px 14px;margin-bottom:12px;box-shadow:var(--sh-1)}
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--paper-line);background:#fff;color:var(--txt-2);transition:.15s}
+.fchip:hover{border-color:var(--slate)}
+.fchip.on{background:linear-gradient(120deg,var(--ink-2),var(--ink));border-color:transparent;color:#fff}
+.inp{background:#fff;border:1px solid var(--paper-line);border-radius:9px;padding:8px 11px;font-size:13px;transition:.15s;min-width:0}
+.inp:focus{outline:none;border-color:var(--crimson);box-shadow:0 0 0 3px rgba(179,18,60,.12)}
+select.inp{cursor:pointer}
+.rv{background:var(--paper-2);border:1px solid var(--paper-line);border-left:4px solid var(--rc,var(--slate));border-radius:11px;padding:14px 17px;margin-bottom:10px;box-shadow:var(--sh-1)}
+.rv-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.rv-h b{font-family:var(--serif);font-size:16px}
+.rv-st{font-size:10px;font-weight:800;letter-spacing:.1em;padding:3px 9px;border-radius:999px}
+.rv-st.ok{background:#e6f7ef;color:var(--teal)}.rv-st.no{background:#fdeef0;color:var(--danger)}.rv-st.sk{background:#eee9dd;color:var(--slate)}
+.rv .stem{font-size:15.5px;margin-bottom:10px}
+.rv-opts{display:grid;gap:5px;font-family:var(--serif);font-size:15px}
+.rv-o{display:flex;gap:9px;padding:5px 9px;border-radius:7px;line-height:1.5}
+.rv-o b{font-family:var(--sans);font-size:12px;font-weight:800;flex:none;width:20px;padding-top:2px}
+.rv-o.ok{background:#eaf8f1;color:#0d5c46}
+.rv-o.no{background:#fdeef0;color:#8c1f1f}
+.rv-o .tag{margin-left:auto;font-family:var(--sans);font-size:10px;font-weight:800;letter-spacing:.06em;white-space:nowrap;padding-top:3px}
+.empty{text-align:center;padding:40px 20px;color:var(--txt-3);font-size:14px}
+
+/* ============================ PRINT VIEW ============================ */
+#printView{display:grid;grid-template-columns:308px minmax(0,1fr);background:#0f121b}
+.pcontrols{background:linear-gradient(180deg,#161a27,#10131d);border-right:1px solid var(--ink-line);overflow:auto;padding:16px 15px 40px}
+.pc-h{font-size:10px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-lt);display:flex;align-items:center;gap:9px;margin:18px 0 10px}
+.pc-h:first-child{margin-top:0}
+.pc-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--ink-line),transparent)}
+.pc-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 9px;border-radius:9px;transition:.15s;margin-bottom:3px}
+.pc-row:hover{background:rgba(255,255,255,.045)}
+.pc-row .lb{font-size:12px;font-weight:600;color:var(--on-ink)}
+.pc-row .lb small{display:block;font-size:10px;color:var(--on-ink-3);font-weight:500;margin-top:1px}
+.pseg{display:flex;background:rgba(0,0,0,.32);border:1px solid var(--ink-line);border-radius:9px;padding:3px;gap:3px}
+.pseg button{flex:1;color:var(--on-ink-2);font-size:11.5px;font-weight:700;padding:6px 8px;border-radius:7px;transition:.15s}
+.pseg button:hover{color:#fff}
+.pseg button.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff}
+.pslider{display:flex;align-items:center;gap:9px}
+.pslider input[type=range]{width:96px;background:#232a3d;border-color:var(--ink-line)}
+.pslider b{font-size:11px;font-weight:700;color:var(--amber-lt);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.sw.dark .tr{background:#232a3d;border-color:var(--ink-line)}
+.sw.dark input:checked~.tr{background:linear-gradient(120deg,var(--maroon),var(--crimson))}
+.pc-note{font-size:10.5px;line-height:1.55;color:var(--on-ink-2);background:rgba(31,95,196,.14);border-left:2px solid var(--blue-lt);border-radius:0 8px 8px 0;padding:9px 11px;margin-top:10px}
+.pc-note b{color:#9dc0ff}
+.pc-stat{display:flex;gap:8px;margin:12px 0}
+.pc-stat div{flex:1;background:rgba(255,255,255,.05);border:1px solid var(--ink-line);border-radius:9px;padding:8px;text-align:center}
+.pc-stat b{display:block;font-size:18px;color:#fff;font-weight:800}
+.pc-stat span{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--on-ink-3)}
+.desk{overflow:auto;position:relative;padding:26px 20px 110px;
+  background:radial-gradient(900px 500px at 80% -10%,rgba(124,29,63,.35),transparent 62%),radial-gradient(700px 460px at 0 110%,rgba(31,95,196,.16),transparent 60%),#0f121b}
+.desk::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.055;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
+#printStage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:26px;width:max-content;min-width:100%;margin:0 auto}
+.plabel{font-size:10px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--on-ink-3);margin-bottom:-16px}
+.plabel b{color:var(--amber-lt)}
+.zoombar{position:fixed;right:22px;bottom:20px;z-index:65;display:flex;align-items:center;gap:3px;background:rgba(20,24,36,.95);
+  border:1px solid var(--ink-line);border-radius:999px;padding:5px;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.zoombar button{width:34px;height:34px;border-radius:999px;color:var(--on-ink-2);font-size:15px;font-weight:700;transition:.14s}
+.zoombar button:hover{background:rgba(255,255,255,.1);color:#fff}
+.zoombar .fit{width:auto;padding:0 13px;font-size:10.5px;letter-spacing:.14em;font-weight:800}
+.zoombar .fit.on{background:linear-gradient(120deg,var(--maroon),var(--crimson));color:#fff}
+.zoombar b{font-size:11px;color:var(--amber-lt);min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* ---- the printed A4 sheet (screen preview == print output) ---- */
+.ptypeset{font-family:var(--serif);font-size:var(--pf,9.7pt);line-height:var(--pl,1.36);color:#000}
+.sheetp{width:210mm;height:297mm;background:#fff;color:#000;padding:var(--pm,14mm);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 16px 46px rgba(0,0,0,.6);flex:none}
+.sheetp *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.phead{display:flex;justify-content:space-between;align-items:baseline;gap:6mm;border-bottom:.5mm solid #000;padding-bottom:1.4mm;margin-bottom:2.6mm;
+  font-family:var(--sans);font-size:7.4pt;font-weight:700;letter-spacing:.07em;text-transform:uppercase;flex:none}
+.pfoot{flex:none;border-top:.35mm solid #000;margin-top:2mm;padding-top:1.3mm;display:flex;justify-content:space-between;
+  font-family:var(--sans);font-size:6.8pt;letter-spacing:.06em;color:#222}
+.pcols{display:flex;gap:var(--pg,6mm);flex:1;min-height:0}
+.pcol{width:var(--pw,88mm);overflow:hidden;position:relative}
+.pcol+.pcol{border-left:.2mm solid #bbb;padding-left:var(--pg,6mm);width:calc(var(--pw) + var(--pg))}
+.pwm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.pwm span{font-family:var(--sans);font-size:52pt;font-weight:800;letter-spacing:.16em;color:rgba(0,0,0,.045);transform:rotate(-32deg);white-space:nowrap}
+.p-cover{border:.55mm solid #000;padding:3mm 4mm;margin-bottom:3mm;font-family:var(--sans)}
+.p-cover h1{font-family:var(--serif);font-size:14pt;text-align:center;line-height:1.2;letter-spacing:.01em}
+.p-cover h2{font-size:9.6pt;text-align:center;letter-spacing:.16em;margin-top:1.6mm;font-weight:700}
+.p-cover .meta{text-align:center;font-size:8.4pt;font-weight:700;letter-spacing:.08em;border-top:.25mm solid #000;margin-top:2mm;padding-top:1.6mm}
+.p-idrow{display:flex;gap:4mm;align-items:flex-end;margin-top:2.6mm;flex-wrap:wrap}
+.p-idrow .cap{font-size:6.6pt;font-weight:800;letter-spacing:.14em;display:block;margin-bottom:1mm}
+.p-roll{display:flex;gap:1mm}
+.p-roll i{width:6.4mm;height:7.6mm;border:.32mm solid #000;display:block}
+.p-setbox{width:8mm;height:7.6mm;border:.32mm solid #000;display:grid;place-items:center;font-size:9pt;font-weight:800}
+.p-tab{border-collapse:collapse;margin-left:auto;font-size:7.6pt}
+.p-tab th,.p-tab td{border:.28mm solid #000;padding:.9mm 2.2mm;text-align:center}
+.p-tab th{background:#eee;font-size:6.8pt;letter-spacing:.08em}
+.p-inst{font-size:7.6pt;line-height:1.45;margin-top:2.4mm;border-top:.25mm dashed #000;padding-top:1.8mm;font-family:var(--serif)}
+.p-inst b{font-family:var(--sans);font-size:6.8pt;letter-spacing:.12em}
+.p-sec{background:#000;color:#fff;font-family:var(--sans);font-size:8.4pt;font-weight:800;letter-spacing:.1em;
+  padding:1.3mm 2.2mm;margin:0 0 2.2mm;display:flex;justify-content:space-between;gap:3mm;break-inside:avoid}
+.p-sec span:last-child{font-weight:600;font-size:7.4pt;white-space:nowrap}
+.p-dir{font-size:calc(var(--pf) * .93);line-height:1.36;margin:0 0 2mm;padding:1.4mm 2mm;border:.25mm solid #666;background:#f4f4f4}
+.p-dir b{font-family:var(--sans);font-size:calc(var(--pf) * .82);letter-spacing:.05em}
+.p-pass{font-size:calc(var(--pf) * .96);line-height:1.4;text-align:justify;margin:0 0 2mm;padding:1.6mm 2mm;border-left:.7mm solid #000;background:#fafafa}
+.p-rules{margin:1mm 0 2mm;padding-left:4mm;font-size:calc(var(--pf) * .93);line-height:1.36}
+.p-rules li{margin-bottom:.6mm}
+.p-q{margin-bottom:2.6mm;break-inside:avoid}
+.p-stem{text-align:justify;margin-bottom:.9mm}
+.p-stem p+p{margin-top:.8mm}
+.p-stem u{text-underline-offset:2px}
+.p-num{font-weight:700}
+.p-opts{padding-left:4.6mm;display:grid;gap:.35mm}
+.p-opt{display:flex;gap:1.4mm;line-height:1.3}
+.p-opt b{font-family:var(--sans);font-size:calc(var(--pf) * .86);font-weight:700;flex:none;padding-top:.25mm}
+.p-inline{padding-left:4.6mm;line-height:1.42}
+.p-inline span{margin-right:3.2mm;white-space:nowrap;display:inline-block}
+.p-inline b{font-family:var(--sans);font-size:calc(var(--pf) * .86)}
+.p-keysec{font-family:var(--sans);font-size:8pt;font-weight:800;letter-spacing:.12em;border-bottom:.35mm solid #000;padding-bottom:1mm;margin:0 0 2mm}
+.p-key{border-collapse:collapse;width:100%;font-family:var(--sans);font-size:calc(var(--pf) * .88);margin-bottom:3mm}
+.p-key td{border:.22mm solid #999;padding:.7mm 1mm;text-align:center}
+.p-key td.q{background:#f0f0f0;font-weight:700}
+.p-key td.a{font-weight:800}
+.p-exp{font-size:calc(var(--pf) * .9);line-height:1.34;margin-bottom:1.5mm;text-align:justify}
+.p-exp b{font-family:var(--sans);font-size:calc(var(--pf) * .84)}
+#measure{position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none}
+
+/* ============================ DRAWER (QUESTION BANK) ============================ */
+.scrim{position:fixed;inset:0;background:rgba(15,18,27,.6);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);z-index:90;background:var(--paper);
+  box-shadow:-20px 0 60px rgba(0,0,0,.35);transform:translateX(102%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-h{flex:none;padding:14px 18px;background:linear-gradient(100deg,var(--ink),var(--ink-2));color:#fff;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--crimson)}
+.drawer-h b{font-family:var(--serif);font-size:18px}
+.drawer-h small{display:block;font-size:10.5px;color:var(--amber-lt);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.xbtn{margin-left:auto;width:32px;height:32px;border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-size:16px;transition:.15s}
+.xbtn:hover{background:var(--crimson)}
+.drawer-body{flex:1;overflow:auto;padding:16px 18px 40px}
+.srcrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.srcbtn{flex:1;min-width:180px;text-align:left;padding:11px 13px;border-radius:11px;border:1.5px solid var(--paper-line);background:var(--paper-2);transition:.16s}
+.srcbtn:hover{border-color:var(--slate)}
+.srcbtn.on{border-color:var(--crimson);background:linear-gradient(100deg,#fdf2f5,#fff);box-shadow:0 0 0 3px rgba(179,18,60,.1)}
+.srcbtn b{display:block;font-size:13.5px}
+.srcbtn span{font-size:11px;color:var(--txt-3)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools .inp{flex:1;min-width:130px}
+.bankstats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.plist{display:grid;gap:7px;max-height:none}
+.prow{display:flex;align-items:center;gap:11px;background:var(--paper-2);border:1px solid var(--paper-line);border-radius:10px;padding:9px 12px;transition:.15s}
+.prow:hover{border-color:var(--slate);box-shadow:var(--sh-1)}
+.prow .n{font-family:var(--serif);font-weight:700;font-size:15px;width:26px;flex:none;text-align:right}
+.prow .sd{width:8px;height:8px;border-radius:50%;background:var(--sc);flex:none}
+.prow .tx{flex:1;min-width:0}
+.prow .tx b{display:block;font-size:12.8px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow .tx span{font-size:10.5px;color:var(--txt-3)}
+.prow .ans{font-size:11px;font-weight:800;color:var(--teal);background:#e6f7ef;border:1px solid #bfe3d3;border-radius:6px;padding:2px 7px;flex:none}
+.prow .acts{display:flex;gap:4px;flex:none}
+.ib{width:28px;height:28px;border-radius:7px;border:1px solid var(--paper-line);background:#fff;color:var(--txt-2);font-size:12px;transition:.14s;display:grid;place-items:center}
+.ib:hover{border-color:var(--crimson);color:var(--crimson)}
+.ib.del:hover{border-color:var(--danger);color:var(--danger);background:#fdf2f2}
+.editor{background:var(--paper-2);border:1px solid var(--crimson);border-radius:13px;padding:15px 16px;margin-bottom:14px;box-shadow:var(--sh-2)}
+.ed-h{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+.fld{display:flex;flex-direction:column;gap:4px}
+.fld label{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt-3)}
+.fld textarea{resize:vertical;min-height:76px;line-height:1.55;font-size:13px}
+.opgrid{display:grid;gap:7px;margin-bottom:10px}
+.oprow{display:flex;align-items:center;gap:8px}
+.oprow .lt{width:30px;height:30px;border-radius:50%;border:2px solid var(--paper-line);display:grid;place-items:center;font-size:12px;font-weight:800;flex:none;cursor:pointer;transition:.15s;background:#fff}
+.oprow .lt.on{background:radial-gradient(circle at 34% 30%,var(--teal-lt),var(--teal));border-color:var(--teal);color:#fff}
+.oprow .inp{flex:1}
+.snips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.snip{font-family:var(--mono);font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid var(--paper-line);background:var(--paper-3);color:var(--txt-2);transition:.14s}
+.snip:hover{border-color:var(--blue);color:var(--blue)}
+.ed-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.warnbox{font-size:11.5px;line-height:1.55;background:#fdf7e8;border:1px solid #f0dcae;border-left:3px solid var(--amber);border-radius:0 9px 9px 0;padding:10px 12px;color:#7a5510;margin-bottom:12px}
+.warnbox b{color:#5c3f0a}
+.fmtguide{font-family:var(--mono);font-size:11px;line-height:1.6;background:var(--ink);color:#cfd4e6;border-radius:9px;padding:11px 13px;white-space:pre-wrap;margin-top:8px}
+
+/* ============================ TOASTS ============================ */
+.toasts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;background:rgba(20,24,36,.97);color:#fff;border:1px solid var(--ink-line);
+  border-radius:12px;padding:11px 17px;font-size:12.8px;font-weight:600;box-shadow:0 14px 40px rgba(0,0,0,.5);
+  animation:tin .3s cubic-bezier(.22,1,.36,1) both;max-width:90vw;pointer-events:auto}
+.toast.out{animation:tout .28s ease both}
+.toast i{width:8px;height:8px;border-radius:50%;flex:none}
+.toast.ok i{background:var(--teal-lt);box-shadow:0 0 10px var(--teal-lt)}
+.toast.info i{background:var(--blue-lt);box-shadow:0 0 10px var(--blue-lt)}
+.toast.warn i{background:var(--amber-lt);box-shadow:0 0 10px var(--amber-lt)}
+.toast.bad i{background:var(--crimson-hot);box-shadow:0 0 10px var(--crimson-hot)}
+.toast button{margin-left:6px;background:linear-gradient(120deg,var(--amber),#9c6710);color:#fff;font-size:11px;font-weight:800;padding:5px 11px;border-radius:7px;letter-spacing:.06em}
+@keyframes tin{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes tout{to{opacity:0;transform:translateY(10px) scale(.96)}}
+.anim{animation:fadeUp .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* ============================ MATH (TinyTeX) ============================ */
+.mx{font-family:'Cambria Math',Cambria,'Times New Roman',var(--serif);font-style:normal}
+.mx i{font-style:italic}
+.mfrac{display:inline-flex;flex-direction:column;vertical-align:-.52em;text-align:center;font-size:.9em;margin:0 .12em;white-space:nowrap}
+.mn{border-bottom:1px solid currentColor;padding:0 .3em;line-height:1.16}
+.md{padding:0 .3em;line-height:1.16}
+.msqrt{display:inline-flex;align-items:flex-start;white-space:nowrap}
+.mrad{font-size:1.05em;line-height:1}
+.mrb{border-top:1px solid currentColor;padding:0 .18em;margin-top:.1em}
+.mtext{font-family:var(--sans);font-style:normal;font-size:.9em}
+.mmod{font-family:var(--sans);font-size:.86em;margin-left:.25em}
+.msp{display:inline-block;width:.22em}
+.movl{border-top:1px solid currentColor;display:inline-block}
+.mx sup,.stem sup,.p-stem sup{font-size:.72em;vertical-align:.52em;line-height:0}
+.mx sub,.stem sub,.p-stem sub{font-size:.72em;vertical-align:-.22em;line-height:0}
+
+/* ============================ RESPONSIVE ============================ */
+@media (max-width:1180px){
+  .cbtwrap{grid-template-columns:minmax(0,1fr) 300px;padding:16px 14px 80px}
+  .palette{grid-template-columns:repeat(7,1fr)}
+}
+@media (max-width:980px){
+  .cbtwrap{grid-template-columns:minmax(0,1fr)}
+  .sidecol{position:static;grid-template-columns:1fr 1fr;display:grid}
+  .sectabs{grid-template-columns:1fr}
+  #printView{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .pcontrols{max-height:44vh;border-right:none;border-bottom:1px solid var(--ink-line)}
+  .brand-t span{display:none}
+}
+@media (max-width:760px){
+  :root{--top:auto}
+  .topbar{position:sticky;height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}
+  .view{top:0;position:relative;height:calc(100vh - 0px)}
+  body{overflow:auto}
+  .topactions{width:100%;margin-left:0}
+  .tb{flex:1;justify-content:center;padding:9px 8px}
+  .sidecol{grid-template-columns:1fr}
+  .v-score{margin-left:0;text-align:left;width:100%}
+  .es-chips{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+/* ============================ PRINT ============================ */
+@page{size:A4;margin:0}
+@media print{
+  html,body{overflow:visible !important;background:#fff !important;height:auto}
+  .topbar,.pcontrols,.zoombar,.toasts,.scrim,.drawer,.plabel,#cbtView,.desk::before{display:none !important}
+  #printView{display:block !important;position:static;background:#fff}
+  .desk{overflow:visible !important;background:#fff !important;padding:0 !important;position:static}
+  #printStage{zoom:1 !important;display:block;width:auto;min-width:0;padding:0;margin:0;gap:0}
+  .sheetp{box-shadow:none !important;margin:0 !important;page-break-after:always;break-after:page;page-break-inside:avoid;break-inside:avoid}
+  .sheetp:last-child{page-break-after:auto;break-after:auto}
+  #measure{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= TOP BAR ======================= -->
+<header class="topbar">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="1" y="1" width="30" height="30" rx="8" fill="#28304a" stroke="#333c5c"/>
+      <circle cx="11" cy="11" r="3.4" fill="#b3123c"/><circle cx="21" cy="11" r="3.4" fill="none" stroke="#f0b429" stroke-width="1.7"/>
+      <path d="M8 21h6l-3.4 4.6H16" stroke="#f2f0ea" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 20.5l2.6 2.6 4.2-5" stroke="#1aa179" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="brand-t"><b>DU IBA BBA · Full Mock</b><span>Simulator &amp; Printable Booklet</span></div>
+  </div>
+
+  <div class="modeseg" id="modeSeg" role="tablist">
+    <button data-mode="cbt" class="on" role="tab">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>Interactive CBT</button>
+    <button data-mode="print" role="tab">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Print Booklet</button>
+  </div>
+
+  <div class="timerwrap" id="timerWrap">
+    <svg width="32" height="32" viewBox="0 0 34 34"><circle class="tr-bg" cx="17" cy="17" r="14" fill="none" stroke-width="3.4"/>
+      <circle class="tr-fg" id="trFg" cx="17" cy="17" r="14" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="87.96" stroke-dashoffset="0"/></svg>
+    <div><div class="t-time" id="tTime" aria-live="off">90:00</div><div class="t-lab" id="tLab">Time remaining</div></div>
+    <button class="t-btn" id="tPause" title="Pause / resume timer">❚❚</button>
+    <button class="t-btn" id="tRestart" title="Restart exam">↺</button>
+  </div>
+
+  <div class="topactions">
+    <button class="tb" id="bankBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Question Bank</button>
+    <button class="tb primary" id="submitBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+      Submit Exam</button>
+    <button class="tb gold" id="printBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Print / PDF</button>
+  </div>
+</header>
+
+<!-- ======================= CBT VIEW ======================= -->
+<main class="view scroll" id="cbtView">
+  <div class="cbtwrap">
+    <div class="maincol">
+      <div class="examstrip">
+        <div class="es-top">
+          <div>
+            <div class="es-title" id="esTitle">DU IBA BBA Admission — Full Mock</div>
+            <div class="es-sub" id="esSub">Institute of Business Administration, University of Dhaka · Part A (MCQ)</div>
+          </div>
+          <div class="es-chips">
+            <span class="chip m">+1.00 correct</span><span class="chip">−0.25 wrong</span>
+            <span class="chip b">0.00 unattempted</span><span class="chip a" id="chipSet">SET A</span>
+            <span class="chip g" id="chipTime">90 minutes</span>
+          </div>
+        </div>
+        <div class="es-prog"><div class="bar"><i id="esBar" style="width:0%"></i></div><span id="esProg">0 / 70 answered</span></div>
+      </div>
+
+      <div class="sectabs" id="secTabs"></div>
+
+      <div id="examArea">
+        <article class="qcard" id="qCard"></article>
+      </div>
+
+      <div id="resultArea" hidden></div>
+    </div>
+
+    <aside class="sidecol">
+      <div class="card">
+        <div class="card-h">Question Navigator <span class="n" id="navCount">70</span></div>
+        <div class="card-b">
+          <div class="legend" id="legend">
+            <span><i class="dot ans"></i>Answered</span><span><i class="dot un"></i>Unanswered</span>
+            <span><i class="dot fl"></i>Flagged</span><span><i class="dot cu"></i>Current</span>
+          </div>
+          <div id="palette"></div>
+          <div class="stats">
+            <div class="stat a"><b id="stA">0</b><span>Done</span></div>
+            <div class="stat u"><b id="stU">70</b><span>Left</span></div>
+            <div class="stat f"><b id="stF">0</b><span>Flags</span></div>
+          </div>
+          <button class="btn red" id="submitBtn2" style="width:100%;justify-content:center;margin-top:12px">Submit &amp; Auto-Grade</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Exam Settings</div>
+        <div class="card-b">
+          <div class="setrow"><div class="lb">Shuffle options<small>Seeded A–E re-order, key stays correct</small></div>
+            <label class="sw"><input type="checkbox" id="setShuffle"><span class="tr"></span><span class="kn"></span></label></div>
+          <div class="setrow"><div class="lb">Practice reveal<small>Show key + explanation instantly</small></div>
+            <label class="sw"><input type="checkbox" id="setReveal"><span class="tr"></span><span class="kn"></span></label></div>
+          <div class="setrow"><div class="lb">Reading size<small id="fsLab">17 px serif</small></div>
+            <input type="range" id="setFont" min="15" max="22" step="1" value="17"></div>
+          <div class="setrow"><div class="lb">New option order<small>Reshuffle the seeded sequence</small></div>
+            <button class="btn sm" id="reseedBtn">🎲 Randomize</button></div>
+          <div class="setrow"><div class="lb">Restart attempt<small>Clears answers, flags &amp; timer</small></div>
+            <button class="btn sm" id="restartBtn2">↺ Restart</button></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h">Keyboard</div>
+        <div class="card-b keys">
+          <div><span>Select option</span><span><kbd>A</kbd>–<kbd>E</kbd> / <kbd>1</kbd>–<kbd>5</kbd></span></div>
+          <div><span>Next / previous</span><span><kbd>→</kbd> <kbd>←</kbd></span></div>
+          <div><span>Flag for review</span><span><kbd>F</kbd></span></div>
+          <div><span>Clear selection</span><span><kbd>C</kbd></span></div>
+          <div><span>Jump section</span><span><kbd>Shift</kbd>+<kbd>1..3</kbd></span></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<!-- ======================= PRINT VIEW ======================= -->
+<main class="view" id="printView" hidden>
+  <aside class="pcontrols scroll">
+    <div class="pc-h">Booklet Layout</div>
+    <div class="pc-row"><div class="lb">Columns per page<small>Real admission booklet density</small></div></div>
+    <div class="pseg" id="pCols"><button data-v="1">1</button><button data-v="2" class="on">2</button><button data-v="3">3</button></div>
+    <div class="pc-row" style="margin-top:8px"><div class="lb">Type size</div><div class="pslider"><input type="range" id="pFont" min="8" max="12.5" step="0.1" value="9.7"><b id="pFontV">9.7 pt</b></div></div>
+    <div class="pc-row"><div class="lb">Line spacing</div><div class="pslider"><input type="range" id="pLead" min="1.15" max="1.7" step="0.01" value="1.36"><b id="pLeadV">1.36</b></div></div>
+    <div class="pc-row"><div class="lb">Page margin</div><div class="pslider"><input type="range" id="pMargin" min="8" max="22" step="1" value="14"><b id="pMarginV">14 mm</b></div></div>
+    <div class="pc-row"><div class="lb">Density preset</div></div>
+    <div class="pseg" id="pDensity"><button data-v="compact">Compact</button><button data-v="standard" class="on">Standard</button><button data-v="large">Large print</button></div>
+
+    <div class="pc-h">Content</div>
+    <div class="pc-row"><div class="lb">Directions &amp; passages<small>Shared stimuli printed once</small></div>
+      <label class="sw dark"><input type="checkbox" id="pDirs" checked><span class="tr"></span><span class="kn"></span></label></div>
+    <div class="pc-row"><div class="lb">Inline short options<small>A–E on one line when short</small></div>
+      <label class="sw dark"><input type="checkbox" id="pInline" checked><span class="tr"></span><span class="kn"></span></label></div>
+    <div class="pc-row"><div class="lb">Cover header + roll boxes<small>7-digit roll, set code, cut-offs</small></div>
+      <label class="sw dark"><input type="checkbox" id="pCover" checked><span class="tr"></span><span class="kn"></span></label></div>
+    <div class="pc-row"><div class="lb">Section starts new page</div>
+      <label class="sw dark"><input type="checkbox" id="pNewSec" checked><span class="tr"></span><span class="kn"></span></label></div>
+    <div class="pc-row"><div class="lb">MOCK watermark</div>
+      <label class="sw dark"><input type="checkbox" id="pWm" checked><span class="tr"></span><span class="kn"></span></label></div>
+    <div class="pc-row"><div class="lb">Answer key pages</div>
+      <label class="sw dark"><input type="checkbox" id="pKey" checked><span class="tr"></span><span class="kn"></span></label></div>
+    <div class="pc-row"><div class="lb">Explanations in key</div>
+      <label class="sw dark"><input type="checkbox" id="pExp" checked><span class="tr"></span><span class="kn"></span></label></div>
+
+    <div class="pc-stat"><div><b id="pPages">0</b><span>A4 pages</span></div><div><b id="pSheets">0</b><span>Duplex sheets</span></div><div><b id="pQs">70</b><span>Questions</span></div></div>
+    <button class="btn gold" id="pPrint" style="width:100%;justify-content:center">🖨 Print / Save as PDF</button>
+    <button class="btn" id="pReset" style="width:100%;justify-content:center;margin-top:8px">↺ Reset layout</button>
+    <div class="pc-note"><b>Print settings:</b> A4 · scale 100% · margins “None” · background graphics ON · duplex flip on long edge. Every page is exactly 210 × 297 mm with zero overflow.</div>
+    <div class="pc-note" style="border-left-color:var(--amber-lt);background:rgba(200,135,26,.13)"><b style="color:#f0b429">Offline typesetting:</b> maths is rendered by the built-in TinyTeX engine — fractions, powers, roots and symbols print as real notation, no CDN required.</div>
+  </aside>
+
+  <div class="desk scroll" id="desk"><div id="printStage"></div></div>
+  <div class="zoombar"><button id="zOut">−</button><b id="zVal">100%</b><button id="zIn">+</button><button class="fit on" id="zFit">FIT</button></div>
+</main>
+
+<!-- ======================= QUESTION BANK DRAWER ======================= -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Question bank editor">
+  <div class="drawer-h">
+    <div><b>Question Bank Studio</b><small>Add · edit · import your own exams</small></div>
+    <button class="xbtn" id="drawerClose">✕</button>
+  </div>
+  <div class="drawer-body scroll" id="drawerBody"></div>
+</aside>
+
+<div class="toasts" id="toasts"></div>
+<div id="measure" class="ptypeset"></div>
+
+<script>
+"use strict";
+/* ============================================================================
+   0 · TinyTeX — built-in offline maths + text typesetting library
+   ========================================================================== */
+const TinyTeX=(function(){
+  const SYM={times:'×',div:'÷',cdot:'·',pm:'±',mp:'∓',ast:'∗',star:'⋆',le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',
+    approx:'≈',equiv:'≡',sim:'∼',propto:'∝',Rightarrow:'⇒',Leftarrow:'⇐',rightarrow:'→',to:'→',implies:'⟹',iff:'⟺',
+    pi:'π',infty:'∞',ldots:'…',dots:'…',cdots:'⋯',circ:'∘',degree:'°',triangle:'△',angle:'∠',perp:'⊥',parallel:'∥',
+    in:'∈',notin:'∉',subset:'⊂',subseteq:'⊆',cup:'∪',cap:'∩',emptyset:'∅',forall:'∀',exists:'∃',therefore:'∴',because:'∵',
+    alpha:'α',beta:'β',gamma:'γ',delta:'δ',theta:'θ',lambda:'λ',mu:'μ',sigma:'σ',phi:'φ',omega:'ω',Delta:'Δ',Sigma:'Σ',
+    sum:'∑',int:'∫',partial:'∂',nabla:'∇',percent:'%',checkmark:'✓',prime:'′',bullet:'•',degreeC:'°C'};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function render(str){
+    let out='',i=0;
+    function rawArg(){
+      while(str[i]===' ')i++;
+      if(str[i]==='{'){let d=1,st=++i;while(i<str.length&&d>0){if(str[i]==='{')d++;else if(str[i]==='}')d--;if(d>0)i++;}const s=str.slice(st,i);i++;return s;}
+      if(str[i]==='\\'){let st=i++;while(i<str.length&&/[a-zA-Z]/.test(str[i]))i++;return str.slice(st,i);}
+      return str[i++]||'';
+    }
+    function arg(){return render(rawArg());}
+    while(i<str.length){
+      const c=str[i];
+      if(c==='\\'){
+        let st=++i;while(i<str.length&&/[a-zA-Z]/.test(str[i]))i++;
+        let cmd=str.slice(st,i);
+        if(!cmd){const ch=str[i]||'';i++;
+          if(ch===','||ch===';'||ch===' '||ch==='!'){out+='<span class="msp"></span>';continue;}
+          out+=esc(ch);continue;}
+        if(cmd==='frac'||cmd==='dfrac'||cmd==='tfrac'){const a=arg(),b=arg();out+='<span class="mfrac"><span class="mn">'+a+'</span><span class="md">'+b+'</span></span>';}
+        else if(cmd==='sqrt'){out+='<span class="msqrt"><span class="mrad">√</span><span class="mrb">'+arg()+'</span></span>';}
+        else if(cmd==='text'||cmd==='mathrm'||cmd==='mbox'||cmd==='operatorname'){out+='<span class="mtext">'+esc(rawArg())+'</span>';}
+        else if(cmd==='pmod'){out+='<span class="mmod">(mod '+arg()+')</span>';}
+        else if(cmd==='bmod'){out+='<span class="mmod">mod</span>';}
+        else if(cmd==='overline'||cmd==='bar'){out+='<span class="movl">'+arg()+'</span>';}
+        else if(cmd==='left'||cmd==='right'||cmd==='displaystyle'||cmd==='limits'){/* ignore */}
+        else if(cmd==='vert'||cmd==='lvert'||cmd==='rvert'||cmd==='mid'){out+='|';}
+        else if(SYM[cmd]!==undefined){out+=(cmd==='implies'||cmd==='Rightarrow'||cmd==='to')?' '+SYM[cmd]+' ':SYM[cmd];}
+        else out+=esc('\\'+cmd);
+        continue;
+      }
+      if(c==='^'){
+        if(str.startsWith('\\circ',i+1)){out+='°';i+=6;continue;}
+        i++;out+='<sup>'+arg()+'</sup>';continue;
+      }
+      if(c==='_'){i++;out+='<sub>'+arg()+'</sub>';continue;}
+      if(c==='{'){out+=arg();continue;}
+      if(c==='}'){i++;continue;}
+      if(/[a-zA-Z]/.test(c)){out+='<i>'+c+'</i>';i++;continue;}
+      if(c==='-'){out+='−';i++;continue;}
+      if(c==="'"){out+='′';i++;continue;}
+      out+=esc(c);i++;
+    }
+    return out;
+  }
+  return {
+    math:s=>'<span class="mx">'+render(String(s))+'</span>',
+    esc,
+    /* full formatter: \( … \) or $ … $ maths, **bold**, __underline__, paragraphs */
+    fmt(src,inline){
+      if(src==null||src==='')return '';
+      const store=[];
+      let s=String(src).replace(/\\\(([\s\S]*?)\\\)|\$([^$\n]+)\$/g,(m,a,b)=>{store.push(TinyTeX.math(a!==undefined?a:b));return '\u0000'+(store.length-1)+'\u0000';});
+      s=esc(s);
+      s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/__([^_]+)__/g,'<u>$1</u>');
+      if(!inline){
+        s=s.split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('');
+      }else s=s.replace(/\n/g,'<br>');
+      return s.replace(/\u0000(\d+)\u0000/g,(m,k)=>store[+k]);
+    },
+    plain(src){
+      return String(src||'').replace(/\\\(([\s\S]*?)\\\)/g,(m,a)=>a.replace(/\\[a-zA-Z]+/g,' ').replace(/[{}$]/g,' ').replace(/\s+/g,' ').trim())
+        .replace(/\$([^$\n]+)\$/g,'$1').replace(/\*\*|__/g,'').replace(/\s+/g,' ').trim();
+    }
+  };
+})();
+const R=String.raw, F=TinyTeX.fmt, FI=s=>TinyTeX.fmt(s,true), PL=TinyTeX.plain, ESC=TinyTeX.esc;
+
+/* ============================================================================
+   1 · DEFAULT BANK — the exact DU IBA BBA mock supplied by the user
+   ========================================================================== */
+const DIRS={
+  e1:{label:'Directions (Q1–Q5)',text:'Identify the underlined part (A, B, C, or D) that contains a grammatical or idiomatic error. If there is no error, select E.'},
+  e2:{label:'Directions (Q6–Q10)',text:'Choose the option (A–E) that best replaces the underlined portion to make the sentence grammatically correct and idiomatic.'},
+  e3:{label:'Directions (Q11–Q14)',text:'Choose the word or pair of words that best completes the meaning of each sentence.'},
+  e4:{label:'Directions (Q15–Q18)',text:'Select the pair (A–E) that best expresses a relationship similar to that expressed in the capitalized pair.'},
+  e5:{label:'Directions (Q19–Q21)',text:'Choose the correct option based on word usage and meaning.'},
+  e6:{label:'Directions (Q22–Q24)',text:'Answer the following paragraph organization and summary questions.'},
+  e7:{label:'Directions (Q25–Q30)',text:'Read the passage carefully and answer the questions based on it.',passage:[
+    R`For decades, behavioral economists have challenged the classical assumption that human beings act as purely rational utility maximizers. Nowhere is this departure from textbook rationality more visible than in the phenomenon of "loss aversion," first formalized by Daniel Kahneman and Amos Tversky. Empirical experiments consistently demonstrate that the psychological pain of losing a given sum of money is roughly twice as intense as the pleasure of gaining an identical amount. Consequently, individuals routinely exhibit the "endowment effect," demanding significantly more money to part with an object they already own than they would be willing to pay to acquire that very same object.`,
+    R`While traditional economists initially dismissed these anomalies as minor cognitive quirks that competitive markets would swiftly correct, corporate strategists and policymakers have increasingly recognized their systemic impact. In financial markets, loss aversion explains the "disposition effect"—the tendency of retail investors to sell appreciating stocks prematurely to lock in modest gains while clinging stubbornly to losing stocks in the hope of breaking even. Conversely, public policy architects have harnessed loss aversion through "opt-out" enrollment systems for retirement savings: by framing non-participation as the loss of an employer-matched benefit rather than an active choice to save, such programs have dramatically boosted long-term household savings rates without restricting individual freedom.`]},
+  m1:{label:'Directions (Q31–Q55)',text:'Choose the single best answer (A–E). Calculators are not permitted; all figures are exact unless stated otherwise.'},
+  a1:{label:'Directions (Q56–Q58)',text:'Six executives—F, G, H, J, K, and L—are scheduled to give individual presentations during six consecutive time slots numbered 1 through 6 (1 is earliest, 6 is latest). The schedule must satisfy the following rules:',
+    rules:['G must present immediately before K.','H must present earlier than J.','F must present either in Slot 1 or in Slot 6.','L cannot present in Slot 3.']},
+  a2:{label:'Directions (Q59–Q61)',text:'A project team of exactly four members must be selected from seven candidates: three engineers (P, Q, R) and four analysts (W, X, Y, Z).',
+    rules:['At least two engineers must be selected.','P and W cannot both be selected.','If Q is selected, Y must also be selected.','R and Z cannot both be selected.']},
+  a3:{label:'Directions (Q62–Q66) — Data Sufficiency',text:'Each question is followed by two statements, (1) and (2). Choose:',
+    rules:['A) Statement (1) ALONE is sufficient, but statement (2) alone is not sufficient.','B) Statement (2) ALONE is sufficient, but statement (1) alone is not sufficient.','C) BOTH statements TOGETHER are sufficient, but NEITHER statement ALONE is sufficient.','D) EACH statement ALONE is sufficient.','E) Statements (1) and (2) TOGETHER are NOT sufficient.']},
+  a4:{label:'Directions (Q67–Q70) — Critical Reasoning',text:'Choose the single best answer (A–E).'}
+};
+const DS=['(1) ALONE is sufficient, but (2) alone is not','(2) ALONE is sufficient, but (1) alone is not','BOTH TOGETHER are sufficient, but NEITHER alone is','EACH statement ALONE is sufficient','TOGETHER they are NOT sufficient'];
+function q(n,sec,dir,stem,opts,ans,exp,tag,diff){return {id:'d'+n,n,sec,dir,stem,opts,ans,exp,tag,diff};}
+const DEFAULT_QUESTIONS=[
+q(1,'eng','e1',R`Neither the board of directors nor the chief executive officer __have__ (A) __expressed__ (B) __any reservations regarding__ (C) __the proposed merger__ (D). No error (E).`,
+ ['have','expressed','any reservations regarding','the proposed merger','No error'],0,
+ R`With "neither … nor …" the verb agrees with the nearer subject — "the chief executive officer" (singular). "have" must become "has".`,'Subject–Verb Agreement','M'),
+q(2,'eng','e1',R`__Had__ (A) the logistics team anticipated the port congestion, the shipment __would arrive__ (B) at the warehouse __well ahead of__ (C) __the holiday rush__ (D). No error (E).`,
+ ['Had','would arrive','well ahead of','the holiday rush','No error'],1,
+ R`An inverted third conditional ("Had … anticipated") requires a perfect conditional result: "would have arrived".`,'Conditionals','M'),
+q(3,'eng','e1',R`The newly published economic survey indicates that per capita income in urban centers __is__ (A) __significantly higher than rural areas__ (B), __largely due to__ (C) __rapid expansion in__ (D) the service sector. No error (E).`,
+ ['is','significantly higher than rural areas','largely due to','rapid expansion in','No error'],1,
+ R`Faulty comparison: income is being compared with areas. Read "significantly higher than that in rural areas".`,'Illogical Comparison','M'),
+q(4,'eng','e1',R`__Walking__ (A) through the ancient ruins at dusk, the crumbling stone arches __appeared__ (B) to the historians __like__ (C) __silent witnesses to a forgotten empire__ (D). No error (E).`,
+ ['Walking','appeared','like','silent witnesses to a forgotten empire','No error'],0,
+ R`Dangling modifier — the arches were not walking. The participial phrase must attach to "the historians".`,'Dangling Modifier','M'),
+q(5,'eng','e1',R`Every one of the applicants __who__ (A) __have__ (B) submitted their portfolios before Friday __will be__ (C) __invited for__ (D) a preliminary interview. No error (E).`,
+ ['who','have','will be','invited for','No error'],1,
+ R`The head subject is "Every one" (singular), so the verb must be "has".`,'Subject–Verb Agreement','H'),
+q(6,'eng','e2',R`Unlike traditional brick-and-mortar retailers, whose overhead expenses rise proportionally with store count, __an e-commerce platform can scale its customer base without corresponding increases in__ physical infrastructure.`,
+ ['an e-commerce platform can scale its customer base without corresponding increases in','e-commerce platforms can scale their customer bases without corresponding increases in','the customer base of an e-commerce platform can scale without correspondingly increasing','scaling the customer base of e-commerce platforms requires no corresponding increase of','e-commerce platforms are able in scaling their customer bases without corresponding increases to'],1,
+ R`The comparison must be plural-to-plural: "retailers … e-commerce platforms … their customer bases". B keeps the parallel and the idiomatic "increases in".`,'Parallel Comparison','H'),
+q(7,'eng','e2',R`The central bank tightened monetary policy not only to curb runaway inflation __but also so that it could stabilize__ the depreciating currency.`,
+ ['but also so that it could stabilize','as well as stabilizing','but also to stabilize','and also for stabilizing','but stabilizing as well'],2,
+ R`"not only to curb … but also to stabilize" keeps the correlative pair parallel in infinitive form.`,'Correlative Parallelism','M'),
+q(8,'eng','e2',R`__Despite having been__ warned repeatedly about liquidity risks, the fund manager allocated nearly half of the portfolio to illiquid real estate assets.`,
+ ['Despite having been','In spite of being','Although he was','Despite that he was','Even though having been'],2,
+ R`A finite concessive clause with an explicit subject — "Although he was warned repeatedly…" — is the cleanest fully grammatical option; D and E are ungrammatical and B shifts the aspect.`,'Concession Clauses','H'),
+q(9,'eng','e2',R`By the time the regulatory committee releases its final audit next month, the pharmaceutical firm __will complete__ three independent clinical trials.`,
+ ['will complete','has completed','will have completed','would have completed','is completing'],2,
+ R`A future deadline ("By the time … next month") demands the future perfect: "will have completed".`,'Verb Tense','E'),
+q(10,'eng','e2',R`The archaeologist argued that the pottery fragments found in the lower stratum were at least as old, __if not older than, those__ discovered near the river basin.`,
+ ['if not older than, those','if not older than, that','as, if not older than, those','as, if not older than, what was','if not older than those'],2,
+ R`The idiom must be completed: "as old as, if not older than, those…". Only C supplies the missing "as" and keeps the plural pronoun "those".`,'Idiom & Comparison','H'),
+q(11,'eng','e3',R`Although the CEO's public remarks were deliberately _______ to avoid alarming shareholders, analysts quickly inferred from her hesitant tone that quarterly earnings would fall short of projections.`,
+ ['incendiary','equivocal','trenchant','lucid','dogmatic'],1,
+ R`The remarks were deliberately ambiguous — "equivocal" — which contrasts with analysts reading her hesitant tone.`,'Sentence Completion','M'),
+q(12,'eng','e3',R`Far from being a _______ pastime, competitive chess demands intense psychological stamina, rigorous pattern recognition, and the capacity to _______ an opponent's strategic traps dozens of moves in advance.`,
+ ['taxing … overlook','cerebral … fabricate','frivolous … forestall','lucrative … mimic','solitary … instigate'],2,
+ R`"Far from being a frivolous pastime" sets the contrast; chess requires heading off ("forestall") traps in advance.`,'Double-Blank Vocabulary','H'),
+q(13,'eng','e3',R`Because primary historical records from the twelfth century are _______, historians must often _______ broader social trends from fragmentary tax ledgers and temple inscriptions.`,
+ ['abundant … obscure','spurious … verify','meager … extrapolate','pristine … distort','exhaustive … conjecture'],2,
+ R`Scarce ("meager") records force historians to infer ("extrapolate") broader trends from fragments.`,'Double-Blank Vocabulary','M'),
+q(14,'eng','e3',R`The playwright's latest drama was praised for its _______ dialogue, which captured the rhythms of everyday speech without descending into triviality.`,
+ ['stilted','turgid','naturalistic','derivative','arcane'],2,
+ R`Dialogue that captures everyday speech without triviality is "naturalistic".`,'Sentence Completion','E'),
+q(15,'eng','e4',R`EPHEMERAL : PERMANENCE`,
+ ['erratic : predictability','lucid : clarity','resilient : strength','opaque : obscurity','benevolent : generosity'],0,
+ R`EPHEMERAL means lacking PERMANENCE; erratic means lacking predictability — the same "X lacks Y" relation.`,'Analogy','M'),
+q(16,'eng','e4',R`SCALPEL : SURGEON`,
+ ['canvas : painter','gavel : judge','blueprint : architect','podium : orator','ledger : auditor'],1,
+ R`A scalpel is the characteristic hand tool of a surgeon; a gavel is the characteristic hand tool of a judge.`,'Analogy','M'),
+q(17,'eng','e4',R`MITIGATE : SEVERITY`,
+ ['exacerbate : intensity','corroborate : validity','attenuate : force','amplify : volume','instigate : conflict'],2,
+ R`To MITIGATE is to reduce SEVERITY; to attenuate is to reduce force.`,'Analogy','M'),
+q(18,'eng','e4',R`CACOPHONY : HARMONY`,
+ ['dissonance : melody','anarchy : order','lethargy : fatigue','candor : honesty','zenith : summit'],1,
+ R`CACOPHONY is the absence of HARMONY; anarchy is the absence of order.`,'Analogy','E'),
+q(19,'eng','e5',R`Which word is closest in meaning to OBDURATE?`,
+ ['compliant','stubborn','perceptive','transient','candid'],1,R`OBDURATE = stubborn, unyielding.`,'Synonym','E'),
+q(20,'eng','e5',R`Which word is most nearly opposite in meaning to PROFLIGATE?`,
+ ['extravagant','frugal','reckless','eloquent','cynical'],1,R`PROFLIGATE = wastefully extravagant; its opposite is frugal.`,'Antonym','E'),
+q(21,'eng','e5',R`In which sentence is the word DISINTERESTED used correctly according to formal standard English?`,
+ ['The students looked completely disinterested during the two-hour lecture on tax law.','A judge must remain a disinterested arbiter who favors neither the prosecution nor the defense.','She was disinterested in pursuing a career in corporate finance after her internship.','Because he was disinterested in sports, he skipped the championship final.','Voters have grown increasingly disinterested in local municipal elections.'],1,
+ R`In formal English DISINTERESTED means impartial / unbiased, not bored — only the judge sentence uses it correctly.`,'Word Usage','M'),
+q(22,'eng','e6',R`Rearrange the four sentences (P, Q, R, S) to form a coherent paragraph:
+P: Yet this abundance of raw data rarely translates automatically into superior strategic decisions.
+Q: Modern enterprises collect unprecedented volumes of customer transaction data every second.
+R: Without disciplined analytical frameworks to separate signal from noise, executives risk mistaking random fluctuations for actionable trends.
+S: Consequently, firms that invest in human judgment alongside algorithmic tools consistently outperform purely data-driven rivals.`,
+ ['Q – P – R – S','P – Q – R – S','Q – R – P – S','R – Q – P – S','Q – P – S – R'],0,
+ R`Q introduces the data boom, P counters it ("Yet"), R explains the mechanism, S draws the consequence.`,'Paragraph Organization','M'),
+q(23,'eng','e6',R`Choose the option that best summarizes the passage below:
+While microfinance institutions have expanded credit access to millions of low-income entrepreneurs across South Asia, recent longitudinal studies suggest that small loans alone seldom lift households permanently out of poverty. When credit is decoupled from financial literacy training, supply-chain access, and basic health insurance, a single medical emergency or crop failure frequently forces borrowers back into debt cycles.`,
+ ['Microfinance institutions have failed to reach low-income entrepreneurs in South Asia.','Health insurance is more effective than microfinance in reducing rural poverty.','Microcredit alone is rarely sufficient for lasting poverty reduction unless paired with complementary support systems.','High interest rates charged by microfinance lenders trap borrowers in permanent debt.','Longitudinal studies prove that rural entrepreneurs lack basic financial literacy.'],2,
+ R`The passage says microcredit alone rarely ends poverty permanently unless combined with literacy, supply-chain and insurance support.`,'Summary','M'),
+q(24,'eng','e6',R`Choose the sentence that best completes the paragraph logically:
+Critics of urban congestion pricing often argue that charging drivers to enter central business districts imposes an unfair burden on low-income commuters. However, transportation data from cities like London and Stockholm reveal that the vast majority of low-income workers rely on buses and trains rather than private cars. _______________________.`,
+ ['Therefore, congestion pricing primarily affects higher-income motorists while generating revenue that directly improves public transit speed and reliability.','Consequently, municipal governments have abandoned congestion charges in favor of building wider highways.','Thus, private car ownership among low-income residents has increased sharply in recent decades.','Nonetheless, public transit systems remain slower than private automobiles during peak hours.','Accordingly, low-income commuters strongly oppose any expansion of bus lanes in central districts.'],0,
+ R`The evidence shows low-income commuters mostly use transit, so the charge falls mainly on higher-income motorists while funding transit improvements.`,'Paragraph Completion','M'),
+q(25,'eng','e7',R`The primary purpose of the passage is to:`,
+ ['prove that classical economic models are entirely obsolete in modern finance.','explain the concept of loss aversion and illustrate its consequences in markets and public policy.','criticize retail investors for making irrational decisions in the stock market.','compare the research methodologies of Daniel Kahneman and traditional economists.','argue that governments should mandate automatic retirement savings for all workers.'],1,
+ R`The passage explains loss aversion and traces its consequences in markets (disposition effect) and policy (opt-out savings).`,'RC · Main Purpose','M'),
+q(26,'eng','e7',R`According to the passage, the "endowment effect" occurs because people:`,
+ ['overestimate the future market value of financial assets.','value an item more highly simply because they already possess it.','prefer receiving immediate cash payments over long-term investments.','are reluctant to participate in employer-sponsored retirement plans.','assume competitive markets will always correct pricing errors.'],1,
+ R`The endowment effect: owning an item raises the price demanded to give it up.`,'RC · Detail','E'),
+q(27,'eng','e7',R`Which of the following best exemplifies the "disposition effect" as described in the second paragraph?`,
+ ['An investor holds onto a plummeting stock for two years hoping it returns to its purchase price, while quickly selling a rising stock after a 5% gain.','A consumer refuses to buy a concert ticket for $100 but refuses to sell the same ticket for less than $200 once gifted it.','An employee remains in a default pension plan because filling out the cancellation form requires extra effort.','A fund manager diversifies across twenty industries to minimize portfolio volatility.','A homeowner renovates a kitchen solely to increase the property\u2019s resale value.'],0,
+ R`The disposition effect is selling winners early and holding losers hoping to break even.`,'RC · Application','M'),
+q(28,'eng','e7',R`It can be inferred from the passage that traditional economists believed competitive markets would:`,
+ ['eliminate psychological biases such as loss aversion over time.','encourage governments to adopt opt-out pension programs.','validate the findings of Kahneman and Tversky.','cause retail investors to hold losing stocks indefinitely.','reduce the employer match on retirement accounts.'],0,
+ R`They dismissed the anomalies as quirks that competitive markets would "swiftly correct".`,'RC · Inference','M'),
+q(29,'eng','e7',R`The author mentions "opt-out" retirement enrollment systems primarily to show that:`,
+ ['individuals rarely make rational decisions without strict government mandates.','behavioral insights can be constructively applied to improve public outcomes while preserving choice.','employer-matched benefits are more valuable than stock market investments.','loss aversion causes workers to underestimate their retirement needs.','automatic enrollment restricts personal financial autonomy.'],1,
+ R`Opt-out framing improves outcomes "without restricting individual freedom" — a constructive application that preserves choice.`,'RC · Function','M'),
+q(30,'eng','e7',R`In the context of the passage, the word "anomalies" (paragraph 2, line 1) most nearly means:`,
+ ['fraudulent transactions','deviations from expected rules','statistical averages','deliberate deceptions','technological innovations'],1,
+ R`"Anomalies" are deviations from the expected rule — here, textbook rationality.`,'RC · Vocabulary','E'),
+q(31,'math','m1',R`If \(x\) and \(y\) are positive integers such that \(3x + 5y = 49\), what is the maximum possible value of \(x - y\)?`,
+ [R`\(8\)`,R`\(11\)`,R`\(13\)`,R`\(14\)`,R`\(15\)`],1,
+ R`Modulo 3 forces \(y \equiv 2 \pmod 3\), giving \((x,y) = (13,2), (8,5), (3,8)\). The largest \(x-y\) is \(13-2 = 11\).`,'Linear Diophantine','H'),
+q(32,'math','m1',R`A shopkeeper marks up an article by \(40\%\) above its cost price and then offers two successive discounts of \(10\%\) and \(20\%\). What is his overall profit or loss percentage?`,
+ [R`\(0.8\%\) profit`,R`\(0.8\%\) loss`,R`\(1.2\%\) profit`,R`\(1.2\%\) loss`,R`\(2.0\%\) profit`],0,
+ R`\(1.40 \times 0.90 \times 0.80 = 1.008\), i.e. a \(0.8\%\) profit.`,'Successive Discount','M'),
+q(33,'math','m1',R`In a class of \(60\) students, the average score on a test is \(72\). If the average score of the top \(20\) students is \(84\), what is the average score of the remaining \(40\) students?`,
+ [R`\(64\)`,R`\(65\)`,R`\(66\)`,R`\(68\)`,R`\(70\)`],2,
+ R`Total \(= 4320\); top group \(= 1680\); remaining \(2640/40 = 66\).`,'Averages','E'),
+q(34,'math','m1',R`A \(40\)-liter mixture of milk and water contains \(25\%\) water. How many liters of pure water must be added to make the resulting mixture \(40\%\) water?`,
+ [R`\(8\)`,R`\(10\)`,R`\(12\)`,R`\(15\)`,R`\(16\)`],1,
+ R`\((10+x)/(40+x) = 0.4 \Rightarrow x = 10\).`,'Mixture','M'),
+q(35,'math','m1',R`Pipe A can fill a tank in \(12\) hours and Pipe B can fill the same tank in \(18\) hours. Both pipes are opened together, but after \(4\) hours Pipe A is closed. How many more hours will Pipe B take to fill the remaining part of the tank?`,
+ [R`\(6\)`,R`\(7\)`,R`\(8\)`,R`\(9\)`,R`\(10\)`],2,
+ R`Take \(36\) units: A \(=3\)/h, B \(=2\)/h. In 4 h they fill \(20\); remaining \(16/2 = 8\) hours.`,'Pipes & Cisterns','M'),
+q(36,'math','m1',R`A train \(150\text{ m}\) long passes a pole in \(10\text{ s}\) and crosses a platform in \(26\text{ s}\) moving at the same constant speed. What is the length of the platform in meters?`,
+ [R`\(210\)`,R`\(240\)`,R`\(260\)`,R`\(300\)`,R`\(390\)`],1,
+ R`Speed \(=15\) m/s; \(15 \times 26 = 390 = 150 + \text{platform} \Rightarrow 240\) m.`,'Time–Speed–Distance','M'),
+q(37,'math','m1',R`What is the remainder when \(7^{84}\) is divided by \(5\)?`,
+ [R`\(0\)`,R`\(1\)`,R`\(2\)`,R`\(3\)`,R`\(4\)`],1,
+ R`\(7 \equiv 2 \pmod 5\) and \(2^4 \equiv 1\); since \(84 = 4 \times 21\), the remainder is \(1\).`,'Modular Arithmetic','M'),
+q(38,'math','m1',R`The sum of the present ages of a father and his son is \(56\) years. Four years ago, the father was three times as old as his son. What is the son's present age?`,
+ [R`\(12\)`,R`\(14\)`,R`\(16\)`,R`\(18\)`,R`\(20\)`],2,
+ R`\(F+S = 56\) and \(F-4 = 3(S-4)\) give \(4S = 64 \Rightarrow S = 16\).`,'Ages','E'),
+q(39,'math','m1',R`In a survey of \(100\) consumers, \(65\) like Tea, \(55\) like Coffee, and \(15\) like neither. How many consumers like both Tea and Coffee?`,
+ [R`\(20\)`,R`\(25\)`,R`\(30\)`,R`\(35\)`,R`\(40\)`],3,
+ R`\(65 + 55 - (100-15) = 35\).`,'Sets / Venn','E'),
+q(40,'math','m1',R`If \(2^{x+1} + 2^x = 48\), what is the value of \(x^2 + 1\)?`,
+ [R`\(10\)`,R`\(15\)`,R`\(17\)`,R`\(26\)`,R`\(37\)`],2,
+ R`\(3 \cdot 2^x = 48 \Rightarrow 2^x = 16 \Rightarrow x = 4\), so \(x^2+1 = 17\).`,'Exponents','E'),
+q(41,'math','m1',R`A sum of money invested at compound interest compounded annually amounts to Tk. \(4{,}840\) in \(2\) years and Tk. \(5{,}324\) in \(3\) years. What is the annual rate of interest?`,
+ [R`\(8\%\)`,R`\(9\%\)`,R`\(10\%\)`,R`\(11\%\)`,R`\(12\%\)`],2,
+ R`\(5324/4840 = 1.1\), so the rate is \(10\%\).`,'Compound Interest','M'),
+q(42,'math','m1',R`How many \(3\)-digit even numbers can be formed using the digits \(1, 2, 3, 4, 5\) if repetition of digits is not allowed?`,
+ [R`\(12\)`,R`\(18\)`,R`\(24\)`,R`\(30\)`,R`\(36\)`],2,
+ R`Units digit: \(2\) or \(4\) (2 ways); then \(4 \times 3\) arrangements \(= 24\).`,'Counting','M'),
+q(43,'math','m1',R`If \(\frac{x}{y} = \frac{3}{4}\), what is the value of \(\frac{4x+5y}{5x-2y}\)?`,
+ [R`\(\frac{32}{7}\)`,R`\(\frac{27}{7}\)`,R`\(\frac{32}{11}\)`,R`\(\frac{23}{7}\)`,R`\(4\)`],0,
+ R`Put \(x = 3k,\ y = 4k\): \((12+20)/(15-8) = 32/7\).`,'Ratio & Proportion','E'),
+q(44,'math','m1',R`In \(\triangle ABC\), \(\angle B = 90^\circ\), \(AB = 6\text{ cm}\), and \(BC = 8\text{ cm}\). What is the length of the altitude drawn from \(B\) to the hypotenuse \(AC\)?`,
+ [R`\(3.6\text{ cm}\)`,R`\(4.2\text{ cm}\)`,R`\(4.5\text{ cm}\)`,R`\(4.8\text{ cm}\)`,R`\(5.0\text{ cm}\)`],3,
+ R`\(AC = 10\); altitude \(= (6 \times 8)/10 = 4.8\) cm.`,'Right Triangle Geometry','M'),
+q(45,'math','m1',R`A rectangular garden is \(20\text{ m}\) long and \(15\text{ m}\) wide. A uniform path of width \(2\text{ m}\) is built all around the outside of the garden. What is the area of the path in square meters?`,
+ [R`\(140\)`,R`\(148\)`,R`\(156\)`,R`\(164\)`,R`\(172\)`],2,
+ R`\((24 \times 19) - (20 \times 15) = 456 - 300 = 156\).`,'Mensuration','M'),
+q(46,'math','m1',R`For how many integer values of \(n\) is \(\vert 2n - 3\vert < 7\)?`,
+ [R`\(4\)`,R`\(5\)`,R`\(6\)`,R`\(7\)`,R`\(8\)`],2,
+ R`\(-7 < 2n-3 < 7 \Rightarrow -2 < n < 5\), i.e. \(\{-1,0,1,2,3,4\}\): six integers.`,'Absolute Inequality','M'),
+q(47,'math','m1',R`Two fair six-sided dice are rolled simultaneously. What is the probability that the sum of the numbers appearing on the top faces is a prime number?`,
+ [R`\(\frac{1}{3}\)`,R`\(\frac{5}{12}\)`,R`\(\frac{4}{9}\)`,R`\(\frac{1}{2}\)`,R`\(\frac{7}{12}\)`],1,
+ R`Prime sums \(2,3,5,7,11\) occur \(1+2+4+6+2 = 15\) times out of \(36\): \(15/36 = 5/12\).`,'Probability','M'),
+q(48,'math','m1',R`Fresh grapes contain \(80\%\) water by weight, whereas dried raisins contain \(20\%\) water by weight. How many kilograms of dried raisins can be obtained from \(60\text{ kg}\) of fresh grapes?`,
+ [R`\(12\)`,R`\(15\)`,R`\(18\)`,R`\(20\)`,R`\(24\)`],1,
+ R`Pulp \(= 0.2 \times 60 = 12\) kg, which is \(80\%\) of the raisins: \(12/0.8 = 15\) kg.`,'Percentage Composition','M'),
+q(49,'math','m1',R`The radius of a right circular cylinder is increased by \(20\%\) and its height is decreased by \(25\%\). By what percentage does the volume of the cylinder change?`,
+ ['Increases by 5%','Increases by 8%','Decreases by 8%','Increases by 10%','Remains unchanged'],1,
+ R`\(V \propto r^2 h\): \(1.2^2 \times 0.75 = 1.08\), an \(8\%\) increase.`,'Mensuration Change','H'),
+q(50,'math','m1',R`What is the area of the triangle formed by the line \(3x + 4y = 24\) and the positive \(x\)- and \(y\)-axes?`,
+ [R`\(12\)`,R`\(18\)`,R`\(24\)`,R`\(36\)`,R`\(48\)`],2,
+ R`Intercepts \((8,0)\) and \((0,6)\): area \(= \frac{1}{2}\times 8 \times 6 = 24\).`,'Coordinate Geometry','E'),
+q(51,'math','m1',R`A boat travels \(36\text{ km}\) upstream and \(36\text{ km}\) downstream in a total of \(9\) hours. If the speed of the stream is \(3\text{ km/h}\), what is the speed of the boat in still water (in \(\text{km/h}\))?`,
+ [R`\(8\)`,R`\(9\)`,R`\(10\)`,R`\(12\)`,R`\(15\)`],1,
+ R`\(\frac{36}{v-3} + \frac{36}{v+3} = 9 \Rightarrow v^2 - 8v - 9 = 0 \Rightarrow v = 9\). Check: \(36/6 + 36/12 = 6+3 = 9\) hours.`,'Boats & Streams','H'),
+q(52,'math','m1',R`If \(x + \frac{1}{x} = 5\), what is the value of \(x^3 + \frac{1}{x^3}\)?`,
+ [R`\(100\)`,R`\(110\)`,R`\(115\)`,R`\(120\)`,R`\(125\)`],1,
+ R`\(x^3 + 1/x^3 = (x+1/x)^3 - 3(x+1/x) = 125 - 15 = 110\).`,'Algebraic Identity','M'),
+q(53,'math','m1',R`A chord of length \(16\text{ cm}\) is drawn in a circle of radius \(10\text{ cm}\). What is the perpendicular distance from the center of the circle to the chord?`,
+ [R`\(4\text{ cm}\)`,R`\(5\text{ cm}\)`,R`\(6\text{ cm}\)`,R`\(7\text{ cm}\)`,R`\(8\text{ cm}\)`],2,
+ R`\(\sqrt{10^2 - 8^2} = 6\) cm.`,'Circle Geometry','E'),
+q(54,'math','m1',R`Three partners P, Q, and R invest Tk. \(20{,}000\), Tk. \(30{,}000\), and Tk. \(40{,}000\) respectively. P stays for \(12\) months, Q for \(8\) months, and R for \(6\) months. Out of a total annual profit of Tk. \(36{,}000\), what is Q's share?`,
+ [R`Tk. \(9{,}000\)`,R`Tk. \(10{,}000\)`,R`Tk. \(12{,}000\)`,R`Tk. \(15{,}000\)`,R`Tk. \(16{,}000\)`],2,
+ R`Capital-months \(= 240:240:240 = 1:1:1\), so each gets \(36{,}000/3 = 12{,}000\).`,'Partnership','M'),
+q(55,'math','m1',R`What is the smallest positive integer that leaves a remainder of \(3\) when divided by \(4\), \(6\), or \(9\)?`,
+ [R`\(33\)`,R`\(36\)`,R`\(39\)`,R`\(75\)`,R`\(111\)`],2,
+ R`The number is \(3\) more than a common multiple: \(\text{LCM}(4,6,9) = 36\), so \(36+3 = 39\).`,'LCM & Remainders','M'),
+q(56,'ana','a1',R`Which of the following is an acceptable schedule from Slot 1 to Slot 6?`,
+ ['F, G, K, J, H, L','H, L, G, K, F, J','F, H, L, G, K, J','G, K, H, L, J, F','L, G, K, H, F, J'],3,
+ R`D works: G(1)–K(2) adjacent, H(3) before J(5), F in slot 6, L in slot 4 (not 3). A breaks H<J; B and E put F outside slots 1/6; C puts L in slot 3.`,'Ordering Game','M'),
+q(57,'ana','a1',R`If F presents in Slot 1 and J presents in Slot 4, which executive MUST present in Slot 5?`,
+ ['G','H','K','L','Either G or L'],0,
+ R`H must sit before J(4), so H takes slot 2 or 3; the G–K block therefore cannot occupy 2–3 and must take 5–6, putting G in slot 5 (and L in 2, H in 3).`,'Ordering · Must Be True','H'),
+q(58,'ana','a1',R`If H presents in Slot 4, which of the following statements MUST be true?`,
+ ['F presents in Slot 1.','G presents in Slot 1.','K presents in Slot 3.','L presents in Slot 6.','J presents in Slot 5.'],2,
+ R`J must follow H, so J is in 5 or 6. The G–K block cannot sit in 5–6 (no room for J) nor in 1–2 (that strands L in slot 3), so it sits in 2–3: K is always in slot 3. F may be 1 or 6, so A, D and E are not forced.`,'Ordering · Must Be True','H'),
+q(59,'ana','a2',R`Which of the following is a valid four-member team?`,
+ ['P, Q, W, Y','P, R, X, Z','Q, R, X, Y','P, Q, R, X','Q, W, X, Z'],2,
+ R`Q,R,X,Y: two engineers, Y accompanies Q, no P–W clash, no R–Z clash. A pairs P with W; B pairs R with Z; D omits Y; E has no engineer.`,'Selection Game','M'),
+q(60,'ana','a2',R`If both P and Q are selected for the team, which of the following candidates MUST also be selected?`,
+ ['R','W','X','Y','Z'],3,
+ R`Rule 3: selecting Q forces Y. The fourth member could be R, X or Z, so none of those is required; W is barred by P.`,'Selection · Must Be True','M'),
+q(61,'ana','a2',R`If R is NOT selected for the team, how many different valid teams can be formed?`,
+ [R`\(1\)`,R`\(2\)`,R`\(3\)`,R`\(4\)`,R`\(5\)`],1,
+ R`Without R both P and Q are needed for the two-engineer minimum; Q forces Y; P bars W. The fourth member is X or Z: exactly 2 teams.`,'Selection · Counting','H'),
+q(62,'ana','a3',R`Is integer \(n\) divisible by \(6\)?
+(1) \(n\) is divisible by \(3\).
+(2) \(n + 1\) is an odd integer.`,DS,2,
+ R`(1) gives divisibility by 3; (2) makes \(n\) even. Together they give divisibility by 6; neither alone is enough.`,'DS · Number Properties','M'),
+q(63,'ana','a3',R`What is the value of \(x - y\)?
+(1) \(x^2 - y^2 = 24\)
+(2) \(x + y = 6\)`,DS,2,
+ R`\((x-y)(x+y) = 24\) with \(x+y = 6\) gives \(x-y = 4\). Neither statement alone fixes the value.`,'DS · Algebra','M'),
+q(64,'ana','a3',R`A store sells only notebooks and pens. Did the store sell more notebooks than pens yesterday?
+(1) The store sold a total of \(50\) items yesterday.
+(2) The store earned Tk. \(400\) from notebooks at Tk. \(10\) each and Tk. \(150\) from pens at Tk. \(5\) each.`,DS,1,
+ R`(2) yields \(40\) notebooks and \(30\) pens — sufficient. (1) alone gives no split.`,'DS · Word Problem','M'),
+q(65,'ana','a3',R`If \(x\) and \(y\) are positive numbers, is \(x > y\)?
+(1) \(x^2 > y^2\)
+(2) \(\frac{1}{x} < \frac{1}{y}\)`,DS,3,
+ R`For positive numbers each statement independently implies \(x > y\).`,'DS · Inequalities','M'),
+q(66,'ana','a3',R`What is the area of circle \(C\)?
+(1) A square inscribed in circle \(C\) has a diagonal of length \(10\text{ cm}\).
+(2) The circumference of circle \(C\) is \(10\pi\text{ cm}\).`,DS,3,
+ R`The inscribed square's diagonal is the diameter \(=10\); circumference \(10\pi\) also gives \(d = 10\). Each alone suffices.`,'DS · Geometry','M'),
+q(67,'ana','a4',R`Over the past five years, the city of Metroville installed \(200\) dedicated bicycle lanes, and the number of commuters cycling to work doubled. During the same period, total emergency room admissions for bicycle-related injuries in Metroville rose by \(35\%\). City council members opposing further expansion argue that the new lanes have made cycling more dangerous.
+Which of the following, if true, most seriously weakens the council members' argument?`,
+ ['Most emergency room admissions in Metroville are unrelated to traffic accidents.','Because the number of cyclists doubled while injuries rose by only 35%, the injury rate per cyclist actually decreased significantly.','Neighboring cities that did not install bicycle lanes experienced no increase in cycling commuters.','Helmet laws in Metroville are strictly enforced only in downtown commercial districts.','Constructing bicycle lanes costs significantly less per mile than widening automobile roads.'],1,
+ R`Doubling exposure while injuries rose only 35% means the per-cyclist injury rate fell — the lanes made cycling safer.`,'CR · Weaken','M'),
+q(68,'ana','a4',R`A coffee chain noticed that branches offering free high-speed Wi-Fi generated \(22\%\) higher average revenue per customer than branches without Wi-Fi. Management concluded that installing free Wi-Fi across all remaining branches will increase company-wide revenue per customer by roughly \(22\%\).
+Which of the following is an assumption on which management's conclusion depends?`,
+ ['Customers who use free Wi-Fi spend at least twice as long inside the café as other customers.','The branches that already had free Wi-Fi were not predominantly located in affluent neighborhoods where customers naturally spend more.','Competing coffee chains in the same cities do not offer free Wi-Fi.','The cost of installing high-speed routers is lower than the expected increase in coffee sales.','All customers who visit coffee shops carry smartphones or laptops.'],1,
+ R`The causal claim assumes no selection bias — the Wi-Fi branches were not already high-spending locations.`,'CR · Assumption','H'),
+q(69,'ana','a4',R`Despite a \(15\%\) drop in average retail smartphone prices last year, total revenue earned by domestic smartphone retailers increased by \(10\%\) compared to the previous year.
+Which of the following, if true, best explains the apparent discrepancy above?`,
+ ['Consumers replaced older phones at a much higher volume, causing total unit sales to surge by nearly 30%.','Manufacturing costs for smartphone components declined due to improved automation.','Several international smartphone brands delayed their flagship launches until this year.','Retailers spent 10% more on digital advertising than they did the previous year.','Sales of desktop computers declined sharply over the same twelve-month period.'],0,
+ R`Revenue \(=\) price \(\times\) volume; a ~30% volume surge more than offsets a 15% price fall.`,'CR · Resolve Paradox','M'),
+q(70,'ana','a4',R`Every employee in the R&D division who completed the advanced Python certification received an annual performance bonus. No employee who received an annual performance bonus was transferred to the regional branch. Farhan works in the R&D division and was transferred to the regional branch.
+If the statements above are true, which of the following must also be true?`,
+ ['Farhan did not receive an annual performance bonus, and he did not complete the advanced Python certification.','Some employees in the R&D division were transferred to the regional branch after receiving a bonus.','Farhan completed the advanced Python certification before joining the R&D division.','No employee in the R&D division who failed to complete the certification received a bonus.','Most employees transferred to the regional branch work outside the R&D division.'],0,
+ R`Certified \(\Rightarrow\) bonus \(\Rightarrow\) not transferred. Farhan was transferred, so he had no bonus and did not complete the certification.`,'CR · Deduction','M')
+];
+function defaultBank(){
+  return {id:'default',title:'DU IBA BBA Admission — Full Mock',subtitle:'Institute of Business Administration, University of Dhaka · Part A (MCQ)',
+    set:'A',minutes:90,dirs:JSON.parse(JSON.stringify(DIRS)),
+    sections:[{key:'eng',name:'English',roman:'I',pass:12,color:'#b3123c'},{key:'math',name:'Mathematics',roman:'II',pass:10,color:'#1f5fc4'},{key:'ana',name:'Analytical Ability',roman:'III',pass:6,color:'#12795a'}],
+    questions:JSON.parse(JSON.stringify(DEFAULT_QUESTIONS))};
+}
+
+/* ============================================================================
+   2 · STATE
+============================================================================================================================================ */
+const $=id=>document.getElementById(id), PXMM=96/25.4, LET='ABCDE';
+const LSK={bank:'duiba.bank.v3',sess:'duiba.sess.v3',print:'duiba.print.v3'};
+const PDEF={cols:2,font:9.7,lead:1.36,margin:14,dirs:true,inline:true,cover:true,newSec:true,wm:true,key:true,exp:true,density:'standard'};
+let S={mode:'cbt',bank:defaultBank(),src:'default',answers:{},flags:{},cur:0,sec:'eng',submitted:false,result:null,
+  left:5400,running:true,shuffle:false,seed:1234,reveal:false,qsize:17,
+  review:{on:false,f:'all',q:'',sort:'n'},print:{...PDEF},zoom:1,fit:true,editing:null,
+  bankUI:{q:'',sec:'all',sort:'n',importOpen:false}};
+let undoStack=null,tick=null,debT=null,debP=null;
+
+function lsGet(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f;}catch(e){return f;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function saveSession(){lsSet(LSK.sess,{src:S.src,answers:S.answers,flags:S.flags,cur:S.cur,left:S.left,submitted:S.submitted,shuffle:S.shuffle,seed:S.seed,reveal:S.reveal,qsize:S.qsize});}
+function saveBank(){if(S.src==='custom')lsSet(LSK.bank,S.bank);}
+function savePrint(){lsSet(LSK.print,S.print);}
+function qs(){return S.bank.questions;}
+function secMeta(k){return S.bank.sections.find(s=>s.key===k)||S.bank.sections[0];}
+function secQs(k){return qs().filter(q=>q.sec===k);}
+function secRange(k){const a=secQs(k);return a.length?[a[0].n,a[a.length-1].n]:[0,0];}
+function totalMarks(){return qs().length;}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function orderFor(q){
+  const base=[0,1,2,3,4];
+  if(!S.shuffle)return base;
+  const rnd=mulberry(S.seed*7919+q.n*104729),a=base.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function dispIndex(q,orig){return orderFor(q).indexOf(orig);}
+
+/* ============================================================================
+   3 · TOASTS / UNDO
+============================================================================ */
+function toast(msg,tone='ok',action){
+  const t=document.createElement('div');t.className='toast '+tone;
+  t.innerHTML='<i></i><span>'+ESC(msg)+'</span>';
+  if(action){const b=document.createElement('button');b.textContent=action.label;b.onclick=()=>{action.fn();kill();};t.append(b);}
+  $('toasts').append(t);
+  const kill=()=>{t.classList.add('out');setTimeout(()=>t.remove(),300);};
+  setTimeout(kill,action?6000:3000);
+}
+
+/* ============================================================================
+   4 · TIMER
+============================================================================ */
+const CIRC=87.96;
+function totalSecs(){return (S.bank.minutes||90)*60;}
+function paintTimer(){
+  const T=totalSecs(),m=Math.floor(S.left/60),s=S.left%60;
+  $('tTime').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  $('trFg').style.strokeDashoffset=(CIRC*(1-S.left/T)).toFixed(2);
+  const w=$('timerWrap');w.classList.toggle('warn',S.left<=600&&S.left>60);w.classList.toggle('crit',S.left<=60&&!S.submitted);
+  $('tLab').textContent=S.submitted?'Exam ended':(S.running?'Time remaining':'Paused');
+  $('tPause').textContent=S.running?'❚❚':'▶';
+  $('tPause').disabled=S.submitted;
+  $('chipTime').textContent=(S.bank.minutes||90)+' minutes';
+}
+function startTick(){
+  clearInterval(tick);
+  tick=setInterval(()=>{
+    if(!S.running||S.submitted)return;
+    S.left=Math.max(0,S.left-1);paintTimer();
+    if(S.left===600)toast('10 minutes remaining.','warn');
+    if(S.left===300)toast('5 minutes left — finish your last answers.','warn');
+    if(S.left===60)toast('60 seconds! Auto-submit is armed.','bad');
+    if(S.left===0){S.running=false;doSubmit(true);}
+    if(S.left%10===0)saveSession();
+  },1000);
+}
+$('tPause').onclick=()=>{if(S.submitted)return;S.running=!S.running;paintTimer();toast(S.running?'Timer resumed.':'Timer paused — practice mode.',S.running?'ok':'info');};
+$('tRestart').onclick=()=>restartExam();
+function restartExam(){
+  const snap={answers:{...S.answers},flags:{...S.flags},left:S.left,submitted:S.submitted};
+  S.answers={};S.flags={};S.submitted=false;S.result=null;S.left=totalSecs();S.running=true;S.cur=0;S.sec=qs()[0]?.sec||'eng';S.review.on=false;
+  renderAll();saveSession();
+  toast('Fresh attempt started — 90:00 on the clock.','ok',{label:'UNDO',fn:()=>{S.answers=snap.answers;S.flags=snap.flags;S.left=snap.left;S.submitted=snap.submitted;if(S.submitted)grade();renderAll();saveSession();}});
+}
+$('restartBtn2').onclick=restartExam;
+
+/* ============================================================================
+   5 · CBT RENDER
+============================================================================ */
+function renderAll(){
+  $('esTitle').textContent=S.bank.title;
+  $('esSub').textContent=S.bank.subtitle||'';
+  $('chipSet').textContent='SET '+(S.bank.set||'A');
+  document.documentElement.style.setProperty('--qsize',S.qsize+'px');
+  $('fsLab').textContent=S.qsize+' px serif';
+  $('setFont').value=S.qsize;$('setShuffle').checked=S.shuffle;$('setReveal').checked=S.reveal;
+  renderTabs();renderPalette();renderStats();
+  if(S.submitted){$('examArea').hidden=true;$('resultArea').hidden=false;renderResult();}
+  else{$('examArea').hidden=false;$('resultArea').hidden=true;renderQuestion();}
+  $('submitBtn').disabled=S.submitted;$('submitBtn2').disabled=S.submitted;
+  $('submitBtn').innerHTML=S.submitted?'✓ Graded':'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> Submit Exam';
+  paintTimer();
+}
+function renderTabs(){
+  $('secTabs').innerHTML=S.bank.sections.map(s=>{
+    const list=secQs(s.key),done=list.filter(q=>S.answers[q.id]!=null).length,[a,b]=secRange(s.key);
+    return '<button class="sectab'+(S.sec===s.key?' on':'')+'" data-sec="'+s.key+'" style="--sc:'+s.color+'">'+
+      '<div class="st-k">Section '+s.roman+'</div><div class="st-n">'+ESC(s.name)+'</div>'+
+      '<div class="st-m"><span>Q<b>'+a+'–'+b+'</b></span><span><b>'+list.length+'</b> Marks</span><span>Pass Bar <b>'+s.pass+'</b></span><span>'+done+'/'+list.length+' done</span></div>'+
+      '<div class="st-bar"><i style="width:'+(list.length?done/list.length*100:0)+'%"></i></div></button>';
+  }).join('');
+  $('secTabs').querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{
+    S.sec=b.dataset.sec;const first=qs().findIndex(q=>q.sec===S.sec);if(first>=0)S.cur=first;
+    if(S.submitted){S.review.f='all';renderResult();}else renderQuestion();
+    renderTabs();renderPalette();saveSession();
+    $('cbtView').scrollTo({top:0,behavior:'smooth'});
+  });
+}
+function renderPalette(){
+  const res=S.result;
+  $('palette').innerHTML=S.bank.sections.map(s=>{
+    const cells=secQs(s.key).map(q=>{
+      const i=qs().indexOf(q);let cls='pcell';
+      if(res){const a=S.answers[q.id];cls+=a==null?'':(a===q.ans?' ok':' no');}
+      else{if(S.answers[q.id]!=null)cls+=' ans';if(S.flags[q.id])cls+=' fl';}
+      if(i===S.cur&&!S.submitted)cls+=' cu';
+      return '<button class="'+cls+'" data-i="'+i+'" title="Question '+q.n+'">'+q.n+'</button>';
+    }).join('');
+    return '<div class="pal-sec" style="--sc:'+s.color+'">'+ESC(s.name)+'</div><div class="palette">'+cells+'</div>';
+  }).join('');
+  $('palette').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;S.cur=i;S.sec=qs()[i].sec;
+    if(S.submitted){S.review.on=true;renderResult();const el=document.getElementById('rv-'+qs()[i].id);if(el)el.scrollIntoView({behavior:'smooth',block:'center'});}
+    else{renderQuestion();renderTabs();renderPalette();}
+    saveSession();
+  });
+  $('navCount').textContent=qs().length+' questions';
+  $('legend').innerHTML=S.submitted
+    ?'<span><i class="dot ok"></i>Correct</span><span><i class="dot no"></i>Wrong</span><span><i class="dot un"></i>Skipped</span>'
+    :'<span><i class="dot ans"></i>Answered</span><span><i class="dot un"></i>Unanswered</span><span><i class="dot fl"></i>Flagged</span><span><i class="dot cu"></i>Current</span>';
+}
+function renderStats(){
+  const t=qs().length,a=Object.keys(S.answers).filter(k=>S.answers[k]!=null&&qs().some(q=>q.id===k)).length;
+  const f=Object.keys(S.flags).filter(k=>S.flags[k]).length;
+  $('stA').textContent=a;$('stU').textContent=t-a;$('stF').textContent=f;
+  $('esBar').style.width=(t?a/t*100:0)+'%';$('esProg').textContent=a+' / '+t+' answered';
+}
+function dirHTML(d){
+  if(!d)return '';
+  const open=(d.passage||d.rules)?' open':'';
+  let inner='<p>'+FI(d.text)+'</p>';
+  if(d.rules)inner+='<ul class="rules">'+d.rules.map(r=>'<li>'+FI(r)+'</li>').join('')+'</ul>';
+  if(d.passage)inner+='<div class="passage">'+d.passage.map(p=>'<p>'+F(p)+'</p>').join('')+'</div>';
+  return '<details class="dirbox"'+open+'><summary>'+ESC(d.label)+'</summary><div class="din">'+inner+'</div></details>';
+}
+function renderQuestion(){
+  const list=qs();if(!list.length){$('qCard').innerHTML='<div class="empty">No questions in this bank. Open the Question Bank to add your own.</div>';return;}
+  S.cur=Math.max(0,Math.min(S.cur,list.length-1));
+  const q=list[S.cur],s=secMeta(q.sec),d=S.bank.dirs[q.dir],ord=orderFor(q),sel=S.answers[q.id];
+  const showKey=S.reveal&&sel!=null;
+  const opts=ord.map((oi,di)=>{
+    let cls='opt',mark='';
+    if(sel===oi)cls+=' sel';
+    if(showKey){if(oi===q.ans){cls+=' right';mark='<span class="mark">✓ CORRECT</span>';}else if(sel===oi){cls+=' wrong';mark='<span class="mark">✗ YOUR PICK</span>';}}
+    return '<button class="'+cls+'" data-oi="'+oi+'" role="radio" aria-checked="'+(sel===oi)+'"><span class="bubble">'+LET[di]+'</span><span>'+F(q.opts[oi],true)+'</span>'+mark+'</button>';
+  }).join('');
+  $('qCard').innerHTML=
+    '<div class="qhead"><div class="qnum">Question '+q.n+'<small>of '+list.length+'</small></div>'+
+      '<span class="chip" style="border-color:'+s.color+'55;color:'+s.color+'">Section '+s.roman+' · '+ESC(s.name)+'</span>'+
+      '<span class="chip">'+ESC(q.tag||'General')+'</span><span class="chip '+(q.diff==='H'?'m':q.diff==='E'?'g':'a')+'">'+(q.diff==='H'?'Hard':q.diff==='E'?'Easy':'Moderate')+'</span>'+
+      '<div class="sp"><button class="flagbtn'+(S.flags[q.id]?' on':'')+'" id="flagBtn">⚑ '+(S.flags[q.id]?'Flagged':'Flag for review')+'</button></div></div>'+
+    '<div class="qbody">'+dirHTML(d)+'<div class="stem">'+F(q.stem)+'</div><div class="opts" role="radiogroup">'+opts+'</div>'+
+      (showKey?'<div class="explain"><b>Explanation · key '+LET[q.ans]+'</b>'+F(q.exp)+'</div>':'')+'</div>'+
+    '<div class="qfoot"><button class="btn" id="clearBtn"'+(sel==null?' disabled':'')+'>✕ Clear Selection</button>'+
+      '<button class="btn" id="prevBtn"'+(S.cur===0?' disabled':'')+'>← Previous</button>'+
+      '<button class="btn dark" id="nextBtn"'+(S.cur===list.length-1?' disabled':'')+'>Next →</button>'+
+      '<span class="grow">'+(sel==null?'Not attempted · 0.00':'Selected '+LET[dispIndex(q,sel)]+' · +1.00 if correct, −0.25 if wrong')+'</span></div>';
+  $('qCard').querySelectorAll('[data-oi]').forEach(b=>b.onclick=()=>pick(+b.dataset.oi));
+  $('flagBtn').onclick=()=>{S.flags[q.id]=!S.flags[q.id];renderQuestion();renderPalette();renderStats();saveSession();};
+  $('clearBtn').onclick=()=>{delete S.answers[q.id];renderQuestion();renderPalette();renderStats();renderTabs();saveSession();toast('Selection cleared — no penalty for skipping.','info');};
+  $('prevBtn').onclick=()=>go(-1);$('nextBtn').onclick=()=>go(1);
+}
+function pick(oi){
+  const q=qs()[S.cur];S.answers[q.id]=oi;
+  renderQuestion();renderPalette();renderStats();renderTabs();saveSession();
+}
+function go(d){
+  const n=S.cur+d;if(n<0||n>=qs().length)return;
+  S.cur=n;S.sec=qs()[n].sec;renderQuestion();renderTabs();renderPalette();saveSession();
+  $('qCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ============================================================================
+   6 · GRADING + RESULTS
+============================================================================ */
+function grade(){
+  const per={};S.bank.sections.forEach(s=>per[s.key]={correct:0,wrong:0,skip:0,score:0,marks:0,pass:s.pass,name:s.name,color:s.color,roman:s.roman});
+  let tot=0,c=0,w=0,sk=0;
+  qs().forEach(q=>{
+    const p=per[q.sec];if(!p)return;p.marks++;
+    const a=S.answers[q.id];
+    if(a==null){p.skip++;sk++;}
+    else if(a===q.ans){p.correct++;c++;p.score+=1;tot+=1;}
+    else{p.wrong++;w++;p.score-=0.25;tot-=0.25;}
+  });
+  const failed=S.bank.sections.filter(s=>per[s.key].marks>0&&per[s.key].score<s.pass);
+  S.result={per,total:Math.round(tot*100)/100,correct:c,wrong:w,skip:sk,pass:failed.length===0,failed:failed.map(s=>s.name),
+    used:totalSecs()-S.left,marks:totalMarks()};
+  return S.result;
+}
+function doSubmit(auto){
+  if(S.submitted)return;
+  S.submitted=true;S.running=false;grade();S.review.on=false;
+  renderAll();saveSession();
+  $('cbtView').scrollTo({top:0,behavior:'smooth'});
+  toast(auto?'Time up — exam auto-submitted and graded.':'Exam submitted — instant grading complete.',S.result.pass?'ok':'bad');
+}
+$('submitBtn').onclick=()=>{
+  const un=qs().length-Object.keys(S.answers).length;
+  if(un>0&&!confirm(un+' question(s) still unattempted (0.00 each).\n\nSubmit and auto-grade now?'))return;
+  doSubmit(false);
+};
+$('submitBtn2').onclick=()=>$('submitBtn').click();
+function fmtScore(v){return (v<0?'−':'')+Math.abs(v).toFixed(2);}
+function mmss(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function renderResult(){
+  const r=S.result||grade(),acc=(r.correct+r.wrong)?Math.round(r.correct/(r.correct+r.wrong)*100):0;
+  const donut=(()=>{
+    const t=Math.max(1,r.correct+r.wrong+r.skip),C=2*Math.PI*38;let off=0;
+    const seg=(v,col)=>{const len=v/t*C;const s='<circle cx="46" cy="46" r="38" fill="none" stroke="'+col+'" stroke-width="15" stroke-dasharray="'+len.toFixed(2)+' '+(C-len).toFixed(2)+'" stroke-dashoffset="'+(-off).toFixed(2)+'" transform="rotate(-90 46 46)"/>';off+=len;return s;};
+    return '<svg width="92" height="92" viewBox="0 0 92 92">'+seg(r.correct,'#1aa179')+seg(r.wrong,'#b3123c')+seg(r.skip,'#c9c2b2')+
+      '<text x="46" y="43" text-anchor="middle" font-size="19" font-weight="800" fill="#1b1f2a" font-family="var(--serif)">'+r.correct+'</text>'+
+      '<text x="46" y="58" text-anchor="middle" font-size="8.5" letter-spacing="1.4" fill="#7b8296">CORRECT</text></svg>';
+  })();
+  const secCards=S.bank.sections.filter(s=>r.per[s.key].marks>0).map(s=>{
+    const p=r.per[s.key],ok=p.score>=s.pass,pct=Math.max(0,Math.min(100,p.score/p.marks*100)),mp=s.pass/p.marks*100;
+    return '<div class="seccard" style="--sc:'+s.color+'"><div class="sc-h"><b>'+ESC(s.name)+'</b><span class="sc-badge '+(ok?'ok':'no')+'">'+(ok?'CLEARED':'BELOW BAR')+'</span></div>'+
+      '<div class="sc-score">'+fmtScore(p.score)+' <small>/ '+p.marks+'</small></div>'+
+      '<div class="sc-track"><div class="sc-fill" style="width:'+pct+'%"></div><div class="sc-mark" style="left:'+mp+'%" data-l="pass '+s.pass+'"></div></div>'+
+      '<div class="sc-nums"><i class="g">✓ '+p.correct+'</i><i class="r">✗ '+p.wrong+' (−'+(p.wrong*0.25).toFixed(2)+')</i><i class="s">○ '+p.skip+' skipped</i></div></div>';
+  }).join('');
+  const head='<div class="verdict '+(r.pass?'pass':'fail')+' anim"><div class="v-top"><div>'+
+    '<div class="v-badge">'+(r.pass?'PASS':'FAIL')+'</div>'+
+    '<div class="v-sub">'+(r.pass?'All three sectional cut-offs cleared — English ≥ 12, Mathematics ≥ 10, Analytical Ability ≥ 6.':'Sectional cut-off missed in: <b>'+r.failed.join(', ')+'</b>. DU IBA requires every section to be cleared independently, regardless of the total.')+'</div></div>'+
+    '<div class="v-score"><b>'+fmtScore(r.total)+'</b><span>Net score / '+r.marks+'</span></div></div>'+
+    '<div class="v-chips"><span class="v-chip">✓ '+r.correct+' correct (+'+r.correct+'.00)</span><span class="v-chip">✗ '+r.wrong+' wrong (−'+(r.wrong*0.25).toFixed(2)+')</span>'+
+    '<span class="v-chip">○ '+r.skip+' unattempted (0.00)</span><span class="v-chip">Accuracy '+acc+'%</span><span class="v-chip">Time used '+mmss(r.used)+'</span></div></div>';
+  const actions='<div class="resactions"><button class="btn '+(S.review.on?'dark':'teal')+'" id="rvToggle">'+(S.review.on?'▾ Hide Answer Review':'▸ Show Answer Review &amp; Explanations')+'</button>'+
+    '<button class="btn" id="rvRetake">↺ Retake Exam</button><button class="btn gold" id="rvPrint">🖨 Print Question Booklet</button>'+
+    '<button class="btn" id="rvExport">⭳ Export Result (.json)</button></div>';
+  const donutCard='<div class="donutcard anim">'+donut+'<div class="dleg">'+
+    '<div><i class="dot ok"></i>Correct<b>'+r.correct+'</b></div><div><i class="dot no"></i>Wrong<b>'+r.wrong+'</b></div>'+
+    '<div><i class="dot un"></i>Skipped<b>'+r.skip+'</b></div><div><i class="dot fl"></i>Flagged<b>'+Object.values(S.flags).filter(Boolean).length+'</b></div></div>'+
+    '<div style="margin-left:auto;font-size:12px;color:var(--txt-2);line-height:1.6;max-width:260px">Negative marking applied exactly as DU IBA: <b>+1.00</b> per correct, <b>−0.25</b> per wrong, <b>0.00</b> unattempted. Sectional bars are hard gates.</div></div>';
+  $('resultArea').innerHTML=head+'<div class="resgrid anim">'+secCards+'</div>'+donutCard+'<div style="height:16px"></div>'+actions+'<div id="reviewHost"></div>';
+  $('rvToggle').onclick=()=>{S.review.on=!S.review.on;renderResult();};
+  $('rvRetake').onclick=restartExam;
+  $('rvPrint').onclick=()=>{setMode('print');setTimeout(()=>window.print(),350);};
+  $('rvExport').onclick=exportResult;
+  if(S.review.on)renderReview();
+}
+function renderReview(){
+  const host=$('reviewHost');if(!host)return;
+  const f=S.review.f,term=S.review.q.toLowerCase().trim();
+  let items=qs().filter(q=>{
+    const a=S.answers[q.id],st=a==null?'sk':(a===q.ans?'ok':'no');
+    if(f==='ok'&&st!=='ok')return false;if(f==='no'&&st!=='no')return false;if(f==='sk'&&st!=='sk')return false;
+    if(f==='fl'&&!S.flags[q.id])return false;if(f!=='all'&&S.bank.sections.some(s=>s.key===f)&&q.sec!==f)return false;
+    if(term&&!(PL(q.stem)+' '+q.opts.map(PL).join(' ')+' '+(q.tag||'')).toLowerCase().includes(term))return false;
+    return true;
+  });
+  if(S.review.sort==='sec')items.sort((a,b)=>a.sec.localeCompare(b.sec)||a.n-b.n);
+  else if(S.review.sort==='wrong')items.sort((a,b)=>{const r=q=>{const x=S.answers[q.id];return x==null?2:(x===q.ans?1:0);};return r(b)-r(a)||a.n-b.n;});
+  else items.sort((a,b)=>a.n-b.n);
+  const chips=[['all','All '+qs().length],['no','Wrong'],['sk','Skipped'],['ok','Correct'],['fl','Flagged'],...S.bank.sections.map(s=>[s.key,s.name])];
+  host.innerHTML='<div class="reviewbar"><div class="fchips">'+chips.map(([k,l])=>'<button class="fchip'+(f===k?' on':'')+'" data-f="'+k+'">'+ESC(l)+'</button>').join('')+'</div>'+
+    '<input class="inp" id="rvSearch" placeholder="Search questions, topics, options…" value="'+ESC(S.review.q)+'" style="flex:1;min-width:170px">'+
+    '<select class="inp" id="rvSort"><option value="n">Sort: Question no.</option><option value="sec">Sort: Section</option><option value="wrong">Sort: Wrong first</option></select></div>'+
+    (items.length?items.map(q=>{
+      const a=S.answers[q.id],st=a==null?'sk':(a===q.ans?'ok':'no'),s=secMeta(q.sec),ord=orderFor(q);
+      const col=st==='ok'?'#12795a':st==='no'?'#c02626':'#8b8574';
+      return '<div class="rv anim" id="rv-'+q.id+'" style="--rc:'+col+'"><div class="rv-h"><b>Q'+q.n+'</b>'+
+        '<span class="chip" style="border-color:'+s.color+'55;color:'+s.color+'">'+ESC(s.name)+'</span>'+
+        '<span class="chip">'+ESC(q.tag||'')+'</span><span class="rv-st '+st+'">'+(st==='ok'?'CORRECT +1.00':st==='no'?'WRONG −0.25':'SKIPPED 0.00')+'</span>'+
+        (S.flags[q.id]?'<span class="chip a">⚑ flagged</span>':'')+'</div>'+
+        (S.bank.dirs[q.dir]&&S.bank.dirs[q.dir].passage?'<details class="dirbox"><summary>'+ESC(S.bank.dirs[q.dir].label)+' · passage</summary><div class="din"><div class="passage">'+S.bank.dirs[q.dir].passage.map(p=>'<p>'+F(p)+'</p>').join('')+'</div></div></details>':'')+
+        '<div class="stem">'+F(q.stem)+'</div><div class="rv-opts">'+ord.map((oi,di)=>{
+          let c='rv-o',tag='';
+          if(oi===q.ans){c+=' ok';tag='<span class="tag">✓ KEY</span>';}
+          if(a===oi&&oi!==q.ans){c+=' no';tag='<span class="tag">✗ YOURS</span>';}
+          else if(a===oi)tag='<span class="tag">YOUR PICK</span>';
+          return '<div class="'+c+'"><b>'+LET[di]+'</b><span>'+F(q.opts[oi],true)+'</span>'+tag+'</div>';
+        }).join('')+'</div><div class="explain"><b>Explanation</b>'+F(q.exp)+'</div></div>';
+    }).join(''):'<div class="empty">No questions match this filter.</div>');
+  host.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.review.f=b.dataset.f;renderReview();});
+  $('rvSort').value=S.review.sort;
+  $('rvSort').onchange=e=>{S.review.sort=e.target.value;renderReview();};
+  $('rvSearch').oninput=e=>{S.review.q=e.target.value;clearTimeout(debT);debT=setTimeout(()=>{renderReview();const el=$('rvSearch');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}},220);};
+}
+function exportResult(){
+  const r=S.result||grade();
+  const payload={exam:S.bank.title,set:S.bank.set,generated:new Date().toISOString(),
+    scoring:{correct:1,wrong:-0.25,unattempted:0},verdict:r.pass?'PASS':'FAIL',failedSections:r.failed,
+    netScore:r.total,outOf:r.marks,correct:r.correct,wrong:r.wrong,unattempted:r.skip,timeUsed:mmss(r.used),
+    sections:S.bank.sections.map(s=>({name:s.name,score:r.per[s.key].score,passBar:s.pass,cleared:r.per[s.key].score>=s.pass,...r.per[s.key]})),
+    answers:qs().map(q=>({q:q.n,section:secMeta(q.sec).name,picked:S.answers[q.id]==null?null:LET[dispIndex(q,S.answers[q.id])],key:LET[dispIndex(q,q.ans)],flagged:!!S.flags[q.id]}))};
+  download('du-iba-mock-result.json',JSON.stringify(payload,null,2));
+  toast('Result exported as JSON.','ok');
+}
+function download(name,text){
+  const b=new Blob([text],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);
+}
+
+/* ============================================================================
+   7 · PRINT BOOKLET ENGINE — measured pagination, exact A4, zero overflow
+============================================================================ */
+function pVars(el){el.style.setProperty('--pf',S.print.font+'pt');el.style.setProperty('--pl',S.print.lead);}
+function coverHTML(innerW){
+  const rows=S.bank.sections.map(s=>{const[a,b]=secRange(s.key);return '<tr><td>'+ESC(s.name)+'</td><td>'+a+'–'+b+'</td><td>'+secQs(s.key).length+'</td><td>'+s.pass+'</td></tr>';}).join('');
+  return '<div class="p-cover"><h1>INSTITUTE OF BUSINESS ADMINISTRATION (IBA), UNIVERSITY OF DHAKA</h1>'+
+    '<h2>BBA ADMISSION TEST — '+ESC(S.bank.title.toUpperCase())+'</h2>'+
+    '<div class="meta">PART A: MULTIPLE CHOICE &nbsp;|&nbsp; TIME: '+(S.bank.minutes||90)+' MINUTES &nbsp;|&nbsp; FULL MARKS: '+totalMarks()+' &nbsp;|&nbsp; SET '+ESC(S.bank.set||'A')+'</div>'+
+    '<div class="p-idrow"><div><span class="cap">ROLL NUMBER (7 DIGITS)</span><span class="p-roll">'+'<i></i>'.repeat(7)+'</span></div>'+
+    '<div><span class="cap">SET CODE</span><span class="p-setbox">'+ESC(S.bank.set||'A')+'</span></div>'+
+    '<div><span class="cap">DATE</span><span class="p-setbox" style="width:22mm;font-size:8pt">___ / ___ / ______</span></div>'+
+    '<table class="p-tab"><tr><th>SECTION</th><th>QUESTIONS</th><th>MARKS</th><th>PASS BAR</th></tr>'+rows+'</table></div>'+
+    '<div class="p-inst"><b>INSTRUCTIONS</b> — Each correct answer carries <b>1.00</b> mark; each wrong answer deducts <b>0.25</b>; unattempted questions carry <b>0.00</b>. '+
+    'Every sectional cut-off must be cleared independently. Choose ONE option (A–E) per question. Calculators are not permitted. '+
+    'Rough work may be done in the margins of this booklet; no extra sheets will be provided.</div></div>';
+}
+function pSecHTML(s){const[a,b]=secRange(s.key);
+  return '<div class="p-sec"><span>SECTION '+s.roman+': '+ESC(s.name.toUpperCase())+'</span><span>Q'+a+' – Q'+b+' | '+secQs(s.key).length+' Marks</span></div>';}
+function pDirHTML(d){
+  let h='<div class="p-dir"><b>'+ESC(d.label)+':</b> '+FI(d.text)+'</div>';
+  if(d.rules)h+='<ul class="p-rules">'+d.rules.map(r=>'<li>'+FI(r)+'</li>').join('')+'</ul>';
+  if(d.passage)d.passage.forEach(p=>{h+='<div class="p-pass">'+F(p)+'</div>';});
+  return h;
+}
+function pQHTML(q){
+  const ord=orderFor(q),short=ord.every(oi=>PL(q.opts[oi]).length<=26);
+  const opts=(S.print.inline&&short)
+    ?'<div class="p-inline">'+ord.map((oi,di)=>'<span><b>'+LET[di]+')</b> '+F(q.opts[oi],true)+'</span>').join('')+'</div>'
+    :'<div class="p-opts">'+ord.map((oi,di)=>'<div class="p-opt"><b>'+LET[di]+')</b><span>'+F(q.opts[oi],true)+'</span></div>').join('')+'</div>';
+  return '<div class="p-q"><div class="p-stem"><span class="p-num">'+q.n+'.</span> '+F(q.stem)+'</div>'+opts+'</div>';
+}
+function keyTableHTML(s){
+  const list=secQs(s.key);let rows='';
+  for(let i=0;i<list.length;i+=10){
+    const chunk=list.slice(i,i+10);
+    rows+='<tr>'+chunk.map(q=>'<td class="q">'+q.n+'</td>').join('')+'</tr><tr>'+chunk.map(q=>'<td class="a">'+LET[dispIndex(q,q.ans)]+'</td>').join('')+'</tr>';
+  }
+  return '<div class="p-keysec">ANSWER KEY — '+ESC(s.name.toUpperCase())+'</div><table class="p-key">'+rows+'</table>';
+}
+function buildBooklet(){
+  const P=S.print,m=$('measure');
+  const innerW=210-2*P.margin,gutter=P.cols>1?6:0,colW=(innerW-gutter*(P.cols-1))/P.cols;
+  const headH=8.5,footH=6,contentH=297-2*P.margin-headH-footH;
+  pVars(m);m.style.width=colW+'mm';
+  const measure=html=>{m.innerHTML=html;return m.getBoundingClientRect().height/PXMM;};
+  let coverH=0;
+  if(P.cover){m.style.width=innerW+'mm';coverH=measure(coverHTML(innerW))+3;m.style.width=colW+'mm';}
+  const blocks=[];
+  S.bank.sections.forEach(s=>{
+    const list=secQs(s.key);if(!list.length)return;
+    blocks.push({kind:'sec',html:pSecHTML(s),sec:s.key});
+    let lastDir=null;
+    list.forEach(q=>{
+      if(P.dirs&&q.dir&&q.dir!==lastDir&&S.bank.dirs[q.dir]){
+        const d=S.bank.dirs[q.dir];
+        if(d.rules||d.passage){
+          blocks.push({kind:'dir',html:'<div class="p-dir"><b>'+ESC(d.label)+':</b> '+FI(d.text)+'</div>'+(d.rules?'<ul class="p-rules">'+d.rules.map(r=>'<li>'+FI(r)+'</li>').join('')+'</ul>':''),sec:s.key});
+          (d.passage||[]).forEach(p=>blocks.push({kind:'dir',html:'<div class="p-pass">'+F(p)+'</div>',sec:s.key}));
+        }else blocks.push({kind:'dir',html:pDirHTML(d),sec:s.key});
+        lastDir=q.dir;
+      }
+      blocks.push({kind:'q',html:pQHTML(q),sec:s.key});
+    });
+  });
+  if(P.key){
+    blocks.push({kind:'break'});
+    blocks.push({kind:'sec',html:'<div class="p-sec"><span>ANSWER KEY &amp; EXPLANATIONS</span><span>Set '+ESC(S.bank.set||'A')+'</span></div>'});
+    S.bank.sections.forEach(s=>{if(secQs(s.key).length)blocks.push({kind:'key',html:keyTableHTML(s)});});
+    if(P.exp){
+      blocks.push({kind:'key',html:'<div class="p-keysec">WORKED EXPLANATIONS</div>'});
+      qs().forEach(q=>blocks.push({kind:'exp',html:'<div class="p-exp"><b>Q'+q.n+' ('+LET[dispIndex(q,q.ans)]+').</b> '+F(q.exp,true)+'</div>'}));
+    }
+  }
+  blocks.forEach(b=>{if(b.kind!=='break')b.h=measure(b.html)+ (b.kind==='exp'?0:0);});
+  const pages=[];let page=null,col=0,used=0;
+  const newPage=first=>{page={cols:Array.from({length:P.cols},()=>[]),first:!!first,avail:contentH-(first?coverH:0)};pages.push(page);col=0;used=0;};
+  const newCol=()=>{col++;used=0;if(col>=P.cols)newPage(false);};
+  newPage(true);
+  blocks.forEach(b=>{
+    if(b.kind==='break'){if(used>0||col>0)newPage(false);return;}
+    if(b.kind==='sec'&&P.newSec&&(used>0||col>0||page.cols.some(c=>c.length)))newPage(false);
+    const guard=(b.kind==='sec'||b.kind==='dir')?Math.min(24,page.avail-used):0;
+    if(used+b.h+guard>page.avail&&used>0)newCol();
+    if(used+b.h>page.avail&&used>0)newCol();
+    page.cols[col].push(b);used+=b.h;
+  });
+  const total=pages.length;
+  $('printStage').innerHTML=pages.map((pg,i)=>{
+    const cols=pg.cols.map(c=>'<div class="pcol">'+c.map(b=>b.html).join('')+'</div>').join('');
+    return '<div class="plabel">Page <b>'+(i+1)+'</b> of '+total+(i===0?' · cover + Section I':'')+'</div>'+
+      '<section class="sheetp ptypeset" style="--pm:'+P.margin+'mm;--pf:'+P.font+'pt;--pl:'+P.lead+';--pw:'+colW+'mm;--pg:'+gutter+'mm">'+
+      (P.wm?'<div class="pwm"><span>MOCK · PRACTICE</span></div>':'')+
+      '<div class="phead"><span>IBA · UNIVERSITY OF DHAKA — BBA ADMISSION</span><span>'+ESC(S.bank.title)+' · SET '+ESC(S.bank.set||'A')+'</span></div>'+
+      (pg.first&&P.cover?coverHTML(innerW):'')+
+      '<div class="pcols" style="height:'+pg.avail+'mm">'+cols+'</div>'+
+      '<div class="pfoot"><span>+1.00 correct · −0.25 wrong · 0.00 unattempted · All sectional cut-offs must be cleared</span><span>PAGE '+(i+1)+' OF '+total+'</span></div>'+
+      '</section>';
+  }).join('');
+  m.innerHTML='';
+  $('pPages').textContent=total;$('pSheets').textContent=Math.ceil(total/2);$('pQs').textContent=qs().length;
+  applyZoom();
+}
+function queueBooklet(){clearTimeout(debP);debP=setTimeout(buildBooklet,110);}
+function applyZoom(){
+  $('printStage').style.zoom=S.zoom;
+  $('zVal').textContent=Math.round(S.zoom*100)+'%';
+  $('zFit').classList.toggle('on',S.fit);
+}
+function fitZoom(){return Math.max(.25,Math.min(1.4,($('desk').clientWidth-56)/(210*PXMM)));}
+$('zIn').onclick=()=>{S.fit=false;S.zoom=Math.min(2,S.zoom+.1);applyZoom();};
+$('zOut').onclick=()=>{S.fit=false;S.zoom=Math.max(.25,S.zoom-.1);applyZoom();};
+$('zFit').onclick=()=>{S.fit=true;S.zoom=fitZoom();applyZoom();};
+
+/* print controls */
+function syncPrintUI(){
+  const P=S.print;
+  $('pCols').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===P.cols));
+  $('pDensity').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.density));
+  $('pFont').value=P.font;$('pFontV').textContent=P.font.toFixed(1)+' pt';
+  $('pLead').value=P.lead;$('pLeadV').textContent=P.lead.toFixed(2);
+  $('pMargin').value=P.margin;$('pMarginV').textContent=P.margin+' mm';
+  $('pDirs').checked=P.dirs;$('pInline').checked=P.inline;$('pCover').checked=P.cover;
+  $('pNewSec').checked=P.newSec;$('pWm').checked=P.wm;$('pKey').checked=P.key;$('pExp').checked=P.exp;
+}
+$('pCols').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.print.cols=+b.dataset.v;S.print.density='custom';syncPrintUI();savePrint();queueBooklet();};
+$('pDensity').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  const v=b.dataset.v;S.print.density=v;
+  if(v==='compact')Object.assign(S.print,{cols:3,font:8.6,lead:1.24,margin:11});
+  if(v==='standard')Object.assign(S.print,{cols:2,font:9.7,lead:1.36,margin:14});
+  if(v==='large')Object.assign(S.print,{cols:1,font:12,lead:1.6,margin:18});
+  syncPrintUI();savePrint();queueBooklet();toast('Density preset: '+v,'info');};
+[['pFont','font',v=>+v],['pLead','lead',v=>+v],['pMargin','margin',v=>+v]].forEach(([id,key,cast])=>{
+  $(id).oninput=e=>{S.print[key]=cast(e.target.value);S.print.density='custom';syncPrintUI();savePrint();queueBooklet();};
+});
+[['pDirs','dirs'],['pInline','inline'],['pCover','cover'],['pNewSec','newSec'],['pWm','wm'],['pKey','key'],['pExp','exp']].forEach(([id,key])=>{
+  $(id).onchange=e=>{S.print[key]=e.target.checked;savePrint();queueBooklet();};
+});
+$('pReset').onclick=()=>{S.print={...PDEF};syncPrintUI();savePrint();buildBooklet();toast('Booklet layout reset to standard.','ok');};
+$('pPrint').onclick=()=>{buildBooklet();setTimeout(()=>window.print(),200);};
+$('printBtn').onclick=()=>{setMode('print');setTimeout(()=>{buildBooklet();setTimeout(()=>window.print(),200);},260);};
+
+/* ============================================================================
+   8 · MODE SWITCH
+============================================================================ */
+function setMode(m){
+  S.mode=m;
+  $('modeSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
+  $('cbtView').hidden=m!=='cbt';$('printView').hidden=m!=='print';
+  $('timerWrap').style.display=m==='cbt'?'':'none';
+  $('submitBtn').style.display=m==='cbt'?'':'none';
+  if(m==='print'){S.fit=true;S.zoom=fitZoom();syncPrintUI();buildBooklet();}
+}
+$('modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;setMode(b.dataset.mode);};
+let modeBeforePrint=null;
+window.addEventListener('beforeprint',()=>{if(S.mode!=='print'){modeBeforePrint=S.mode;setMode('print');}});
+window.addEventListener('afterprint',()=>{if(modeBeforePrint){setMode(modeBeforePrint);modeBeforePrint=null;}});
+
+/* ============================================================================
+   9 · QUESTION BANK STUDIO
+============================================================================ */
+function openDrawer(){$('drawer').classList.add('on');$('scrim').classList.add('on');renderBank();}
+function closeDrawer(){$('drawer').classList.remove('on');$('scrim').classList.remove('on');S.editing=null;}
+$('bankBtn').onclick=openDrawer;$('drawerClose').onclick=closeDrawer;$('scrim').onclick=closeDrawer;
+function toCustom(){
+  if(S.src==='custom')return;
+  S.bank=JSON.parse(JSON.stringify(S.bank));S.bank.id='custom';S.bank.title=S.bank.title.replace(/ — Full Mock$/,'')+' — My Custom Set';
+  S.src='custom';saveBank();
+  toast('Copied into “My Custom Set” — your edits save locally.','info');
+}
+function renumber(){qs().forEach((q,i)=>q.n=i+1);}
+function renderBank(){
+  const u=S.bankUI,term=u.q.toLowerCase().trim();
+  let items=qs().filter(q=>{
+    if(u.sec!=='all'&&q.sec!==u.sec)return false;
+    if(term&&!(PL(q.stem)+' '+q.opts.map(PL).join(' ')+' '+(q.tag||'')).toLowerCase().includes(term))return false;
+    return true;
+  });
+  if(u.sort==='sec')items=items.slice().sort((a,b)=>a.sec.localeCompare(b.sec)||a.n-b.n);
+  else if(u.sort==='diff')items=items.slice().sort((a,b)=>({H:0,M:1,E:2}[a.diff]||1)-({H:0,M:1,E:2}[b.diff]||1)||a.n-b.n);
+  else if(u.sort==='topic')items=items.slice().sort((a,b)=>(a.tag||'').localeCompare(b.tag||'')||a.n-b.n);
+  const counts=S.bank.sections.map(s=>'<span class="chip" style="border-color:'+s.color+'55;color:'+s.color+'">'+ESC(s.name)+': '+secQs(s.key).length+'</span>').join('');
+  $('drawerBody').innerHTML=
+    '<div class="srcrow">'+
+      '<button class="srcbtn'+(S.src==='default'?' on':'')+'" data-src="default"><b>Default DU IBA BBA Mock</b><span>70 authentic questions · 30 / 25 / 15 · pass 12 / 10 / 6</span></button>'+
+      '<button class="srcbtn'+(S.src==='custom'?' on':'')+'" data-src="custom"><b>My Custom Set</b><span>'+(lsGet(LSK.bank,null)?JSON.parse(JSON.stringify(lsGet(LSK.bank,{}))).questions?.length+' questions saved locally':'Start from the default and edit freely')+'</span></button>'+
+    '</div>'+
+    (S.editing?editorHTML():'')+
+    '<div class="tools">'+
+      '<input class="inp" id="bkSearch" placeholder="Search stems, options, topics…" value="'+ESC(u.q)+'">'+
+      '<select class="inp" id="bkSec"><option value="all">All sections</option>'+S.bank.sections.map(s=>'<option value="'+s.key+'">'+ESC(s.name)+'</option>').join('')+'</select>'+
+      '<select class="inp" id="bkSort"><option value="n">Sort: number</option><option value="sec">Sort: section</option><option value="diff">Sort: difficulty</option><option value="topic">Sort: topic</option></select>'+
+    '</div>'+
+    '<div class="tools">'+
+      '<button class="btn red sm" id="bkAdd">＋ Add your own question</button>'+
+      '<button class="btn sm" id="bkImport">⭱ Import / paste exam</button>'+
+      '<button class="btn sm" id="bkExport">⭳ Export JSON</button>'+
+      '<button class="btn sm" id="bkMeta">⚙ Exam meta &amp; cut-offs</button>'+
+      '<button class="btn sm" id="bkReset">↺ Reload default bank</button>'+
+    '</div>'+
+    (u.importOpen?importHTML():'')+
+    (u.metaOpen?metaHTML():'')+
+    '<div class="bankstats">'+counts+'<span class="chip b">Total '+qs().length+' marks</span><span class="chip a">'+(S.bank.minutes||90)+' min</span></div>'+
+    '<div class="warnbox"><b>Formatting:</b> write maths as <code>\\( \\frac{3}{4} \\)</code>, powers as <code>\\( 7^{84} \\)</code>, roots as <code>\\( \\sqrt{100} \\)</code>. Use <code>**bold**</code> and <code>__underline__</code>. TinyTeX renders it offline in both CBT and print.</div>'+
+    '<div class="plist">'+(items.length?items.map(q=>{
+      const s=secMeta(q.sec);
+      return '<div class="prow" style="--sc:'+s.color+'"><span class="n">'+q.n+'</span><span class="sd"></span>'+
+        '<span class="tx"><b>'+ESC(PL(q.stem).slice(0,96))+'</b><span>'+ESC(s.name)+' · '+ESC(q.tag||'General')+' · '+(q.diff==='H'?'Hard':q.diff==='E'?'Easy':'Moderate')+'</span></span>'+
+        '<span class="ans">'+LET[q.ans]+'</span><span class="acts">'+
+        '<button class="ib" data-edit="'+q.id+'" title="Edit">✎</button>'+
+        '<button class="ib" data-dup="'+q.id+'" title="Duplicate">⧉</button>'+
+        '<button class="ib del" data-del="'+q.id+'" title="Delete">🗑</button></span></div>';
+    }).join(''):'<div class="empty">No questions match.</div>')+'</div>';
+  $('drawerBody').querySelectorAll('[data-src]').forEach(b=>b.onclick=()=>{
+    const t=b.dataset.src;
+    if(t===S.src)return;
+    if(t==='default'){S.bank=defaultBank();S.src='default';}
+    else{const saved=lsGet(LSK.bank,null);S.bank=saved||(()=>{const c=defaultBank();c.id='custom';c.title='My Custom Exam Set';return c;})();S.src='custom';}
+    S.answers={};S.flags={};S.submitted=false;S.result=null;S.cur=0;S.left=totalSecs();S.running=true;S.sec=qs()[0]?.sec||'eng';
+    saveBank();saveSession();renderAll();renderBank();if(S.mode==='print')buildBooklet();
+    toast('Loaded '+(t==='default'?'the default DU IBA mock':'your custom set')+' — exam reset.','ok');
+  });
+  $('bkSearch').oninput=e=>{u.q=e.target.value;clearTimeout(debT);debT=setTimeout(()=>{renderBank();const el=$('bkSearch');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}},220);};
+  $('bkSec').value=u.sec;$('bkSec').onchange=e=>{u.sec=e.target.value;renderBank();};
+  $('bkSort').value=u.sort;$('bkSort').onchange=e=>{u.sort=e.target.value;renderBank();};
+  $('bkAdd').onclick=()=>{S.editing={id:null,n:qs().length+1,sec:S.bank.sections[0].key,dir:'',stem:'',opts:['','','','',''],ans:0,exp:'',tag:'',diff:'M'};renderBank();$('drawerBody').scrollTo({top:0,behavior:'smooth'});};
+  $('bkImport').onclick=()=>{u.importOpen=!u.importOpen;renderBank();};
+  $('bkMeta').onclick=()=>{u.metaOpen=!u.metaOpen;renderBank();};
+  $('bkExport').onclick=()=>{download('du-iba-question-bank.json',JSON.stringify(S.bank,null,2));toast('Bank exported — re-import it any time.','ok');};
+  $('bkReset').onclick=()=>{
+    const snap=JSON.parse(JSON.stringify(S.bank)),src=S.src;
+    S.bank=defaultBank();S.src='default';S.answers={};S.flags={};S.submitted=false;S.result=null;S.left=totalSecs();S.cur=0;
+    renderAll();renderBank();saveSession();if(S.mode==='print')buildBooklet();
+    toast('Default DU IBA bank reloaded.','warn',{label:'UNDO',fn:()=>{S.bank=snap;S.src=src;renderAll();renderBank();if(S.mode==='print')buildBooklet();}});
+  };
+  $('drawerBody').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{S.editing=JSON.parse(JSON.stringify(qs().find(q=>q.id===b.dataset.edit)));renderBank();$('drawerBody').scrollTo({top:0,behavior:'smooth'});});
+  $('drawerBody').querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{
+    toCustom();const i=qs().findIndex(q=>q.id===b.dataset.dup),c=JSON.parse(JSON.stringify(qs()[i]));
+    c.id='c'+Date.now();qs().splice(i+1,0,c);renumber();saveBank();renderAll();renderBank();if(S.mode==='print')buildBooklet();toast('Question duplicated.','ok');
+  });
+  $('drawerBody').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+    toCustom();const i=qs().findIndex(q=>q.id===b.dataset.del),removed=qs()[i];
+    qs().splice(i,1);renumber();delete S.answers[removed.id];delete S.flags[removed.id];
+    saveBank();renderAll();renderBank();if(S.mode==='print')buildBooklet();
+    toast('Question '+removed.n+' deleted.','warn',{label:'UNDO',fn:()=>{qs().splice(i,0,removed);renumber();saveBank();renderAll();renderBank();if(S.mode==='print')buildBooklet();}});
+  });
+  if(S.editing)wireEditor();
+  if(u.importOpen)wireImport();
+  if(u.metaOpen)wireMeta();
+}
+function editorHTML(){
+  const e=S.editing;
+  return '<div class="editor"><div class="ed-h">'+(e.id?'✎ Edit question '+e.n:'＋ New question')+'</div>'+
+    '<div class="fgrid">'+
+      '<div class="fld"><label>Section</label><select class="inp" id="edSec">'+S.bank.sections.map(s=>'<option value="'+s.key+'"'+(e.sec===s.key?' selected':'')+'>'+ESC(s.name)+'</option>').join('')+'</select></div>'+
+      '<div class="fld"><label>Topic tag</label><input class="inp" id="edTag" value="'+ESC(e.tag||'')+'" placeholder="e.g. Probability"></div>'+
+      '<div class="fld"><label>Difficulty</label><select class="inp" id="edDiff"><option value="E"'+(e.diff==='E'?' selected':'')+'>Easy</option><option value="M"'+(e.diff==='M'?' selected':'')+'>Moderate</option><option value="H"'+(e.diff==='H'?' selected':'')+'>Hard</option></select></div>'+
+      '<div class="fld"><label>Directions group</label><select class="inp" id="edDir"><option value="">— none —</option>'+Object.keys(S.bank.dirs).map(k=>'<option value="'+k+'"'+(e.dir===k?' selected':'')+'>'+ESC(S.bank.dirs[k].label)+'</option>').join('')+'</select></div>'+
+    '</div>'+
+    '<div class="fld"><label>Question stem</label><textarea class="inp" id="edStem" placeholder="Type the question… use \\( x^2 \\) for maths">'+ESC(e.stem)+'</textarea></div>'+
+    '<div class="snips">'+[['\\( \\frac{a}{b} \\)','fraction'],['\\( x^{2} \\)','power'],['\\( \\sqrt{2} \\)','root'],['\\( \\times \\)','×'],['\\( \\pi \\)','π'],['\\( \\% \\)','%'],['\\( \\pmod 5 \\)','mod'],['__underline__','underline'],['**bold**','bold']]
+      .map(([s,l])=>'<button class="snip" data-snip="'+ESC(s)+'">'+l+'</button>').join('')+'</div>'+
+    '<div class="opgrid">'+e.opts.map((o,i)=>'<div class="oprow"><button class="lt'+(e.ans===i?' on':'')+'" data-ans="'+i+'" title="Mark as correct">'+LET[i]+'</button><input class="inp" data-opt="'+i+'" value="'+ESC(o)+'" placeholder="Option '+LET[i]+'"></div>').join('')+'</div>'+
+    '<div class="fld"><label>Explanation</label><textarea class="inp" id="edExp" style="min-height:60px" placeholder="Why is the key correct?">'+ESC(e.exp)+'</textarea></div>'+
+    '<div class="ed-actions"><button class="btn teal sm" id="edSave">✓ Save question</button><button class="btn sm" id="edCancel">Cancel</button>'+
+    '<span style="margin-left:auto;font-size:11px;color:var(--txt-3);align-self:center">Click a letter circle to set the answer key</span></div></div>';
+}
+function wireEditor(){
+  const e=S.editing;
+  $('edSec').onchange=ev=>e.sec=ev.target.value;
+  $('edTag').oninput=ev=>e.tag=ev.target.value;
+  $('edDiff').onchange=ev=>e.diff=ev.target.value;
+  $('edDir').onchange=ev=>e.dir=ev.target.value;
+  $('edStem').oninput=ev=>e.stem=ev.target.value;
+  $('edExp').oninput=ev=>e.exp=ev.target.value;
+  $('drawerBody').querySelectorAll('[data-opt]').forEach(i=>i.oninput=ev=>e.opts[+i.dataset.opt]=ev.target.value);
+  $('drawerBody').querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{e.ans=+b.dataset.ans;$('drawerBody').querySelectorAll('[data-ans]').forEach(x=>x.classList.toggle('on',+x.dataset.ans===e.ans));});
+  $('drawerBody').querySelectorAll('[data-snip]').forEach(b=>b.onclick=()=>{
+    const ta=$('edStem'),s=b.dataset.snip,st=ta.selectionStart||ta.value.length;
+    ta.value=ta.value.slice(0,st)+s+ta.value.slice(ta.selectionEnd||st);e.stem=ta.value;ta.focus();ta.setSelectionRange(st+s.length,st+s.length);
+  });
+  $('edCancel').onclick=()=>{S.editing=null;renderBank();};
+  $('edSave').onclick=()=>{
+    if(!e.stem.trim()){toast('The question stem cannot be empty.','bad');return;}
+    if(e.opts.some(o=>!o.trim())){toast('All five options (A–E) are required.','bad');return;}
+    toCustom();
+    if(e.id){const i=qs().findIndex(q=>q.id===e.id);qs()[i]={...e};}
+    else{e.id='c'+Date.now();qs().push({...e});}
+    renumber();S.editing=null;saveBank();renderAll();renderBank();if(S.mode==='print')buildBooklet();
+    toast('Question saved into your custom set.','ok');
+  };
+}
+function importHTML(){
+  return '<div class="editor" style="border-color:var(--blue)"><div class="ed-h" style="color:var(--blue)">⭱ Import an exam</div>'+
+    '<div class="tools"><label class="btn sm" style="cursor:pointer">📁 Choose .json file<input type="file" id="impFile" accept=".json,application/json" hidden></label>'+
+    '<button class="btn sm" id="impParse">⚡ Parse pasted text below</button>'+
+    '<button class="btn sm" id="impReplace">Replace bank with parsed</button></div>'+
+    '<textarea class="inp" id="impText" style="min-height:150px;font-family:var(--mono);font-size:12px" placeholder="Paste questions in the simple format shown below…"></textarea>'+
+    '<div class="fmtguide">SEC: eng\n1. Your question stem here with \\( x^2 \\) maths\nA) first option\nB) second option\nC) third option\nD) fourth option\nE) fifth option\nANS: C\nEXP: why C is correct\nTAG: Algebra\nDIFF: M\n\n2. Next question…</div>'+
+    '<div style="font-size:11px;color:var(--txt-3);margin-top:8px">SEC accepts eng / math / ana. Parsed questions are appended to your custom set unless you choose Replace.</div></div>';
+}
+function wireImport(){
+  $('impFile').onchange=ev=>{
+    const f=ev.target.files[0];if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{
+      try{
+        const data=JSON.parse(rd.result);
+        const incoming=Array.isArray(data)?data:data.questions;
+        if(!Array.isArray(incoming)||!incoming.length)throw new Error('No questions array found.');
+        toCustom();
+        if(data.title)S.bank.title=data.title;
+        if(data.dirs)S.bank.dirs={...S.bank.dirs,...data.dirs};
+        if(data.sections)S.bank.sections=data.sections;
+        if(data.minutes)S.bank.minutes=data.minutes;
+        incoming.forEach(q=>qs().push({id:'i'+Math.random().toString(36).slice(2),n:0,sec:q.sec||'eng',dir:q.dir||'',stem:q.stem||'',
+          opts:(q.opts||q.options||['','','','','']).slice(0,5),ans:typeof q.ans==='number'?q.ans:0,exp:q.exp||'',tag:q.tag||'Imported',diff:q.diff||'M'}));
+        renumber();saveBank();S.bankUI.importOpen=false;renderAll();renderBank();if(S.mode==='print')buildBooklet();
+        toast(incoming.length+' questions imported.','ok');
+      }catch(err){toast('Import failed: '+err.message,'bad');}
+    };
+    rd.readAsText(f);
+  };
+  const parse=()=>{
+    const txt=$('impText').value.trim();
+    if(!txt){toast('Paste some questions first.','warn');return null;}
+    const lines=txt.split(/\r?\n/),out=[];let cur=null,sec='eng';
+    const push=()=>{if(cur&&cur.stem&&cur.opts.filter(Boolean).length===5)out.push(cur);cur=null;};
+    lines.forEach(raw=>{
+      const l=raw.trim();if(!l)return;
+      let m;
+      if((m=l.match(/^SEC:\s*(eng|math|ana)/i))){push();sec=m[1].toLowerCase();return;}
+      if((m=l.match(/^(\d+)[.)]\s*(.*)$/))){push();cur={id:'p'+Math.random().toString(36).slice(2),n:0,sec,dir:'',stem:m[2],opts:['','','','',''],ans:0,exp:'',tag:'Imported',diff:'M'};return;}
+      if(!cur)return;
+      if((m=l.match(/^([A-E])[).]\s*(.*)$/i))){cur.opts[LET.indexOf(m[1].toUpperCase())]=m[2];return;}
+      if((m=l.match(/^ANS:\s*([A-E])/i))){cur.ans=LET.indexOf(m[1].toUpperCase());return;}
+      if((m=l.match(/^EXP:\s*(.*)$/i))){cur.exp=m[1];return;}
+      if((m=l.match(/^TAG:\s*(.*)$/i))){cur.tag=m[1];return;}
+      if((m=l.match(/^DIFF:\s*([EMH])/i))){cur.diff=m[1].toUpperCase();return;}
+      cur.stem+='\n'+l;
+    });
+    push();
+    if(!out.length){toast('Nothing parsed — check the format guide.','bad');return null;}
+    return out;
+  };
+  $('impParse').onclick=()=>{
+    const out=parse();if(!out)return;
+    toCustom();out.forEach(q=>qs().push(q));renumber();saveBank();S.bankUI.importOpen=false;renderAll();renderBank();if(S.mode==='print')buildBooklet();
+    toast(out.length+' questions parsed and appended.','ok');
+  };
+  $('impReplace').onclick=()=>{
+    const out=parse();if(!out)return;
+    const snap=JSON.parse(JSON.stringify(S.bank));
+    toCustom();S.bank.questions=out;renumber();S.answers={};S.flags={};S.submitted=false;S.result=null;S.left=totalSecs();
+    saveBank();S.bankUI.importOpen=false;renderAll();renderBank();if(S.mode==='print')buildBooklet();
+    toast('Bank replaced with '+out.length+' parsed questions.','warn',{label:'UNDO',fn:()=>{S.bank=snap;saveBank();renderAll();renderBank();}});
+  };
+}
+function metaHTML(){
+  return '<div class="editor" style="border-color:var(--amber)"><div class="ed-h" style="color:var(--amber)">⚙ Exam meta &amp; sectional cut-offs</div>'+
+    '<div class="fgrid"><div class="fld"><label>Exam title</label><input class="inp" id="mtTitle" value="'+ESC(S.bank.title)+'"></div>'+
+    '<div class="fld"><label>Set code</label><input class="inp" id="mtSet" maxlength="2" value="'+ESC(S.bank.set||'A')+'"></div>'+
+    '<div class="fld"><label>Duration (minutes)</label><input class="inp" id="mtMin" type="number" min="5" max="240" value="'+(S.bank.minutes||90)+'"></div></div>'+
+    '<div class="fgrid">'+S.bank.sections.map(s=>'<div class="fld"><label>'+ESC(s.name)+' pass bar</label><input class="inp" type="number" min="0" max="'+secQs(s.key).length+'" data-pass="'+s.key+'" value="'+s.pass+'"></div>').join('')+'</div>'+
+    '<div class="ed-actions"><button class="btn gold sm" id="mtSave">✓ Apply meta</button><span style="margin-left:auto;font-size:11px;color:var(--txt-3);align-self:center">Default DU IBA bars: 12 / 10 / 6</span></div></div>';
+}
+function wireMeta(){
+  $('mtSave').onclick=()=>{
+    toCustom();
+    S.bank.title=$('mtTitle').value.trim()||'Untitled Exam';
+    S.bank.set=($('mtSet').value.trim()||'A').toUpperCase();
+    S.bank.minutes=Math.max(5,Math.min(240,+$('mtMin').value||90));
+    $('drawerBody').querySelectorAll('[data-pass]').forEach(i=>{const s=secMeta(i.dataset.pass);s.pass=Math.max(0,+i.value||0);});
+    S.left=Math.min(S.left,totalSecs());saveBank();renderAll();renderBank();if(S.mode==='print')buildBooklet();
+    toast('Exam meta updated.','ok');
+  };
+}
+
+/* ============================================================================
+   10 · SETTINGS / KEYBOARD / BOOT
+============================================================================ */
+$('setShuffle').onchange=e=>{S.shuffle=e.target.checked;renderAll();saveSession();if(S.mode==='print')buildBooklet();toast(S.shuffle?'Option order shuffled (seed '+S.seed+'). Key stays aligned.':'Original A–E order restored.','info');};
+$('setReveal').onchange=e=>{S.reveal=e.target.checked;renderQuestion();saveSession();toast(S.reveal?'Practice reveal ON — key shows after each answer.':'Practice reveal OFF — exam conditions.','info');};
+$('setFont').oninput=e=>{S.qsize=+e.target.value;document.documentElement.style.setProperty('--qsize',S.qsize+'px');$('fsLab').textContent=S.qsize+' px serif';saveSession();};
+$('reseedBtn').onclick=()=>{S.seed=Math.floor(Math.random()*99999)+1;S.shuffle=true;$('setShuffle').checked=true;renderAll();saveSession();if(S.mode==='print')buildBooklet();toast('New option order generated · seed '+S.seed,'ok');};
+window.addEventListener('keydown',e=>{
+  const tag=(document.activeElement&&document.activeElement.tagName)||'';
+  if(/INPUT|TEXTAREA|SELECT/.test(tag))return;
+  if(e.key==='Escape'){closeDrawer();return;}
+  if(S.mode!=='cbt'){
+    if(e.key==='+'||e.key==='='){S.fit=false;S.zoom=Math.min(2,S.zoom+.1);applyZoom();}
+    if(e.key==='-'){S.fit=false;S.zoom=Math.max(.25,S.zoom-.1);applyZoom();}
+    if(e.key==='0'){S.fit=true;S.zoom=fitZoom();applyZoom();}
+    return;
+  }
+  if(S.submitted)return;
+  if(e.shiftKey&&['1','2','3'].includes(e.key)){const s=S.bank.sections[+e.key-1];if(s){S.sec=s.key;const i=qs().findIndex(q=>q.sec===s.key);if(i>=0)S.cur=i;renderQuestion();renderTabs();renderPalette();}return;}
+  const k=e.key.toUpperCase();
+  if(LET.includes(k)&&k.length===1){const q=qs()[S.cur];if(q)pick(orderFor(q)[LET.indexOf(k)]);e.preventDefault();return;}
+  if('12345'.includes(e.key)){const q=qs()[S.cur];if(q)pick(orderFor(q)[+e.key-1]);e.preventDefault();return;}
+  if(e.key==='ArrowRight'){go(1);e.preventDefault();}
+  if(e.key==='ArrowLeft'){go(-1);e.preventDefault();}
+  if(k==='F'){const q=qs()[S.cur];S.flags[q.id]=!S.flags[q.id];renderQuestion();renderPalette();renderStats();saveSession();}
+  if(k==='C'){const q=qs()[S.cur];delete S.answers[q.id];renderQuestion();renderPalette();renderStats();renderTabs();saveSession();}
+});
+window.addEventListener('resize',()=>{if(S.mode==='print'&&S.fit){S.zoom=fitZoom();applyZoom();}});
+
+(function boot(){
+  const p=lsGet(LSK.print,null);if(p)S.print={...PDEF,...p};
+  const sess=lsSet?lsGet(LSK.sess,null):null;
+  const savedBank=lsGet(LSK.bank,null);
+  if(sess){
+    if(sess.src==='custom'&&savedBank){S.bank=savedBank;S.src='custom';}
+    S.answers=sess.answers||{};S.flags=sess.flags||{};S.cur=sess.cur||0;
+    S.left=typeof sess.left==='number'?sess.left:5400;S.shuffle=!!sess.shuffle;S.seed=sess.seed||1234;S.reveal=!!sess.reveal;S.qsize=sess.qsize||17;
+    S.submitted=!!sess.submitted;
+  }
+  S.sec=qs()[S.cur]?.sec||'eng';
+  if(S.submitted)grade();
+  renderAll();syncPrintUI();startTick();
+  if(sess&&(Object.keys(S.answers).length||S.submitted))toast('Previous session restored — answers, flags and clock.','info');
+  else toast('90:00 running · 70 questions · +1 / −0.25 · sectional bars 12 / 10 / 6.','ok');
+  setTimeout(()=>{if(S.mode==='print'){S.zoom=fitZoom();buildBooklet();}},60);
+})();
+</script>
+</body>
+</html>
